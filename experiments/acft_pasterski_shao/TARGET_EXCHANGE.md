@@ -90,7 +90,7 @@ Scripts: `partb/dressed_weil.py` and `partb/dressed_scan2.py`. Results: `partb/d
 
 **Method.**
 - W is computed from the pole, archimedean and prime sides only (Weil's explicit formula). No zeros are used.
-- Formula sanity check: for g with ĥ = √(4π)e^{−r²} the result is W = 1.05e−14 ≈ 0, as it must be, since there are no low-lying zeros near 0.
+- Formula check, stated honestly. For the *pure* Gaussian g(u)=e^{−u²/4}, whose Mellin–Fourier transform is ĥ(r)=√(4π) e^{−r²}, the script with the prime cap N=200000 returns W≈10^{−14} (1.14×10^{−14} from `gaussian_sanity()`) ≈ 0, as it must (there are no low-lying zeros near 0). The prime tail past this cap is of size ∼ e^{−(log N)²/4} ≈ 10^{−16}, so this case is not truncation-limited. The same cap *is* truncation-limited for the two-bump scan family at the wider width b=1: Turbo's recompute gives W=5.81 at N=200000 and W=0.0072 at N=3·10^6, trending to 0. The scan itself uses b=0.1, and is stable under raising the cap to 3·10^6 (Turbo, firsthand). A dedicated `gaussian_sanity()` in `partb/dressed_weil.py` reproduces the pure-Gaussian check; it does not go through the two-bump `make()`.
 - For the fake F_θ(s) = ξ(s−¼)ξ(s+¼), with its own poles and archimedean factor, W_θ(g) = W_ζ(g·2cosh(u/4)) exactly. This is the same object as in R37.
 - Test family: g = [2φ(u)+φ(u−8)+φ(u+8)]·cos(au) with φ = e^{−u²/0.4}. This is positive definite (Schur). The scan runs over a ∈ [10, 18] (step 0.1) and λ ∈ {0, 0.5, 1.5, 4}. Primes up to e^{12}.
 

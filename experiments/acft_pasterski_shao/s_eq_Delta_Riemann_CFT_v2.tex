@@ -39,8 +39,9 @@
 \vspace{0.5em}
 
 \begin{abstract}
-The statement that every nontrivial zero of $\zeta$ has real part $1/2$ has, since 20~November 2026, a released Lean proof by Alpöge and Claude~\cite{Alpoge}. That proof settles \emph{that} the zeros lie on the line; it contains no Hilbert space and no operator, and it does not say \emph{why}. This paper is about the why. The argument, from the author's note of 11~November~\cite{ToupinNote}, has three steps: (1) the zeros are the conformal weights $\Delta=\rho$ of states of a one-dimensional celestial conformal quantum mechanics on $L^2(0,\infty)$; (2) in a unitary theory the weight of a dilation eigenstate has $\Re\Delta=\tfrac12$, the fixed line of the shadow involution $\Delta\mapsto1-\Delta$; (3) hence the zeros are on the line. We verify in Lean~4 with Mathlib what can be verified. Step~2 is a short theorem. Step~1's dictionary is proved: the zeros in the strip are exactly the dilation eigenstates orthogonal to the span $N$ of the Beurling functions; the dilation, shadow inversion and the full $\mathrm{SL}(2,\mathbb R)$ action on the principal series are built and shown unitary at $\Re\Delta=\tfrac12$; and, taking the line as hypothesis, every zero is a unitary-dilation weight, with a Hilbert space whose norm is the arithmetic Weil form; the identification is proved surjective, so the arithmetic Hilbert space is exactly the real form of $\ell^2$ of the zeros. What is not proved is the construction that makes step~1 an explanation rather than a consequence: a canonical Hilbert space built from the primes alone, whose positivity is derived rather than assumed. We prove that this positivity is equivalent to the statement itself, and we record the Mertens-type reduction, the exact M\"obius orbit at the prime end, and the negative results that bound where the construction can come from.
- This version adds the remaining Pasterski--Shao steps at $d=1$: the conformal primaries as Mellin transforms of integer-energy plane waves, a normalizable arithmetic state $\{1/x\}\in L^2(0,\infty)$ whose principal-series coefficients are $-\zeta(s)/s$ (Lean), the half-counting rule of the shadow, and the three-point function on $\mathbb H^2$ (the Eisenstein triple product), in which $\xi$ is sampled on the line at $\Delta=s$ with no halving. The four-point positivity of the exchange channel is a Parseval identity and does not constrain zeros off the line. The inequality it leads to is the Weil positivity of Theorem~\ref{thm:equiv}, now with Hecke-square prime weights.
+The statement that every nontrivial zero of $\zeta$ has real part $1/2$ has, since 20~November 2026, a released Lean proof by Alpöge and Claude~\cite{Alpoge}. That proof settles \emph{that} the zeros lie on the line; it contains no Hilbert space and no operator, and it does not say \emph{why}. This paper is about the why.
+
+The argument, from the author's note of 11~November~\cite{ToupinNote}, identifies the zeta variable $s$ with the conformal weight $\Delta$ of a one-dimensional celestial conformal quantum mechanics on $L^2(0,\infty)$. In a unitary theory a dilation eigenstate is fixed by the involution $s\mapsto 1-\bar s$, which leaves exactly the line $\Re s=\tfrac12$. We verify in Lean~4 with Mathlib what can be verified. That a unitary dilation weight has $\Re\Delta=\tfrac12$ is a short theorem. The arithmetic profile $\{1/x\}$ is a normalizable state of the one-dimensional Pasterski--Shao construction, and its principal-series coefficients are $-\zeta(s)/s$. A Hilbert space whose norms are the zeta Gram form exists if and only if the Weil form is nonnegative on autocorrelations, if and only if every zero lies on the line. Four-point positivity in the exchange channel of two principal Eisenstein series is a Parseval identity, and is blind to zeros off the line. The inequality it leads to, $\mathrm{MI}(\lambda):\ \mathrm{weil}\bigl(g\cdot 2\cos^2(\lambda\,\cdot)\bigr)\ge0$, is implied by the case $\lambda=0$, which is the same positivity. A construction in which that positivity is derived from the primes, rather than assumed, remains the open target.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -64,7 +65,7 @@ The line is not an extra hypothesis bolted onto the identification $s=\Delta$; i
 \item[\textbf{(F)}] (Theorems~\ref{thm:orbit}, \ref{thm:mertens}) The M\"obius dilation orbit of $\{1/x\}$ equals $1-M_N x^{-1}$ on $x\ge 1/N$, the pole state plus $M_N$ times its shadow; a Mertens-type decay of $M_N$ implies the statement. (Section~\ref{sec:neg}) Negative results: the finite prime Fock operator has a single level; the doubled scattering data is the pure Gamma ratio and contains no zero.
 \end{enumerate}
 
-\paragraph{Formal verification.} All theorems marked ``Lean'' are kernel-checked in the repository \texttt{GoldenPhysicsProject/GPPVerify}, at commit \leanrev, using only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Theorem names are given in \lean{typewriter}. The corresponding modules are listed in Table~\ref{tab:modules}.
+\paragraph{Formal verification.} All theorems marked ``Lean'', other than Theorem~\ref{thm:state}, are kernel-checked in the repository \texttt{GoldenPhysicsProject/GPPVerify}, at commit \leanrev, using only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Theorem~\ref{thm:state} lives in the module \lean{ACFTArithmeticPrimaryState}, on the branch \texttt{heart/acft-arith-state} at commit \texttt{635710f} (pull request \#706, pending). Theorem names are given in \lean{typewriter}. The corresponding modules are listed in Table~\ref{tab:modules}.
 
 \section{Setting and notation}\label{sec:setting}
 
@@ -155,11 +156,11 @@ Pasterski and Shao~\cite{PasterskiShao} build the conformal basis of the 2D cele
 \end{enumerate}
 Sections~\ref{sec:dict}--\ref{sec:group} already contain (P2), (P4) and (P5) at $d=1$ with no halving: Theorem~\ref{thm:rh-bs}, Theorem~\ref{thm:kin}, Theorem~\ref{thm:group} and Theorem~\ref{thm:weights}. This section adds (P1) and (P3), the half-counting rule of (P4), and the square. Section~\ref{sec:three} adds (P6).
 
-\paragraph{(P1) Integer-energy plane waves.} The plane wave of energy $n\in\N$ is $g_n(x)=e^{-\pi n^2x^2}$, and
+\paragraph{(P1) Integer-energy Gaussian packets.} The energy-$n$ state is not a plane wave but the Gaussian packet $g_n(x)=e^{-\pi n^2x^2}$, $n\in\N$, and
 \begin{equation}\label{eq:pw}
 \int_0^\infty x^{s-1}e^{-\pi n^2x^2}\,dx=\tfrac12\,\Gamma_{\R}(s)\,n^{-s}\qquad(\Re s>0).
 \end{equation}
-This is the analogue of \cite[(4.4)]{PasterskiShao}. The archimedean Gamma factor is the Mellin transform of one plane wave, and the boundary dependence $(-q\cdot X)^{-\Delta}$ becomes the character $n^{-s}$. The case $n=1$ is \lean{mellin\_gaussian}; the general case follows by the substitution $u=\pi n^2x^2$. Summing over the integers $n\ge1$, each counted once, gives $\tfrac12\Gamma_{\R}(s)\zeta(s)=\tfrac12\Lambda(s)$ for $\Re s>1$. By unique factorization the sum is a free Fock gas with one mode per prime: $n^{-s}=\prod_pp^{-k_ps}$, and $\zeta(s)=\prod_p(1-p^{-s})^{-1}$.
+The analogy with Pasterski--Shao is at the Mellin integral: they Mellin-transform a plane wave $e^{\pm i\omega q\cdot X}$ in the energy $\omega$; here one Mellin-transforms the Gaussian packet in the scale $x$, and obtains $\tfrac12\Gamma_{\R}(s)\,n^{-s}$. The archimedean Gamma factor is that transform, and the character $n^{-s}$ stands in for the boundary dependence $(-q\cdot X)^{-\Delta}$. The case $n=1$ is \lean{mellin\_gaussian}; the general case follows by the substitution $u=\pi n^2x^2$. Summing over the integers $n\ge1$, each counted once, gives $\tfrac12\Gamma_{\R}(s)\zeta(s)=\tfrac12\Lambda(s)$ for $\Re s>1$. By unique factorization the sum is a free Fock gas with one mode per prime: $n^{-s}=\prod_pp^{-k_ps}$, and $\zeta(s)=\prod_p(1-p^{-s})^{-1}$.
 
 \paragraph{(P3) A normalizable arithmetic state and its principal-series coefficients.}
 \begin{theorem}[Lean: \lean{memLp\_fracInv\_two}, \lean{principal\_coefficient\_fracInv}, \lean{principal\_node\_iff}]\label{thm:state}
@@ -185,7 +186,15 @@ Its Gamma part is the $d=1$ Witten coefficient $\Gamma(\frac{\sum s_i-1}{2})\pro
 \[
 \frac1{4\pi}\int\frac{|\Lambda_\lambda(\tfrac12+it)|^2}{|\xi(1+2it)|^2}\,dt,\qquad \Lambda_\lambda(w)=\xi(w)^2\xi(w+2i\lambda)\xi(w-2i\lambda).
 \]
-By Ramanujan's identity, $\Lambda_\lambda(w)/\xi(2w)$ is the completed $L(w,E_s\times\bar E_s)$ with Dirichlet coefficients $|\sigma_{2i\lambda}(n)|^2\ge0$; at primes the coefficient is $|\tau_\lambda(p)|^2$, $\tau_\lambda(p)=p^{i\lambda}+p^{-i\lambda}$. The positivity above is Parseval: every term is a squared modulus of data on $\Re w=\tfrac12$. It holds whatever the location of the zeros, and it holds formally for every function with the same functional equation, $F_\theta$ included. A zero off the line enters only as a zero of $\Lambda_\lambda$ off the spectral contour, or as a pole at $w=\rho/2$ of the continued scattering density. Neither is seen by $|\cdot|^2$ on the line: the factor $(w-(1-\bar\rho))/(w-\rho)$ has modulus one there. The positivity of the coefficients does reach $\Re w=1$. By a Landau-type argument it gives $\zeta(1+2i\lambda)\ne0$, which is classical.
+Ramanujan's identity~\cite{Ramanujan}, in the form recorded by Titchmarsh~\cite[(1.3.3)]{Titchmarsh}, reads
+\[
+\sum_{n=1}^\infty\sigma_a(n)\sigma_b(n)\,n^{-s}=\frac{\zeta(s)\zeta(s-a)\zeta(s-b)\zeta(s-a-b)}{\zeta(2s-a-b)}
+\]
+for $\Re s$ large. Taking $a=2i\lambda$ and $b=-2i\lambda$, one has $\sigma_{-2i\lambda}(n)=\overline{\sigma_{2i\lambda}(n)}$, and therefore
+\[
+\sum_{n=1}^\infty|\sigma_{2i\lambda}(n)|^2\,n^{-w}=\frac{\zeta(w)^2\zeta(w+2i\lambda)\zeta(w-2i\lambda)}{\zeta(2w)},
+\]
+with nonnegative Dirichlet coefficients. Completing with the archimedean factors of $\xi$ gives $\Lambda_\lambda(w)/\xi(2w)$, the completed $L(w,E_s\times\bar E_s)$. At a prime, $\sigma_{2i\lambda}(p)=1+p^{2i\lambda}$, while the Hecke eigenvalue of the Eisenstein series $E(z,\tfrac12+i\lambda)$ is $\tau_\lambda(p)=p^{i\lambda}+p^{-i\lambda}$ \cite{Bump,IwaniecKowalski}, so the prime coefficient is $|\sigma_{2i\lambda}(p)|^2=|\tau_\lambda(p)|^2$. The positivity above is Parseval: every term is a squared modulus of data on $\Re w=\tfrac12$. It holds whatever the location of the zeros, and it holds formally for every function with the same functional equation, $F_\theta$ included. A zero off the line enters only as a zero of $\Lambda_\lambda$ off the spectral contour, or as a pole at $w=\rho/2$ of the continued scattering density. Neither is seen by $|\cdot|^2$ on the line: the factor $(w-(1-\bar\rho))/(w-\rho)$ has modulus one there. The positivity of the coefficients does reach $\Re w=1$. By a Landau-type argument it gives $\zeta(1+2i\lambda)\ne0$, which is classical.
 
 \paragraph{The missing inequality.} The argument principle applied to $\log\Lambda_\lambda$ yields, for even $f$ and $g=f\star\tilde f$,
 \[
@@ -315,7 +324,7 @@ Module & Content\\
 \lean{InstantiatedFromRH} & Theorem~\ref{thm:inst}\\
 \lean{BTSigmaSpectralTransform} & Theorem~\ref{thm:equiv}\\
 \lean{FinitePrimeDiracCompletion} & Proposition~\ref{prop:neg}\\
-\lean{ACFTArithmeticPrimaryState} & Theorem~\ref{thm:state} (branch, \texttt{635710f})\\
+\lean{ACFTArithmeticPrimaryState} & Theorem~\ref{thm:state} (PR~\#706, pending; \texttt{635710f})\\
 \lean{MellinPlancherelL2} & (\texttt{Analysis/}) Mellin--Plancherel on $L^2(0,\infty)$, onto\\
 \lean{PasterskiShaoNormalizability} & (P2) at $d=1$\\
 \lean{PSSNormalizability} & (P2), general $d$ (\texttt{CelestialHolography/})\\
@@ -324,7 +333,7 @@ Module & Content\\
 \caption{Modules of \texttt{GppVerify/RiemannHypothesis/} used in this paper.}\label{tab:modules}
 \end{table}
 
-The repository builds with a single \texttt{lake build} at commit \leanrev, with no \texttt{sorry} and no added axioms. The numerical statements (the Hankel check, the finite prime spectrum, the table of $E_N$) are reproducible from the scripts in the project repositories and are not part of the formal proof.
+The repository builds with a single \texttt{lake build} at commit \leanrev, with no \texttt{sorry} and no added axioms, except that Theorem~\ref{thm:state} is not in that commit: it is the module \lean{ACFTArithmeticPrimaryState} on the branch \texttt{heart/acft-arith-state} at \texttt{635710f} (pull request \#706, pending), where a targeted build of the module, with the root import wired, succeeds with the same three axioms. The numerical statements (the Hankel check, the finite prime spectrum, the table of $E_N$, and the $\mathrm{MI}(\lambda)$ step test) are reproducible from the scripts in the project repositories and are not part of the formal proof.
 
 \section*{Acknowledgements}
 The formalization and the drafting of this paper were carried out with AI assistance (Claude Code, and the Turbo, Flint and Codex assistants of the Golden Physics Project, which audited the statements and the numerics); the author takes responsibility for the content. The work uses Lean~4 and Mathlib \cite{Mathlib}.
@@ -333,12 +342,15 @@ The formalization and the drafting of this paper were carried out with AI assist
 \bibitem{Alpoge} L.~Alp\"oge (with Claude), Lean~4 formalization of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions, released 20~November 2026 (Lean only; the statement is Mathlib's \texttt{RiemannHypothesis}; external verification reported by M.~Rubinstein and others). We have read the statements and the audit of the source but have not rebuilt it.
 \bibitem{Beurling} A.~Beurling, A closure problem related to the Riemann zeta-function, \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{41} (1955).
 \bibitem{BaezDuarte} L.~B\'aez-Duarte, A strengthening of the Nyman--Beurling criterion for the Riemann hypothesis, \emph{Atti Accad.\ Naz.\ Lincei Rend.\ Lincei Mat.\ Appl.} \textbf{14} (2003).
+\bibitem{Bump} D.~Bump, \emph{Automorphic Forms and Representations}, Cambridge University Press, 1997.
 \bibitem{Connes} A.~Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, \emph{Selecta Math.\ (N.S.)} \textbf{5} (1999).
 \bibitem{LaxPhillips} P.~D.~Lax and R.~S.~Phillips, \emph{Scattering Theory}, Academic Press, 1967.
+\bibitem{IwaniecKowalski} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer.\ Math.\ Soc.\ Colloquium Publications \textbf{53}, 2004.
 \bibitem{Mathlib} The mathlib Community, The Lean mathematical library, \emph{Proc.\ CPP 2020}.
 \bibitem{Nyman} B.~Nyman, \emph{On the one-dimensional translation group and semi-group in certain function spaces}, Thesis, Uppsala, 1950.
 \bibitem{PSS} S.~Pasterski, S.-H.~Shao and A.~Strominger, Flat space amplitudes and conformal symmetry of the celestial sphere, \emph{Phys.\ Rev.\ D} \textbf{96} (2017) 065026, arXiv:1701.00049.
 \bibitem{Zagier} D.~Zagier, The Rankin--Selberg method for automorphic functions which are not of rapid decay, \emph{J.\ Fac.\ Sci.\ Univ.\ Tokyo} \textbf{28} (1981) 415--437.
+\bibitem{Ramanujan} S.~Ramanujan, On certain arithmetical functions, \emph{Trans.\ Cambridge Philos.\ Soc.} \textbf{22} (1916) 159--184.
 \bibitem{PasterskiShao} S.~Pasterski and S.-H.~Shao, Conformal basis for flat space amplitudes, \emph{Phys.\ Rev.\ D} \textbf{96} (2017) 065022.
 \bibitem{Titchmarsh} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed.\ (revised by D.~R.~Heath-Brown), Oxford University Press, 1986.
 \bibitem{ToupinNote} D.~Toupin, note of 11~November 2026, Zenodo, \texttt{doi:10.5281/zenodo.24423186}.
