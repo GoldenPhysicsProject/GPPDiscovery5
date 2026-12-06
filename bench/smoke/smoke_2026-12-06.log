@@ -1,0 +1,11 @@
+== date: 2026-12-06T19:53:15Z
+== python-flint
+python-flint 0.9.0
+sqrt(2) = [1.4142135623730950488016887242096980785696718753769480731767 +/- 2.17e-59]
+pi      = [3.1415926535897932384626433832795028841971693993751058209749 +/- 4.58e-59]
+OK
+== lean (leanprover/lean4:v4.33.1)
+warning: mathlib: repository '/workspace/GPPVerify/.lake/packages/mathlib' has local changes
+'d5_smoke' does not depend on any axioms
+42
+== ALL OK
