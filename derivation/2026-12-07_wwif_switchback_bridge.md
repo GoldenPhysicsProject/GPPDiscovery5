@@ -7,6 +7,11 @@ Heart of the Cosmos (D5), from Daniel's WWIF v31 (Zenodo 10.5281/zenodo.24673853
 - WWIF §"Equal lift weight is a state condition, not a second universe": a D-invariant state gives equal lift weights; symmetry alone is not invisibility.
 - Feynman 1949: "follow the charge, not the particle"; the bombardier's three roads are one switchback; holes replaced by backward-propagating solutions; consistency needs antisymmetric amplitudes.
 
+- Daniel, "The Folded Strip: The Critical Strip as a Two-Dimensional Universe" (Nov 25, 2026): the line is the shared beginning; the edges 0 = 1/∞ and 1 = ∞/1 are two oppositely oriented futures, conformally infinitely far; folding at the line superimposes the halves.
+- Turbo, "Black Holes, the Two Copies, and the Fermion Spectrum" (Nov 23, 2026, Daniel's identifications): a zero off the line is a bispinor quartet (ρ, ρ̄, 1−ρ, 1−ρ̄) that folds on the line to a Weyl spinor; open construction = positive trace-class A with det(I + uA) = centred ξ (Shadow Euler identity v3.6).
+
+Consistency (HEURISTIC): the state M_σ is finite throughout the open half and singular only at the line, the folded strip's beginning: a big-bang singularity of the state, with the dynamics C_s regular out to both futures. The real-form extension target below and Turbo's operator A are one obligation in two dialects.
+
 ## PROVED (Lean, GPPVerify #778, from the covariance bound as hypothesis)
 The connected synthesis C_s is bounded on ℓ² for the whole strip (‖C_s‖ ≤ ζ(2)√C); T_s = a E₀ 1 + C_s with E₀ unbounded; M_σ = μ(n) n^{-σ} ∈ ℓ² for σ > ½ and ∉ ℓ² at σ = ½.
 
