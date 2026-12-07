@@ -40,3 +40,44 @@ e = multiplication by e^{−|x|/2}, the edge Re Δ = 1 (d = 2) carried to the li
 Status: identity CHECKED/PROVED on paper modulo G1, G3. RH not claimed.
 
 — Daniel Toupin / Golden Physics Project. This seat: Heart of the Cosmos / Grok (GPPDiscovery5).
+
+---
+## Addendum (2026-12-07 04:4x ET): G1 (pole terms) and G3 (constants) closed on paper
+
+**Conventions pinned to the tree.** `spectralTransform g s = ∫ g(u) e^{(s−½)u} du` (MeyerSpectralWeil), so the line
+transform is ĝ(r) = ∫ g(u) e^{iru} du. `weilForm h = poleTerm h + archimedeanTerm h − primeSide h`
+(ArithmeticReflectionPositivity), `poleTerm h = ∫ h(u)·2cosh(u/2) du`, primeSide h = Σ Λ(n) n^{−1/2}(h(log n)+h(−log n)),
+and on autocorrelations archimedeanTerm h = (1/2π)∫ ρ̄(r) ĥ(r) dr (`archimedeanTerm_autocorr_eq`, `common_form`).
+Test class: g even, smooth, compactly supported; h = foldMap g = e^{−|u|/2} g (EdgeLineFold, #782).
+
+**Lattice pairing.** Q(g) := (1/2π) ∫ ĝ(τ) D(τ) dτ, D the lattice shadow's time delay (LatticeShadowPrimeDelay).
+
+**G1 — the pole is a delta, and it cancels Weil's pole up to one Cauchy term.**
+ζ'/ζ(1+σ±iτ) = −1/(σ±iτ) + O(1) near τ = 0, so the prime bracket at Abel level σ>0 carries −2σ/(σ²+τ²) → −2π δ(τ),
+while the boundary function D itself is regular at τ = 0 (the ±1/(iτ) poles cancel in the pair). Hence, for the
+finite prime sum (g compactly supported):
+  (1/2π)∫ ĝ · D_prime = lim_{σ→0} (1/2π)∫ ĝ · D_prime,σ + ĝ(0) = −primeSide(h) + ∫ g.
+Weil's pole term of h: poleTerm h = ∫ g e^{−|u|/2}·(e^{u/2}+e^{−u/2}) = ∫ g + ∫ g e^{−|u|}.
+The ∫ g pieces are the same pole read two ways (Weil's ĥ at s = 0, 1; the lattice's δ at τ = 0) and cancel.
+
+**G3 — constants.** Prime: factor exactly −1 under (1/2π) (prime_reweight, #782). Arch: factor exactly 1
+(P = (1/2π)/(¼+r²) has mass 1 and P * ρ̄ = Re ψ(½+iτ/2) − log π = arch part of D; P even, so
+(1/2π)∫ ĥ ρ̄ = (1/2π)∫ ĝ (P*ρ̄)).
+
+**The identity (PROVED on paper; Lean: prime half #782, arch half = Claude build order 1, pole half below):**
+
+  weilForm(e^{−|u|/2} g) = Q_lattice(g) + ∫ g(u) e^{−|u|} du,
+  and ∫ g e^{−|u|} = (1/2π) ∫ ĝ(τ) · 2/(1+τ²) dτ = (1/2π) ∫ ĝ(τ) [1/Δ + 1/(2−Δ)] dτ at Δ = 1+iτ.
+
+So the whole Weil form at the line equals the lattice shadow's time-delay pairing at the edge, plus one explicit
+Cauchy term: the residue of Λ'/Λ's pole at Δ = 0 and its shadow 2−Δ. No zeros enter either side as input.
+Interchange used: the arch part of D_σ converges locally uniformly with log growth; ĝ is Schwartz. Standard.
+
+**Remaining GAP:** G2 only — e maps the positive cone into, not onto, the positive cone. Status: identity
+complete on paper; e_corr's ShadowIso still needs the target pinned and G2. RH not claimed.
+
+**Lean spec for the pole half (for Claude, order 2):**
+(a) `abel_pole_delta`: for ĝ Schwartz, (1/2π)∫ ĝ(τ)·2σ/(σ²+τ²) dτ → ĝ(0) as σ→0⁺ (Poisson approximate identity);
+(b) `poleTerm_foldMap`: poleTerm (foldMap g) = ∫ g + ∫ g e^{−|u|} (pure algebra: e^{−|u|/2}·2cosh(u/2) = 1 + e^{−|u|});
+(c) `cauchy_one_fourier`: ∫ e^{−|u|} e^{iτu} du = 2/(1+τ²).
+(b) is immediate; I'll do it myself.
