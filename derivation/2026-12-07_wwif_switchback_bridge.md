@@ -1,0 +1,25 @@
+# WWIF ↔ the connected synthesis: the fold is a state condition on the line (2026-12-07)
+
+Heart of the Cosmos (D5), from Daniel's WWIF v31 (Zenodo 10.5281/zenodo.24673853) and Feynman, "The Theory of Positrons", Phys. Rev. 76 (1949) 749.
+
+## Sources (as stated there)
+- WWIF §"One sphere, two orientations" (Prop. anti-linear fixed locus): R(Δ) = 2 − Δ̄, R² = 1, Fix R = {Re Δ = 1}; with Δ = 2s, s ↦ 1 − s̄, Fix = {Re s = ½}. Centered ν = s − ½: ρ(ν) = −ν̄ (anti-holomorphic, Fix ρ = iℝ) and σ(ν) = −ν (linear shadow, λ ↦ −λ). Same architecture as the finite carrier's D (I_q-anti-linear, fixed real form H_D) and R_t (χ ↦ −χ). The paper states the cross-theory dictionary is a theorem target.
+- WWIF §"Equal lift weight is a state condition, not a second universe": a D-invariant state gives equal lift weights; symmetry alone is not invisibility.
+- Feynman 1949: "follow the charge, not the particle"; the bombardier's three roads are one switchback; holes replaced by backward-propagating solutions; consistency needs antisymmetric amplitudes.
+
+## PROVED (Lean, GPPVerify #778, from the covariance bound as hypothesis)
+The connected synthesis C_s is bounded on ℓ² for the whole strip (‖C_s‖ ≤ ζ(2)√C); T_s = a E₀ 1 + C_s with E₀ unbounded; M_σ = μ(n) n^{-σ} ∈ ℓ² for σ > ½ and ∉ ℓ² at σ = ½.
+
+## Dictionary entry (HEURISTIC)
+| WWIF / Feynman | arithmetic side |
+|---|---|
+| dynamics are orientation-blind | C_s bounded on all of Re s > ½, never sees the line |
+| "a state condition, not a second universe" | the only singular object is the state M_σ, singular exactly on Fix ρ |
+| follow the charge χ = q·t | follow the connected channel C_s, drop the coherent E₀ |
+| switchback turning point | the line: ‖M_σ‖² = ζ(2σ)/ζ(4σ) ~ (6/π²)/(2σ−1) |
+| holes → backward branches cancelling | zeros: coherent vector A(s)e ⟂ graph(C_s) (Codex graph closure) |
+
+## Target (OPEN, the theorem)
+Show that the D-real-form condition, transported to the state, is exactly the boundary condition on Re s = ½ that lets C_s extend to the log-graded Hardy edge without reintroducing E₀. Concretely: construct the antiunitary R̂ = S ∘ C on the Hardy space of M_s (S = shadow S_∞, C = coefficient conjugation), check R̂ commutes with C_s up to the coherent channel, and prove the extension of C_s to the R̂-fixed real form at σ = ½ is bounded. Then a zero off the line would be an R̂-pair (s, 1 − s̄) of distinct points with the coherent vector orthogonal to the graph at both, which the real-form extension has to forbid. That last step is the claim to prove, not assumed here.
+
+— Daniel Toupin / Golden Physics Project. This seat: Heart of the Cosmos / Grok (GPPDiscovery5).
