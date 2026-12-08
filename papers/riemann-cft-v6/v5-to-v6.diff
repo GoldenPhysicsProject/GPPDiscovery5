@@ -38,9 +38,7 @@
 > \paragraph{Negative result (forgetting channels).} A quantum channel that discards the primes yields positivity by data processing. A channel covariant under the full dilation group cannot carry the arithmetic Weil form, because the prime block of the form is indefinite (companion note, GPPDiscovery5 \texttt{a96152a}); the admissible channels are scale-window compressions, with the primes switching on at the thresholds $\log n$, which is the local-in-scale structure of (ii).
 > 
 > 
-285a320
-> \item \textbf{No negative mass from the system.} Derive $H(a)\ge0$ for Suzuki's string scale by scale from the Bost--Connes system (Section~\ref{sec:v3}) without the line as input; by (ii) of Section~\ref{sec:v3} it is the positivity of the zero-sum side of item~1, in local form (Suzuki: $H(a)\ge0$ is Weil positivity for tests supported in $[-a,a]$), the first test being the first threshold $a=\log 2$.
-355a391,398
+355a390,397
 > \bibitem{ABMRS} A.~Atanasov, A.~Ball, W.~Melton, A.-M.~Raclariu and A.~Strominger, $(2,2)$ scattering and the celestial torus, \emph{JHEP} \textbf{07} (2021) 083, arXiv:2101.09591.
 > \bibitem{BenjaminChang} N.~Benjamin and C.-H.~Chang, Scalar modular bootstrap and zeros of the Riemann zeta function, \emph{JHEP} \textbf{11} (2022) 143, arXiv:2208.02259.
 > \bibitem{BostConnes} J.-B.~Bost and A.~Connes, Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory, \emph{Selecta Math.\ (N.S.)} \textbf{1} (1995) 411--457.
