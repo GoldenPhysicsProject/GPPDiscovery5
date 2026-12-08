@@ -5,7 +5,7 @@
 43a44,45
 > 
 > Version~6 adds Section~\ref{sec:v3}: the Bost--Connes system as the physical system, with the zeros as Lee--Yang--Fisher zeros of a thermofield-double overlap; the shadow equals conjugation exactly on $\Re\Delta=d/2$ in every dimension (Lean), placing the one-dimensional theory as a chiral half of the Klein-space celestial torus; the doubled-disc (Cardy) picture of the line as a seam; and, with the line as hypothesis, the no-negative-mass string of Suzuki and $\Lambda=0$ for de~Bruijn--Newman, which shows that density positivity (Biane--Pitman--Yor) cannot be the reason for the line.
-272a275,306
+274a277,308
 > \section{The physical system, the shadow at the line, and what the line gives}\label{sec:v3}
 > 
 > This section is new in version~3. It names the physical system in which the integers are counted once both additively and multiplicatively, states the shadow rule in every dimension, and records which positivity statements are theorems once the line is known. Labels: results quoted from the literature are marked as such; Lean results are at \leanrev; consequences of the line are stated with the line as hypothesis $h$, as in Section~\ref{sec:inst}.
@@ -38,9 +38,9 @@
 > \paragraph{Negative result (forgetting channels).} A quantum channel that discards the primes yields positivity by data processing. A channel covariant under the full dilation group cannot carry the arithmetic Weil form, because the prime block of the form is indefinite (companion note, GPPDiscovery5 \texttt{a96152a}); the admissible channels are scale-window compressions, with the primes switching on at the thresholds $\log n$, which is the local-in-scale structure of (ii).
 > 
 > 
-283a318
+285a320
 > \item \textbf{No negative mass from the system.} Derive $H(a)\ge0$ for Suzuki's string scale by scale from the Bost--Connes system (Section~\ref{sec:v3}) without the line as input; by (ii) of Section~\ref{sec:v3} it is the positivity of the zero-sum side of item~1, in local form (Suzuki: $H(a)\ge0$ is Weil positivity for tests supported in $[-a,a]$), the first test being the first threshold $a=\log 2$.
-353a389,396
+355a391,398
 > \bibitem{ABMRS} A.~Atanasov, A.~Ball, W.~Melton, A.-M.~Raclariu and A.~Strominger, $(2,2)$ scattering and the celestial torus, \emph{JHEP} \textbf{07} (2021) 083, arXiv:2101.09591.
 > \bibitem{BenjaminChang} N.~Benjamin and C.-H.~Chang, Scalar modular bootstrap and zeros of the Riemann zeta function, \emph{JHEP} \textbf{11} (2022) 143, arXiv:2208.02259.
 > \bibitem{BostConnes} J.-B.~Bost and A.~Connes, Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory, \emph{Selecta Math.\ (N.S.)} \textbf{1} (1995) 411--457.
