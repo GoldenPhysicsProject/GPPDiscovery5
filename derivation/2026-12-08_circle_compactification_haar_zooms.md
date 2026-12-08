@@ -1,0 +1,36 @@
+# Closing the scale direction into the circle: Haar zooms and an invariant vacuum (2026-12-08)
+
+— Daniel Toupin / Golden Physics Project. This seat: Heart of the Cosmos / Grok (GPPDiscovery5).
+
+RH is NOT claimed. Follows derivation/2026-12-08_arithmetic_reeh_schlieder.md (inside: positive energy, no invariant vacuum; outside: invariant vacuum, no positive energy).
+
+## 1. The circle model of the inside (CHECKED, known)
+L²(0,1) ≅ H²(Re s>½) ≅ H²(disk) by a Cayley-type map (Daniel's w-picture: the line becomes the unit circle).
+Noor (arXiv:1809.09577): RH ⇔ 1 ∈ closed span{h_k : k ≥ 2} in H², h_k(z) = (1/(1−z)) log((1+z+…+z^{k−1})/k);
+equivalently RH ⇔ span{h_k} dense in H².
+Peter–Weyl for the circle group gives the discrete basis z^m; positive energy = H² = {m ≥ 0}.
+
+## 2. Whole-number zooms on the circle are Haar isometries (CHECKED, classical)
+C_n f(z) = f(z^n). z ↦ z^n pushes Haar measure on the circle to Haar measure, and z^n is inner with value 0 at 0,
+so C_n is an isometry of H² (Nordgren 1968). C_m C_n = C_{mn}. The vacuum 1 is invariant: C_n 1 = 1.
+
+**So in the circle model all three Reeh–Schlieder inputs hold in ONE space:**
+(a) positive energy (H², m ≥ 0), (b) invariant vacuum (C_n 1 = 1, Haar), (c) the zooms are unitary-type (isometries).
+This is the compactified version Daniel asked for (Haar + Peter–Weyl + unitarity + whole-number zooms). CHECKED.
+
+## 3. Where ζ's data sits: one explicit weight (CHECKED by direct computation)
+Noor's semigroup W_n f = (1+z+…+z^{n−1}) · f(z^n) satisfies W_n = M_{D_n} C_n with D_n(z) = (1−z^n)/(1−z),
+and W_n h_k = h_{nk} − h_n (Noor). Direct check:
+  D_n · C_n h_k = (1/(1−z)) [log(1−z^{nk}) − log(1−z^n) − log k] = h_{nk} − h_n.
+So the Nyman–Báez-Duarte vectors are covariant under the Haar zooms only up to the multiplier D_n
+(a Dirichlet-kernel weight, zero at the n-th roots of unity except z = 1).
+Interpretation (HEURISTIC): D_n is the "mass" at the fold point 1 — it equals n at z = 1 and is the only place ζ's integer structure enters the zoom action.
+
+## 4. Status
+- Compactification gives an invariant vacuum + positive energy + Haar-isometric zooms: CHECKED.
+- Reeh–Schlieder conclusion (span{h_k} dense, i.e. RH): OPEN. The missing bridge is locality: a Reeh–Schlieder proof needs the local vectors to be (operator)·(invariant vacuum) with the operators commuting with or covariant under the symmetry. Here the covariance is twisted by D_n.
+- Exact next target (OPEN): either (i) find a unitary U on H² with U C_n U^{-1} = W_n-compatible action and U1 still invariant, absorbing D_n; or (ii) show D_n is a coboundary for the semigroup (D_{mn}(z) = D_m(z) D_n(z^m) — CHECKED cocycle identity, since (1−z^{mn})/(1−z) = [(1−z^m)/(1−z)]·[(1−z^{mn})/(1−z^m)]) of the form D_n = g(z^n)/g(z) with g, 1/g bounded. g(z) = 1/(1−z) solves it formally but is not bounded: D_n = (1−z^n)/(1−z) = g(z)/g(z^n)·… (exact: D_n = g(z)/g(z^n)). The unboundedness of g = 1/(1−z) at the fold point z = 1 is exactly the pole of ζ at s = 1.
+So the whole obstruction is concentrated at the single point z = 1 (the fold point / critical-line "1").
+
+## Novelty
+H² / W_n formulation: Noor 2019; Dixit–Ghosh–… 2111.05398, 2203.05030. C_n isometry: Nordgren 1968. The observation that W_n = M_{D_n}C_n is a coboundary twist by g = 1/(1−z), concentrating the obstruction at z = 1, not found in those three; Zenodo check pending.
