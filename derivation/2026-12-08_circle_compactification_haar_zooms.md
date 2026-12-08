@@ -43,3 +43,14 @@ Hence u_k = Σ_{d|k, d>1} v_d with v_d(z) = log(Φ_d(z)/Φ_d(1)) = log Φ_d(z) �
 Reading (HEURISTIC): the basic "fields" are log Φ_d; the vacuum subtraction that makes them vanish at the fold point z = 1 is exactly Λ(d) — the primes live at the fold point.
 Logic: M_{1−z} is bounded, injective, with dense range (1−z outer), so RH ⇒ span{v_d} dense in H² (PROVED from Noor). Converse: OPEN (it would need control of M_{1/(1−z)} at z = 1).
 Target (OPEN): Reeh–Schlieder for (H², vacuum 1, Haar isometries C_n) with local vectors v_d, then transfer back through the single point z = 1.
+
+## 6. Transfer through z = 1 — honest outcome (same day)
+CORRECTION: Noor (arXiv:1809.09577, Thm 9) proves (I−S)𝒩 = span{u_k} is dense in H² UNCONDITIONALLY (S = shift, I−S = M_{1−z}).
+So "RH ⇒ span{v_d} dense" (§5) is superseded: the Haar-covariant circle side is complete for free and carries NO RH information.
+All of RH sits in the transfer through z = 1:
+  RH ⇔ inf_{u ∈ span{v_d}} ∫_circle |(1−z) − u|² / |1−z|² dθ = 0,
+i.e. completeness in H² with the weight |1−z|^{−2}, which is non-integrable exactly at the fold point. (CHECKED: ‖1 − u/(1−z)‖_{H²} equals that weighted norm.)
+In that weighted space the vacuum 1 has infinite norm — the same obstruction as §1 of the Reeh–Schlieder note (x^{−1/2} ∉ L²), now localized at one point.
+DEAD END (logged): Reeh–Schlieder via Haar zooms on the circle. It proves only what is already unconditional (density in H², Noor Thm 9; compact-open density, Thm 10); it cannot see the weight at z = 1.
+OPEN target (exact): completeness of {log Φ_d(z) − Λ(d)} in H²(|1−z|^{−2}dθ) modulo approximating (1−z). Equivalent to RH; attack it at the single point z = 1 (local behaviour of Σ c_d (log Φ_d − Λ(d)) near the fold point).
+RH NOT claimed.
