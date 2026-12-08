@@ -12,3 +12,10 @@
 **What's left (OPEN, the real e_corr).** Show the continuum-corrected-by-primes is the spectral measure of the theory's dilation generator, so the discrete list is the theory's own spectrum, centred by thm:weights before any zero is named. Matches Turbo's verdict (week-028): the independent centred list must come from a spectrum known a priori. Candidate: Connes' quotient, L²(0,∞) with the multiplicative ℚ* action divided out (zeros = absorption lines).
 
 **DEAD END logged.** Any e_corr with a flat (Lebesgue / continuous principal series) right side.
+
+## Follow-up: the quotient, built (Dec 8, afternoon)
+Uses this morning's Cesàro GNS note (GROK_RESEARCH_NOTES 2026-12-08). E(g)(x) = x^{1/2}(Σ g(nx) − ∫g/x) imposes the integers; Mellin on the line = ζ(½+it)Mg(½+it).
+- CHECKED: x^{ρ−½} kills range(E) ⇔ ζ(ρ)=0; finite Cesàro norm (=1) ⇔ Re ρ = ½ (Lean CesaroPrincipalSeriesSelector).
+- PROVED (with Alpöge as input): every simple zero is a normalizable dilation eigenstate (a hole) of the quotient theory, Δ = ρ on the principal series. This is e_corr realized in the quotient theory.
+- GAP: multiplicity > 1 needs x^{ρ−½}(log x)^k, not Cesàro-normalizable.
+- OPEN (the why): count the holes from the theory alone. Cesàro trace erases it (DEAD END, logged this morning); the finite part = Connes' semi-local trace formula (theorem for each finite set of places); the remaining step is S → all places.
