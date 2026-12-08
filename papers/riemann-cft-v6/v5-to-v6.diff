@@ -1,0 +1,51 @@
+31c31
+< \date{December 2026 (version 5)}
+---
+> \date{December 2026 (version 6, draft for the author's review)}
+43a44,45
+> 
+> Version~6 adds Section~\ref{sec:v3}: the Bost--Connes system as the physical system, with the zeros as Lee--Yang--Fisher zeros of a thermofield-double overlap; the shadow equals conjugation exactly on $\Re\Delta=d/2$ in every dimension (Lean), placing the one-dimensional theory as a chiral half of the Klein-space celestial torus; the doubled-disc (Cardy) picture of the line as a seam; and, with the line as hypothesis, the no-negative-mass string of Suzuki and $\Lambda=0$ for de~Bruijn--Newman, which shows that density positivity (Biane--Pitman--Yor) cannot be the reason for the line.
+272a275,306
+> \section{The physical system, the shadow at the line, and what the line gives}\label{sec:v3}
+> 
+> This section is new in version~3. It names the physical system in which the integers are counted once both additively and multiplicatively, states the shadow rule in every dimension, and records which positivity statements are theorems once the line is known. Labels: results quoted from the literature are marked as such; Lean results are at \leanrev; consequences of the line are stated with the line as hypothesis $h$, as in Section~\ref{sec:inst}.
+> 
+> \subsection*{The Bost--Connes system and the thermofield double}
+> The Bost--Connes system \cite{BostConnes} is the quantum statistical system on $\ell^2(\N)$ with Hamiltonian $H\,|n\rangle=\log n\,|n\rangle$. Its additive generators are the phases $e(r)$, $r\in\mathbb Q/\Z$ (the integers stacked on $1$ and wrapped onto the circle), and its multiplicative generators are the isometries $\mu_n|k\rangle=|nk\rangle$. Its partition function is $\operatorname{Tr}e^{-\beta H}=\zeta(\beta)$, it has a phase transition at the pole $\beta=1$, and its symmetry group is $\widehat{\Z}^\times$ (literature). On the circle model of the companion note the zooms $f(z)\mapsto f(z^n)$ are the $\mu_n$ and rotation by a root of unity is $e(r)$ (checked by direct substitution).
+> 
+> For $\beta>1$ let $|\Omega_\beta\rangle=\zeta(\beta)^{-1/2}\sum_{n\ge1}n^{-\beta/2}|n\rangle\otimes|n\rangle$, the thermofield double. Then
+> \[
+> \langle\Omega_\beta|\,e^{-itH}\otimes 1\,|\Omega_\beta\rangle=\frac{\zeta(\beta+it)}{\zeta(\beta)} .
+> \]
+> A zero of the continued overlap is a time at which the evolved state is orthogonal to the initial one: a Lee--Yang--Fisher zero of the partition function, the zeros being inversions of the system rather than energy levels. The weight $n^{-\beta/2}$ is the midpoint (KMS-symmetric) twist of the author's Fisher-form construction. The state is normalizable only for $\beta>1$; at the line it must be renormalized as in Theorem~\ref{thm:rh-bs}. This identifies the system; it is not by itself a positivity argument.
+> 
+> \subsection*{The shadow is conjugation exactly on the unitary line}
+> \begin{proposition}[Lean: \lean{conformalShadow\_eq\_conj\_iff}, \lean{antiLinearShadow\_fixed\_iff}, \lean{one\_dimensional\_shadow\_eq\_conj\_iff}, \lean{critical\_line\_iff\_two\_dimensional\_principal}, \lean{osReflection\_eq\_self\_iff}]\label{prop:shadowcpt}
+> For real $d$, the shadow $\Delta\mapsto d-\Delta$ equals complex conjugation $\Delta\mapsto\bar\Delta$ if and only if $\Re\Delta=d/2$, and the anti-linear reflection $\Delta\mapsto d-\bar\Delta$ fixes exactly that line. At $d=1$ this is $s\mapsto1-s$ with line $\Re s=\tfrac12$; under $\Delta=2s$ it is the celestial $d=2$ statement with line $\Re\Delta=1$ \cite{PasterskiShao}. The arithmetic reflection $s\mapsto1-\bar s$ is Euclidean time reflection $x\mapsto1/x$ in $t=\log x$.
+> \end{proposition}
+> Read physically: conjugation is the CPT-type anti-unitary, the shadow is the holomorphic functional equation, and the two coincide only on the principal series. A zero off the line would have four distinct images $\rho,\bar\rho,1-\rho,1-\bar\rho$; on the line they collapse to two. The author's four orientation lifts $++,+-,-+,--$ \cite{ToupinWWIF} are this quartet, and the collapse on the line is the statement that only the aligned pair is observable.
+> 
+> In split signature $(2,2)$ the Lorentz group is $\mathrm{SL}(2,\R)\times\mathrm{SL}(2,\R)/\Z_2$ and the celestial sphere becomes a torus \cite{ABMRS}; each chiral factor is a one-dimensional conformal theory whose principal series has $\Re h=\tfrac12$, and $\Delta=h+\bar h$ gives $\Re\Delta=1$. The one-dimensional theory of this paper is one chiral half of the Klein-space celestial torus (representation theory; the identification of the arithmetic states with Klein-space amplitudes is not claimed).
+> 
+> \subsection*{Two discs sharing an edge}
+> In $w=(s-1)/s$ the strip's two halves become the inside and outside of $|w|=1$ and the line becomes the circle. The Riemann sphere is the Schottky double of the disc: two discs face to face glued along the shared edge, with the anti-holomorphic involution $w\mapsto1/\bar w$ exchanging them and fixing exactly the edge. This is the Hermitian mirror $s\mapsto1-\bar s$ of Proposition~\ref{prop:shadowcpt}. In two-dimensional boundary conformal field theory the same picture is Cardy's doubling \cite{Cardy}: a theory on a disc whose left- and right-moving parts reflect into each other at the boundary is a single chiral theory on the doubled surface, both parts present at every point. The line is the seam, the unique self-mirrored set.
+> 
+> \subsection*{What the line gives (with the line as hypothesis $h$)}
+> By \cite{Alpoge} the hypothesis $h$ is a theorem. Taken as hypothesis, as everywhere in this paper, it gives: (i) the Weil form is nonnegative, hence (Theorem~\ref{thm:equiv}) the zeros are states of a unitary theory, Theorems~\ref{thm:zhs}--\ref{thm:surj}; (ii) Suzuki's screw function $\Psi$, built from the primes, satisfies that $-\Psi$ is a Krein screw function, equivalently \cite{Suzuki} the associated canonical system has Hamiltonian $H(a)\ge0$ at every scale $a$: the string carries no negative mass; (iii) the de~Bruijn--Newman constant satisfies $\Lambda\le0$, and with Rodgers--Tao's $\Lambda\ge0$ \cite{RodgersTao} one gets $\Lambda=0$ exactly.
+> 
+> Statement (iii) says how tightly $\zeta$ holds the line. Biane--Pitman--Yor \cite{BPY} write $2\xi(s)=\mathbb E[V^s]$ with $V$ the range of a Brownian bridge, so $\xi$ is the Mellin transform of a probability density, and Riemann's kernel $\Phi$ is positive (P\'olya). That positivity persists under the backward heat flow $\Phi(u)\mapsto e^{\lambda u^2}\Phi(u)$ for every $\lambda<0$, where zeros do leave the line (Rodgers--Tao). Hence positivity of a density cannot be the reason for the line; the reason must be the stronger positivity of (i)--(ii), which is reflection positivity of the theory itself. The physical statement ``no negative mass'' is exactly (ii), and it is equivalent to the line, not independent of it.
+> 
+> \paragraph{Negative result (forgetting channels).} A quantum channel that discards the primes yields positivity by data processing. A channel covariant under the full dilation group cannot carry the arithmetic Weil form, because the prime block of the form is indefinite (companion note, GPPDiscovery5 \texttt{a96152a}); the admissible channels are scale-window compressions, with the primes switching on at the thresholds $\log n$, which is the local-in-scale structure of (ii).
+> 
+> 
+283a318
+> \item \textbf{No negative mass from the system.} Derive $H(a)\ge0$ for Suzuki's string scale by scale from the Bost--Connes system (Section~\ref{sec:v3}) without the line as input; by (ii) of Section~\ref{sec:v3} it is the positivity of the zero-sum side of item~1, in local form (Suzuki: $H(a)\ge0$ is Weil positivity for tests supported in $[-a,a]$), the first test being the first threshold $a=\log 2$.
+353a389,396
+> \bibitem{ABMRS} A.~Atanasov, A.~Ball, W.~Melton, A.-M.~Raclariu and A.~Strominger, $(2,2)$ scattering and the celestial torus, \emph{JHEP} \textbf{07} (2021) 083, arXiv:2101.09591.
+> \bibitem{BenjaminChang} N.~Benjamin and C.-H.~Chang, Scalar modular bootstrap and zeros of the Riemann zeta function, \emph{JHEP} \textbf{11} (2022) 143, arXiv:2208.02259.
+> \bibitem{BostConnes} J.-B.~Bost and A.~Connes, Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory, \emph{Selecta Math.\ (N.S.)} \textbf{1} (1995) 411--457.
+> \bibitem{BPY} P.~Biane, J.~Pitman and M.~Yor, Probability laws related to the Jacobi theta and Riemann zeta functions, and Brownian excursions, \emph{Bull.\ Amer.\ Math.\ Soc.} \textbf{38} (2001) 435--465.
+> \bibitem{Cardy} J.~L.~Cardy, Conformal invariance and surface critical behavior, \emph{Nucl.\ Phys.\ B} \textbf{240} (1984) 514--532.
+> \bibitem{RodgersTao} B.~Rodgers and T.~Tao, The de Bruijn--Newman constant is non-negative, \emph{Forum Math.\ Pi} \textbf{8} (2020) e6.
+> \bibitem{Suzuki} M.~Suzuki, Aspects of the screw function corresponding to the Riemann zeta function, \emph{J.\ London Math.\ Soc.} \textbf{108} (2023) 1448--1487.
+> \bibitem{ToupinWWIF} D.~Toupin, Which Way Is Forward? On Feynman's theory of positrons, v31, Zenodo, \texttt{doi:10.5281/zenodo.24673853}.

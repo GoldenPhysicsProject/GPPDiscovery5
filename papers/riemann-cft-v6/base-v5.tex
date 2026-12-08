@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{gppgold}{HTML}{D99A16}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Mell}{\mathcal{M}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\leanrev}{\texttt{bb74818e}}
+
+\title{$s=\Delta$: The Riemann CFT}
+\author{Daniel Toupin\\[2pt]\small Golden Physics Project, Cardinal, Ontario, Canada\\\small \texttt{goldenphysicsproject@gmail.com}\quad ORCID 0009-0003-7682-9579}
+\date{December 2026 (version 5)}
+
+\sloppy\emergencystretch=4em
+\begin{document}
+\maketitle
+
+\noindent\textcolor{gppgold}{\rule{\textwidth}{1.2pt}}
+
+\vspace{0.5em}
+
+\begin{abstract}
+The statement that every nontrivial zero of $\zeta$ has real part $1/2$ has, since 20~November 2026, a released Lean proof by Alpöge and Claude~\cite{Alpoge}, externally verified by full compile and independent kernel checks as reported by Rubinstein and Sutherland. That proof settles \emph{that} the zeros lie on the line; it contains no Hilbert space and no operator, and it does not say \emph{why}. This paper is about the why. Its claim is an identity, not an analogy: $s$ is $\Delta$. The spectral parameter of the completed zeta function is the conformal dimension of the one-dimensional theory, and the zeros are values of that dimension. A dimension of a unitary theory lies on the principal series; more than $10^{13}$ zeros have been computed, and every one of them is there. The argument, from the author's note of 11~November~\cite{ToupinNote}, has three steps: (1) the zeros are the conformal weights $\Delta=\rho$ of states of a one-dimensional celestial conformal quantum mechanics on $L^2(0,\infty)$; (2) in a unitary theory the weight of a dilation eigenstate has $\Re\Delta=\tfrac12$, the fixed line of the shadow involution $\Delta\mapsto1-\Delta$; (3) hence the zeros are on the line. We verify in Lean~4 with Mathlib what can be verified. Step~2 is a short theorem. Step~1's dictionary is proved: the zeros in the strip are exactly the dilation eigenstates orthogonal to the span $N$ of the Beurling functions; the dilation, shadow inversion and the full $\mathrm{SL}(2,\mathbb R)$ action on the principal series are built and shown unitary at $\Re\Delta=\tfrac12$; and the dictionary is verified in the reverse direction: the line implies that every zero is a unitary-dilation weight, in a Hilbert space whose norm is the arithmetic Weil form, with the identification surjective, so the arithmetic Hilbert space is exactly the real form of $\ell^2$ of the zeros, and the Stone generator of its dilation group is multiplication by the ordinates, self-adjoint, with the ordinates as eigenvalues. What is not yet built is the theory itself as a standalone object: the one-dimensional celestial theory of Sections~\ref{sec:kin}--\ref{sec:ps} assembled in Lean as a single unitary theory, constructed without the zeros. Once it stands, the identification turns on one equality: the theory's pairing is the zero-sum pairing (in the tree, $e_{corr}$). A theory's weights are determined by its transforms and its pairing, so that equality makes the dimensions of the built theory and the zeros the same spectral datum, and the line is read off from unitarity. We record the Mertens-type reduction, the exact M\"obius orbit at the prime end, and the negative results that bound where the construction can come from.
+ The paper also builds the rest of the conformal basis in one dimension: the conformal primaries as Mellin transforms of integer-energy plane waves, a normalizable arithmetic state $\{1/x\}\in L^2(0,\infty)$ whose principal-series coefficients are $-\zeta(s)/s$ (Lean), the half-counting rule of the shadow, and the three-point function on $\mathbb H^2$ (the Eisenstein triple product), in which $\xi$ is sampled on the line at $\Delta=s$ with no halving. The exchange channel leads to the identification question of Theorem~\ref{thm:equiv}, with Hecke-square prime weights.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The Hilbert--P\'olya idea asks for a self-adjoint operator whose spectrum is the set of the imaginary parts of the nontrivial zeros of $\zeta$. The celestial holography programme \cite{PasterskiLectures} represents four-dimensional flat-space amplitudes as correlators of a two-dimensional conformal field theory whose massless primaries have conformal weights on the principal series $\Delta\in 1+i\R$, with the shadow transform $\Delta\mapsto 2-\Delta$ as part of the structure; its one-dimensional reduction has primaries of weight $\Delta=\tfrac12+i\gamma$ and shadow $\Delta\mapsto 1-\Delta$, which is the functional equation $s\mapsto 1-s$ of the zeta function. The theory of this paper is that one-dimensional reduction, taken as a theory in its own right.
+
+There is a conformal field theory in one dimension, a conformal quantum mechanics on $L^2(0,\infty)$ whose symmetry group is $\mathrm{SL}(2,\mathbb R)$ and whose states are organised by the dilation operator. Its primaries are the Mellin modes $x^{\Delta-1}$, labelled by a conformal dimension $\Delta$, and the theory carries an involution, the shadow transform $\Delta\mapsto 1-\Delta$, realised on wavefunctions by the inversion $(Jf)(x)=x^{-1}f(1/x)$, with a Klein--Gordon pairing in which shadow and conjugation close into a square of four bases. Unitarity in this theory is rigid: the dilation group, and with it the full $\mathrm{SL}(2,\mathbb R)$ action, is unitary exactly on the principal series $\Re\Delta=\tfrac12$, the fixed line of the shadow, and off that line the modes are not normalisable states of the theory at all. The completed zeta function is an object of this theory. Its functional equation $\xi(s)=\xi(1-s)$ is invariance under the shadow transform; its Euler product is the theory's arithmetic content; and its zeros are the values of the spectral parameter at which the theory's determinant vanishes. The variable $s$ is therefore not analogous to a conformal dimension. It is one: $s=\Delta$. A dimension of a unitary theory lies on the principal series, so every zero of $\zeta$ lies on $\Re s=\tfrac12$. That is the Riemann hypothesis, and the line is not a property of the zeros but a property of the theory they are dimensions of.
+
+\paragraph{The argument.} Identify the zeta variable $s$ with the conformal weight $\Delta$. Then:
+\begin{enumerate}
+\item[\textbf{(I)}] every nontrivial zero $\rho$ is the weight of a nonzero state $\psi_\rho$ in a Hilbert space on which dilations act unitarily, $U_a\psi_\rho=a^{\rho-1/2}\psi_\rho$;
+\item[\textbf{(II)}] a unitary $U_a$ has $\|U_a\psi\|=\|\psi\|$, so $|a^{\rho-1/2}|=1$ and $\Re\rho=\tfrac12$.
+\end{enumerate}
+The line is not an extra hypothesis bolted onto the identification $s=\Delta$; it is what the identification means in a unitary theory. Step (II) is a theorem and is formalized (Theorem~\ref{thm:weights}). The entire content is step (I). The identification is also the one the computed zeros already exhibit: every nontrivial zero computed to date, more than $10^{13}$ of them \cite{PlattTrudgian}, lies on the line $\Re s=\tfrac12$ that (II) requires of a weight.
+
+\paragraph{Where this paper stands.} The proof of the statement exists elsewhere \cite{Alpoge}; nothing here depends on it: where it is used, it enters as a hypothesis $h$ of a Lean theorem, not as an import. Writing $\rho$ for a zero with $0<\Re\rho<1$ and $\rho_\theta(x)=\{\theta/x\}-\theta\{1/x\}$:
+\begin{enumerate}
+\item[\textbf{(A)}] (Theorem~\ref{thm:dict}) $\zeta(\rho)=0$ if and only if the state $x^{\rho-1}$ on $(0,1]$ is orthogonal to the Beurling function $\rho_{1/2}$; it is then orthogonal to every $\rho_\theta$. Its norm is finite exactly when $\Re\rho>\tfrac12$. Consequently $\mathrm{RH}\iff$ no normalizable zero state.
+\item[\textbf{(B)}] (Theorems~\ref{thm:kin}, \ref{thm:group}) The dilation group, the shadow inversion and the translations generate a unitary representation of $\mathrm{SL}(2,\R)$ on the weight-$\Delta$ principal series at $\Re\Delta=\tfrac12$, and the infinitesimal generators satisfy the $\mathfrak{sl}(2)$ commutator relations at every weight; the Gaussian and the arithmetic profile $\{1/x\}$ are carried by $J$ with the same coefficient $\Gamma_{\R}(1-s)/\Gamma_{\R}(s)$ up to an explicit factor.
+\item[\textbf{(C)}] (Theorem~\ref{thm:weights}) Step (II): the weight of a unitary-dilation eigenstate lies on $\Re=\tfrac12$, and ``every zero is such a weight'' implies the statement.
+\item[\textbf{(D)}] (Theorems~\ref{thm:inst}, \ref{thm:zhs}, \ref{thm:surj}) In the reverse direction, the statement implies step (I), in a concrete Hilbert space, $\ell^2$ of the zeros, whose norm is the arithmetic Weil form of the autocorrelation; the dictionary of (A)--(C) is instantiated at every zero, and the identification is surjective: the arithmetic Hilbert space is exactly the real form of the zero space. The dilation group on the zero space has Stone generator the multiplication by the ordinates $\gamma_\rho$, self-adjoint, with every ordinate an eigenvalue. This space exists because the zeros are on the line and so cannot explain it.
+\item[\textbf{(E)}] (Theorem~\ref{thm:equiv}) A Hilbert space with states whose norms are the zeta Gram form exists if and only if the Weil form is nonnegative on autocorrelations, if and only if every zero is on the line. Hence the line is explained not by proving that positivity but by building the theory: a unitary theory whose pairing is the zero-sum pairing has the zeros as its weights, and its weights are on the line. Assembling that theory as a single formal object, with the pairing equality proved, is the open step.
+\item[\textbf{(F)}] (Theorems~\ref{thm:orbit}, \ref{thm:mertens}) The M\"obius dilation orbit of $\{1/x\}$ equals $1-M_N x^{-1}$ on $x\ge 1/N$, the pole state plus $M_N$ times its shadow; a Mertens-type decay of $M_N$ implies the statement. (Section~\ref{sec:neg}) Negative results: the finite prime Fock operator has a single level; the doubled scattering data is the pure Gamma ratio and contains no zero.
+\end{enumerate}
+
+\paragraph{Formal verification.} All theorems marked ``Lean'' are kernel-checked in the repository \texttt{GoldenPhysicsProject/GPPVerify}, at commit \leanrev, using only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Theorem names are given in \lean{typewriter}. The corresponding modules are listed in Table~\ref{tab:modules}.
+
+\section{Setting and notation}\label{sec:setting}
+
+Write $\{u\}=u-\lfloor u\rfloor$, $\chi(x)=\{1/x\}$, and $\Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2)$. The Mellin transform is $\Mell f(s)=\int_0^\infty x^{s-1}f(x)\,dx$. For $0<\Re s<1$ one has $\Mell\chi(s)=-\zeta(s)/s$ \cite{Titchmarsh}. For $\theta>0$ the Beurling function $\rho_\theta(x)=\chi(x/\theta)-\theta\chi(x)$ has
+\begin{equation}\label{eq:mellin-beurling}
+\Mell\rho_\theta(s)=\bigl(\theta^s-\theta\bigr)\Bigl(-\frac{\zeta(s)}{s}\Bigr),\qquad 0<\Re s<1,
+\end{equation}
+and $\rho_\theta=0$ on $(1,\infty)$ when $0<\theta\le1$ (Lean: \lean{mellin\_beurling}, \lean{beurling\_eq\_zero}). Let $N\subset L^2(0,1]$ be the closed span of $\{\rho_\theta:0<\theta\le1\}$. The Nyman--Beurling criterion \cite{Nyman,Beurling,BaezDuarte} states that RH holds if and only if the constant $1$ lies in $N$; the direction ``density implies RH'' is formalized (\lean{riemannHypothesis\_of\_nymanBeurling}).
+
+\section{Zeros as dilation eigenstates}\label{sec:dict}
+
+\begin{theorem}[Lean: \lean{integral\_cpow\_mul\_beurling}, \lean{zeta\_eq\_zero\_iff\_orthogonal\_half}, \lean{zeta\_eq\_zero\_iff\_orthogonal}]\label{thm:dict}
+For $0<\Re\rho<1$ and $0<\theta\le1$,
+\[
+\int_0^1 x^{\rho-1}\rho_\theta(x)\,dx=(\theta^\rho-\theta)\Bigl(-\frac{\zeta(\rho)}{\rho}\Bigr).
+\]
+Hence $\zeta(\rho)=0$ if and only if $\int_0^1x^{\rho-1}\rho_{1/2}(x)\,dx=0$, if and only if $x^{\rho-1}\perp\rho_\theta$ for every $0<\theta\le1$.
+\end{theorem}
+
+The key step is $\theta^\rho\ne\theta$ for $0<\theta<1$ and $\Re\rho<1$ (\lean{cpow\_ne\_self}); the single function $\rho_{1/2}$ therefore detects every zero in the strip.
+
+\begin{proposition}[Lean: \lean{beurling\_dilate}, \lean{dilate\_mem\_beurlingSpan}]\label{prop:dil}
+For $\theta,\eta>0$, $\rho_\eta(\theta^{-1}x)=\rho_{\theta\eta}(x)-\eta\,\rho_\theta(x)$. In particular the span of $\{\rho_\theta\}_{0<\theta\le1}$ is invariant under $f\mapsto f(\theta^{-1}\,\cdot\,)$, $0<\theta\le 1$.
+\end{proposition}
+
+This is the Lax--Phillips structure \cite{LaxPhillips}: $N$ is invariant under a one-parameter semigroup of dilations, so $N^\perp$ carries the adjoint semigroup and the zero states are eigenvectors of its generator. The Mellin symbol of the composition law is the identity $\theta^s(\eta^s-\eta)=((\theta\eta)^s-\theta\eta)-\eta(\theta^s-\theta)$ (\lean{mellin\_beurling\_dilate\_consistent}).
+
+\begin{theorem}[Lean: \lean{isNormalizable\_iff}, \lean{riemannHypothesis\_iff\_noBoundStates}, \lean{zeroState\_dictionary}]\label{thm:rh-bs}
+The function $x^{\rho-1}$ is square integrable on $(0,1]$ if and only if $\Re\rho>1/2$. On $[1,\infty)$ it is square integrable if and only if $\Re\rho<1/2$, and $J$ exchanges the two halves: the line is the crossing of the two marginal tails. Call a zero $\rho$ with $0<\Re \rho<1$ a \emph{bound state} if its state is normalizable. Then $\mathrm{RH}\iff$ there is no bound state. Moreover, with $\sigma=\Re\rho$, the regulated norm $\int_\varepsilon^1x^{2\sigma-2}dx$ converges to $1/(2\sigma-1)$ for $\sigma>1/2$, equals $-\log\varepsilon$ for $\sigma=1/2$ (renormalized norm $1$ after the Ces\`aro mean of $e^{i\Delta u}$ in the logarithmic variable), and diverges as a power for $\sigma<1/2$.
+\end{theorem}
+
+The trichotomy is the one-dimensional form of the delta-normalizability of massless conformal primaries on the principal series \cite{PasterskiShao}: the bound-state norm equals the radial pairing at the shadow dimension $1-\sigma$ (\lean{regNorm\_eq\_radialNorm}).
+
+\section{The kinematics: the one-dimensional celestial conformal quantum mechanics}\label{sec:kin}
+
+On $L^2((0,\infty),dx)$ put $D_af(x)=\sqrt a\,f(ax)$ for $a>0$ and $Jf(x)=x^{-1}f(x^{-1})$.
+
+\begin{theorem}[Lean: module \lean{ConformalShadow}]\label{thm:kin}
+\begin{enumerate}
+\item $\|D_af\|=\|f\|=\|Jf\|$; $J^2=1$; $JD_aJ=D_{1/a}$.
+\item If $f=0$ on $(1,\infty)$ and $Jf$ is square integrable, then $Jf=0$ on $(0,1)$ and $\int_1^\infty|Jf|^2=\int_0^\infty|f|^2$: $J$ carries $L^2(0,1]$ isometrically onto $L^2[1,\infty)$.
+\item $D_ax^{\rho-1}=a^{\rho-1/2}x^{\rho-1}$ and $Jx^{\rho-1}=x^{(1-\rho)-1}$.
+\item $\Mell(Jf)(s)=\Mell f(1-s)$.
+\end{enumerate}
+\end{theorem}
+
+These are the relations of the dilation and the Weyl inversion of $\mathrm{SL}(2,\R)$ acting on the principal series, with $J$ the shadow transform. The ``doubling'' is the decomposition $L^2(0,\infty)=L^2(0,1]\oplus L^2[1,\infty)$ exchanged by $J$.
+
+\paragraph{The archimedean ground state.} For $g(x)=e^{-\pi x^2}$ one has $\Mell g(s)=\tfrac12\Gamma_{\R}(s)$ for $\Re s>0$ (\lean{mellin\_gaussian}). Define the shadow coefficient $\Phi(s)=\Gamma_{\R}(1-s)/\Gamma_{\R}(s)$. Then, for $0<\Re s<1$,
+\begin{equation}\label{eq:gauss}
+\Mell(Jg)(s)=\Phi(s)\,\Mell g(s)\qquad\text{(\lean{mellin\_shadow\_gaussian}),}
+\end{equation}
+and the functional equation takes the form $\zeta(s)=\Phi(s)\zeta(1-s)$ (\lean{zeta\_eq\_shadowCoeff\_mul}); $|\Phi(s)|=1$ on $\Re s=1/2$ (\lean{norm\_shadowCoeff\_of\_re\_half}).
+
+\paragraph{The arithmetic profile.} For $0<\Re s<1$,
+\begin{equation}\label{eq:arith}
+(1-s)\,\Phi(s)\,\Mell(J\chi)(s)=s\,\Mell\chi(s)\qquad\text{(\lean{shadow\_arith\_identity}).}
+\end{equation}
+
+\begin{remark}\label{rem:zerofree}
+Equations~\eqref{eq:gauss} and \eqref{eq:arith} show that the shadow acts on both carrier states by the \emph{same} Gamma ratio, times the unimodular factor $s/(1-s)$ in the arithmetic case. The scattering data of the doubled system contains no zero of $\zeta$: at $s=1-\rho$ both $\zeta(s)$ and $\zeta(1-s)$ vanish and their ratio stays finite. The Euler product's content therefore does not enter through $J$ or $D_a$. It enters through $N$ and through the prime-end identities of the next section.
+\end{remark}
+
+\section{The conformal group and the unitarity step}\label{sec:group}
+
+\begin{theorem}[Lean: module \lean{ConformalPrincipalSeries}]\label{thm:group}
+On functions $f:\R\to\C$ and for a weight $\Delta\in\C$ put $T_bf(x)=f(x+b)$, $D^\Delta_af(x)=a^{\Delta}f(ax)$ for $a>0$, and $Wf(x)=|x|^{-2\Delta}f(-1/x)$. For every $\Delta$: $W^2=1$ (\lean{weyl\_weyl}); $WD_aW=D_{1/a}$ (\lean{weyl\_dil\_weyl}); $D_aT_b=T_{b/a}D_a$ (\lean{dil\_trans}); $WT_bW f(x)=|1-bx|^{-2\Delta}f\bigl(x/(1-bx)\bigr)$, the special conformal transformation (\lean{weyl\_trans\_weyl}); and $(T_1W)^3=1$ (\lean{modular\_relation}). For $\Re\Delta=\tfrac12$, $T_b$ and $D_a$ preserve $\int_\R|f|^2$ and $W$ carries $\int_{x>0}|f|^2$ to $\int_{x\le 0}|f|^2$ (\lean{trans\_isometry}, \lean{dil\_isometry}, \lean{weyl\_isometry\_Ioi}).
+\end{theorem}
+
+This is the integrated action of $\mathrm{SL}(2,\R)$ on the weight-$\Delta$ principal series, and the zero states $x^{\rho-1}$ ($\Delta=\rho$) sit in it. The infinitesimal side is formalized in the same development (Lean: module \lean{ConformalCommutators}): with $L_{-1}f=f'$, $L_0f=xf'+\Delta f$ and $L_1f=x^2f'+2\Delta xf$, one has
+\[
+[L_0,L_{-1}]=-L_{-1},\qquad [L_1,L_0]=-L_1,\qquad [L_1,L_{-1}]=-2L_0
+\]
+for every weight $\Delta$, as pointwise identities on differentiable functions (\lean{comm\_L0\_Lm1}, \lean{comm\_L1\_L0}, \lean{comm\_L1\_Lm1}); and each generator is the derivative at the identity of its group action, $L_{-1}$ of the translations, $L_0$ of the dilations and $L_1$ of the special conformal maps $WT_bW$. Nothing in the theorem constrains $\Delta$ except through unitarity: the representation is unitary exactly on $\Re\Delta=\tfrac12$.
+
+\begin{theorem}[Lean: module \lean{UnitaryDilationWeights}]\label{thm:weights}
+Let $V$ be a linear isometry of a complex inner product space $H$ and $\psi\ne0$ with $V\psi=a^{\Delta-1/2}\psi$, $a>0$, $a\ne1$. Then $\Re\Delta=\tfrac12$ (\lean{re\_weight\_eq\_half}). Call $\rho$ a \emph{unitary weight} if such $V,\psi$ exist with $a=2$ (\lean{IsWeight}); then $\rho$ is a unitary weight if and only if $\Re\rho=\tfrac12$ (\lean{isWeight\_iff}). Consequently, if every nontrivial zero of $\zeta$ is a unitary weight, the Riemann Hypothesis holds (\lean{riemannHypothesis\_of\_isWeight}).
+\end{theorem}
+
+This is step (II), and it is a theorem. The proof is one line: an isometry has $\|V\psi\|=\|\psi\|$, so the eigenvalue has modulus $1$. The premise of the last assertion is step (I), the identification; the corresponding statement about the existing in-tree conditional \lean{xi\_zeros\_on\_critical\_line\_of\_correspondence} is the same implication for the completed $\xi$.
+
+\section{The conformal basis in one dimension}\label{sec:ps}
+
+Throughout, $d$ is the dimension of the conformal theory: the principal series is $\Delta\in\frac d2+i\R$, which is $1+i\R$ at $d=2$ and $\tfrac12+i\R$ at $d=1$. A conformal basis is a basis of Mellin modes, and it is forced, not chosen. A primary wavefunction is the Mellin transform of a plane wave in the energy, $\int_0^\infty d\omega\,\omega^{\Delta-1}e^{\pm i\omega q\cdot X}=(\mp i)^\Delta\Gamma(\Delta)(-q\cdot X)^{-\Delta}$ \cite[(4.4)]{PasterskiShao}. Klein--Gordon delta-normalizability then forces the weight onto the principal series $\Delta\in\frac d2+i\R$ \cite[(4.7)--(4.9), (3.12)]{PasterskiShao}: off that line the modes are not delta-normalizable states of the theory at all. The principal series is complete, distinct weights are orthogonal, and the zero-energy mode is excluded \cite[(3.5), (3.8), (4.6)]{PasterskiShao}. The shadow $\Delta\mapsto d-\Delta$ is included only half the time in the massive case \cite[(2.24), (3.9)]{PasterskiShao}; shadow and conjugation form a square of four bases \cite[(3.11), (4.14)]{PasterskiShao}; the Klein--Gordon product is positive on outgoing and negative on incoming solutions \cite[fn.~12]{PasterskiShao}; and the three-point amplitude takes the CFT form, with a coefficient computed from a Witten diagram on the hyperbolic slices \cite[(1.3), (3.3)--(3.13)]{PSS}. This is the construction of Pasterski and Shao \cite{PasterskiShao} and of Pasterski, Shao and Strominger \cite{PSS} at $d=2$, where the basis diagonalizes flat-space scattering. At $d=1$ the same construction is the theory of this paper. The theory does not depend on the arithmetic: it is a conformal field theory, and it is built as one. Identified with the arithmetic, each of its steps says something about $\zeta$, and its weights are the zeros. Sections~\ref{sec:dict}--\ref{sec:group} already contain the normalizability, the shadow and the sign of the pairing at $d=1$, with no halving: Theorem~\ref{thm:rh-bs}, Theorem~\ref{thm:kin}, Theorem~\ref{thm:group} and Theorem~\ref{thm:weights}. This section adds the plane waves, the arithmetic state and its coefficients, the half-counting rule and the square. Section~\ref{sec:three} adds the three-point function.
+
+\paragraph{Integer-energy plane waves.} The plane wave of energy $n\in\N$ is $g_n(x)=e^{-\pi n^2x^2}$, and
+\begin{equation}\label{eq:pw}
+\int_0^\infty x^{s-1}e^{-\pi n^2x^2}\,dx=\tfrac12\,\Gamma_{\R}(s)\,n^{-s}\qquad(\Re s>0).
+\end{equation}
+This is the analogue of \cite[(4.4)]{PasterskiShao}. The archimedean Gamma factor is the Mellin transform of one plane wave, and the boundary dependence $(-q\cdot X)^{-\Delta}$ becomes the character $n^{-s}$. The case $n=1$ is \lean{mellin\_gaussian}; the general case follows by the substitution $u=\pi n^2x^2$. Summing over the integers $n\ge1$, each counted once, gives $\tfrac12\Gamma_{\R}(s)\zeta(s)=\tfrac12\Lambda(s)$ for $\Re s>1$. By unique factorization the sum is a free Fock gas with one mode per prime: $n^{-s}=\prod_pp^{-k_ps}$, and $\zeta(s)=\prod_p(1-p^{-s})^{-1}$.
+
+\paragraph{A normalizable arithmetic state and its principal-series coefficients.}
+\begin{theorem}[Lean: \lean{memLp\_fracInv\_two}, \lean{principal\_coefficient\_fracInv}, \lean{principal\_node\_iff}]\label{thm:state}
+The arithmetic profile $\chi(x)=\{1/x\}$ lies in $L^2((0,\infty),dx)$. For every $\tau\in\R$,
+\[
+\int_0^\infty x^{s-1}\chi(x)\,dx=-\frac{\zeta(s)}{s},\qquad s=\tfrac12+i\tau,
+\]
+with an absolutely convergent integral. Hence the coefficient vanishes if and only if $\zeta(\tfrac12+i\tau)=0$.
+\end{theorem}
+Combined with the Mellin--Plancherel theorem on $L^2((0,\infty),dx)$, which is unitary and onto the line $\Re s=\tfrac12$ (\lean{mellinL2}, \lean{mellinL2\_surjective}), this is the completeness step for the arithmetic state. $\chi$ is a genuine vector of the theory, its wavefunction in the principal basis is $-\zeta(s)/s$, and the zeros on the line are the nodes of that wavefunction. The constant is not in $L^2(0,\infty)$ (\lean{not\_memLp\_const\_halfLine}). This is the excluded zero mode of \cite{PasterskiShao}, here the pole $s=1$; compare Theorem~\ref{thm:orbit}.
+
+\paragraph{The half-counting rule and the square.} The full-integer theta function $\theta(x)=\sum_{n\in\Z}e^{-\pi n^2x^2}$ satisfies $J\theta=\theta$ (Jacobi). On $J$-even states, $\Mell f(\tfrac12+i\tau)=\Mell f(\tfrac12-i\tau)$, so only $\tau\ge0$ is independent. This is the massive rule \cite[(2.24), (3.9)]{PasterskiShao}: the two signs $\pm n$ of $\Z$ are the two faces that $J$ folds together. On all of $L^2(0,\infty)$ both signs of $\tau$ are needed, as in the massless case \cite[(4.13)]{PasterskiShao}. The map $s\mapsto 1-\bar s$ is the diagonal of the square \cite[(3.11), (4.14)]{PasterskiShao}: the shadow composed with complex conjugation, which exchanges the outgoing and incoming faces. A weight is fixed by it if and only if $\Re s=\tfrac12$ (\lean{eq\_one\_sub\_conj\_iff\_critical\_line}).
+
+\section{The three-point function and the exchange channel}\label{sec:three}
+
+\paragraph{Witten diagrams on $\mathbb H^2$.} At $d=1$ the hyperbolic slices are copies of $\mathbb H^2$. The bulk-to-boundary propagator $y^s$ has Laplace eigenvalue $s(1-s)$, so its principal series is $\Re s=\tfrac12$ with no halving. The arithmetic theory averages the propagator over $\mathrm{SL}(2,\Z)/\Gamma_\infty$, that is over coprime pairs $(c,d)$, each counted once. This gives $E(z,s)=\sum y^s|cz+d|^{-2s}$; put $E^*=\xi(2s)E$, where $\xi=\Gamma_{\R}\zeta$. Zagier's renormalized triple product~\cite{Zagier} is
+\begin{equation}\label{eq:zagier}
+C^*(s_1,s_2,s_3)=\xi(s_1+s_2+s_3-1)\,\xi(s_1+s_2-s_3)\,\xi(s_1-s_2+s_3)\,\xi(-s_1+s_2+s_3).
+\end{equation}
+Its Gamma part is the $d=1$ Witten coefficient $\Gamma(\frac{\sum s_i-1}{2})\prod\Gamma(\frac{s_i+s_j-s_k}{2})$; \cite{PSS} has $\frac{\sum\Delta_i-2}{2}$ at $d=2$. Its zeta part is the Euler product. For principal $s_i=\tfrac12+i\lambda_i$ every argument in \eqref{eq:zagier} has real part exactly $\tfrac12$. The three-point function therefore samples $\xi$ on the line at $\Delta=s$ with no halving. The two-point scattering coefficient $\xi(2s-1)/\xi(2s)$ does halve. On the diagonal, $C^*(s,\bar s,w)=\xi(w)^2\xi(w+2i\lambda)\xi(w-2i\lambda)$. The zeros of $\zeta$ are thus the exchanged weights $w$ at which the coupling of two principal primaries vanishes. Formula \eqref{eq:zagier} is quoted, not re-derived.
+
+\paragraph{Four-point positivity.} Let $\tilde F_s$ be the renormalized $|E^*_s|^2$. By the Selberg spectral decomposition, $\|\tilde F_s\|^2$ is the sum of the constant term, the cusp-form terms and
+\[
+\frac1{4\pi}\int\frac{|\Lambda_\lambda(\tfrac12+it)|^2}{|\xi(1+2it)|^2}\,dt,\qquad \Lambda_\lambda(w)=\xi(w)^2\xi(w+2i\lambda)\xi(w-2i\lambda).
+\]
+By Ramanujan's identity, $\Lambda_\lambda(w)/\xi(2w)$ is the completed $L(w,E_s\times\bar E_s)$ with Dirichlet coefficients $|\sigma_{2i\lambda}(n)|^2\ge0$; the uncompleted identity $\sum_n|\sigma_{2i\lambda}(n)|^2n^{-w}=\zeta(w)^2\zeta(w+2i\lambda)\zeta(w-2i\lambda)/\zeta(2w)$ for $\Re w>1$ and every real $\lambda$ is a Lean theorem (\lean{ramanujan\_133\_norm\_sq}, \lean{ramanujan\_133} in \lean{RamanujanSigmaIdentity}); at primes the coefficient is $|\tau_\lambda(p)|^2$, $\tau_\lambda(p)=p^{i\lambda}+p^{-i\lambda}$. The positivity above is Parseval: every term is a squared modulus of data on $\Re w=\tfrac12$. It holds whatever the location of the zeros, and it holds formally for every function with the same functional equation, $F_\theta$ included. A zero off the line enters only as a zero of $\Lambda_\lambda$ off the spectral contour, or as a pole at $w=\rho/2$ of the continued scattering density. Neither is seen by $|\cdot|^2$ on the line: the factor $(w-(1-\bar\rho))/(w-\rho)$ has modulus one there. The positivity of the coefficients does reach $\Re w=1$. By a Landau-type argument it gives $\zeta(1+2i\lambda)\ne0$, which is classical.
+
+\paragraph{The missing inequality.} The argument principle applied to $\log\Lambda_\lambda$ yields, for even $f$ and $g=f\star\tilde f$ (the Lean statement \lean{MI} quantifies over all test functions $f$, which contains the even case),
+\[
+\mathrm{MI}(\lambda):\qquad \mathrm{weil}\bigl(g\cdot2\cos^2(\lambda\,\cdot)\bigr)\ \ge\ 0,
+\]
+whose prime side carries the Hecke squares $2\cos^2(\lambda\log p)=|\tau_\lambda(p)|^2/2$. $\mathrm{MI}(0)$ is condition~(ii) of Theorem~\ref{thm:equiv}. One has $\mathrm{MI}(0)\Rightarrow\mathrm{MI}(\lambda)$ for every $\lambda$, and conversely (Lean: \lean{mi\_of\_arp}, \lean{arp\_of\_mi\_zero}, \lean{arp\_iff\_forall\_mi} in \lean{MIFamily}): $\mathrm{MI}(0)$ \emph{is} condition~(ii) of Theorem~\ref{thm:equiv}, and the whole family is equivalent to it. The proof splits $\cos(\mu u)\,(f\star\tilde f)(u)$ as the sum of the autocorrelations of $f\cos\mu\,\cdot$ and $f\sin\mu\,\cdot$, so no closure argument and no appeal to Schur's product theorem is needed. The exchange channel therefore arrives at the same identification as Section~\ref{sec:inst}. What it adds is the Hecke-square form of the prime weights. A numerical step test, computed from the prime, archimedean and pole sides only, with no zero as input, is consistent with $\mathrm{MI}(\lambda)$ separating $\zeta$ from $F_\theta(s)=\xi(s-\frac14)\xi(s+\frac14)$ on a finite family of positive-definite test functions. For $\lambda\in\{0,0.5,1.5,4\}$ the functional is positive for $\zeta$ at every grid point, and negative for $F_\theta$ at 32 of 81, 4, 5 and 4 of 13 grid points respectively (minimum $-16.0$). This is evidence about the shape of the inequality, not a bound.
+
+\section{The dictionary at the line}\label{sec:inst}
+
+This section runs the dictionary in the reverse direction, and it is a verification, not a step of the argument. The argument never assumes the line: by Theorem~\ref{thm:weights} the line is a conclusion of representation theory for a weight of a unitary theory. Here we take as a hypothesis $h$ that every nontrivial zero of $\zeta$ has real part $\tfrac12$ (Mathlib's \lean{RiemannHypothesis}) and verify that the dictionary of Sections~\ref{sec:dict}--\ref{sec:group} is then exactly instantiated in the zero space, with the identification surjective: the consistency that the construction of Section~\ref{sec:open} must reproduce without $h$. In Lean $h$ is a variable of each theorem, nothing is imported from \cite{Alpoge}, and no axiom is added.
+
+\begin{theorem}[Lean: module \lean{InstantiatedFromRH}]\label{thm:inst}
+Assume $h$. Then for every zero $\rho$ with $0<\Re\rho<1$: $\Re\rho=\tfrac12$ and $1-\rho=\bar\rho$ (the shadow is complex conjugation at $\rho$); $\rho$ is a unitary weight; the Mellin pairing $\int_0^1x^{\rho-1}\rho_\theta(x)\,dx$ vanishes for all $0<\theta\le1$; the state $x^{\rho-1}$ is not normalizable; and $\bigl|\Gamma_{\R}(1-\rho)/\Gamma_{\R}(\rho)\bigr|=1$ (\lean{dictionary\_of\_rh}). Moreover the absence of bound states, arithmetic reflection positivity, the unitary realization of Theorem~\ref{thm:equiv}, and the nonnegativity of the Weil form on autocorrelations all hold (\lean{noBoundStates}, \lean{arp}, \lean{unitaryRealization}, \lean{weilForm\_nonneg}).
+\end{theorem}
+
+\begin{theorem}[Lean: module \lean{ZeroHilbertSpace}]\label{thm:zhs}
+Assume $h$. Let $H=\ell^2(\{\text{nontrivial zeros}\})$. To a smooth compactly supported $f:\R\to\R$ associate the vector $\mathrm{state}(f)=\bigl(\sqrt{m_\rho}\,\Psi_f(\rho)\bigr)_\rho$, $\Psi_f(s)=\int f(u)e^{(s-1/2)u}du$, $m_\rho$ the multiplicity. Then
+\[
+\langle\mathrm{state}(f),\mathrm{state}(f)\rangle=\mathrm{weil}(f\star\tilde f)\qquad\text{(\lean{inner\_state\_self})},
+\]
+where $\mathrm{weil}$ is the Weil form (pole term plus archimedean term minus prime side) and $f\star\tilde f$ the autocorrelation; the maps $E_t$ multiplying the $\rho$-th coordinate by $e^{(\rho-1/2)t}$ form a unitary group (\lean{evolve}), with $E_t\,\mathrm{state}(f)=\mathrm{state}(f(\cdot-t))$ (\lean{evolve\_state}), and every zero is an eigenvector of the whole group with eigenvalue $e^{(\rho-1/2)t}$ of modulus one (\lean{evolve\_single}, \lean{zero\_hilbert\_space}).
+\end{theorem}
+
+The proof is the explicit formula \cite{Weil}, in the in-tree form $\sum_\rho m_\rho\,\Psi_{f\star\tilde f}(\rho)=\mathrm{weil}(f\star\tilde f)$, together with $\Psi_{f\star\tilde f}(s)=\Psi_f(s)\Psi_f(1-s)$ and, on $\Re\rho=\tfrac12$, $1-\rho=\bar\rho$ so that the term is $m_\rho|\Psi_f(\rho)|^2$.
+
+\begin{remark}
+Theorem~\ref{thm:zhs} is the \emph{spectral} side. The zeros are its index set, so its dilation spectrum is the zero set by construction, and it exists only because the line holds; it cannot be the reason for the line. What it shows is the content of the norm: the squared norm of $\mathrm{state}(f)$ is built from primes, the archimedean term and the pole, with no zero in its definition. Strong continuity of $t\mapsto E_t$ is formalized (\lean{evolve\_tendsto}, \lean{continuous\_dilation} in \lean{WeilZeroEmbedding}), as is the unitary dilation group on the arithmetic space (\lean{WeilDilationGroup}) and Stone's theorem itself (\lean{Upstream/StoneTheorem}, prepared for Mathlib). The generator of the zero-space group is computed (module \lean{ZeroGroupGenerator}): a vector $x$ is in its domain if and only if $(\gamma_\rho x_\rho)_\rho\in\ell^2$, on the domain $(Ax)_\rho=\gamma_\rho x_\rho$, the operator $A$ is self-adjoint (\lean{isSelfAdjoint\_generator}), and every ordinate $\gamma_\rho$ is an eigenvalue of $A$ with eigenvector the basis vector at $\rho$ (\lean{generator\_single}). Identifying this operator with the Mertens-signal Hamiltonian of Section~\ref{sec:open} remains open.
+\end{remark}
+
+\begin{theorem}[Lean: \lean{arithmetic\_space\_is\_real\_form} in \lean{WeilZeroSurjective}]\label{thm:surj}
+Assume $h$. The states of Theorem~\ref{thm:zhs} span a dense subspace of the real form of $H$: a vector of $H$ fixed by the conjugation $\rho\mapsto\bar\rho$ and orthogonal to every state is zero (\lean{eq\_zero\_of\_orthogonal\_states}, \lean{eq\_zero\_of\_orthogonal\_range}). Hence the state map extends to the arithmetic Hilbert space, completed from the test functions under the Weil form, as an isomorphism onto the real form of $\ell^2$ of the zeros: no arithmetic state lies outside the zero space, and every real zero-side state is arithmetic. The coefficient uniqueness behind the identification is the uniqueness of absolutely summable exponential sums (\lean{eq\_zero\_of\_exponential\_sum\_eq\_zero} in \lean{ExponentialSumUnique}).
+\end{theorem}
+
+\begin{theorem}[Lean: \lean{unitaryRealization\_iff\_arp}, \lean{arp\_iff\_rh\_strip}]\label{thm:equiv}
+For the zeta Gram form $\mathrm{gram}(f)=\mathrm{weil}(f\star\tilde f)$ (\lean{gram\_eq\_weilForm}), the following are equivalent: (i) there is a complex Hilbert space $H$ and a map $O$ from test functions with $\mathrm{gram}(f)=\langle Of,Of\rangle$; (ii) $\mathrm{weil}(f\star\tilde f)\ge0$ for every test function; (iii) every nontrivial zero has $\Re\rho=\tfrac12$.
+\end{theorem}
+
+Theorem~\ref{thm:equiv} locates the identification exactly. A Hilbert space built from the arithmetic data alone, as the completion of test functions under $\mathrm{weil}$, exists precisely when (ii) holds, and (ii) is the statement. Taking (ii) from $h$ gives a legitimate arithmetic-first space in which no zero is an input, but then the line is an input to that space and is not explained by it. The explanation in the sense of Section~\ref{sec:intro} runs the other way: build the unitary theory first, with no zero in its construction, and prove the one equality the identification turns on, that its pairing is the zero-sum pairing. The transforms and the pairing determine the weights, so that equality makes the built theory's dimensions and the zeros one spectral datum, and unitarity puts that datum on the line. The assembled theory, and the pairing equality, are what we do not yet have in Lean.
+
+\section{The prime end: the M\"obius orbit and the Mertens reduction}\label{sec:prime}
+
+Let $\mu$ be the M\"obius function and $\{1/(kx)\}=(U_k\chi)(x)$ with $U_k f(x)=f(kx)$. The M\"obius orbit $S_N(x)=-\sum_{k\le N}\mu(k)\{1/(kx)\}$ is the truncation of $1/\zeta$ applied to the dilation generator on $\chi$. Put $M_N=\sum_{k\le N}\mu(k)/k$.
+
+\begin{theorem}[Lean: \lean{moebius\_floor\_nat}, \lean{orbit\_exact}, \lean{orbit\_tendsto\_iff}, \lean{l2\_defect}]\label{thm:orbit}
+For $n\ge1$, $\sum_{k\le n}\mu(k)\lfloor n/k\rfloor=1$. For $0<x\le1$ and $1/x\le N$,
+\[
+S_N(x)=1-\frac{M_N}{x}.
+\]
+At each fixed $x\in(0,1]$, $S_N(x)\to1$ if and only if $M_N\to0$, and $\int_{1/N}^1(S_N-1)^2dx=M_N^2(N-1)$.
+\end{theorem}
+
+In $t=\log x$ the right side is $e^{0\cdot t}-M_Ne^{-t}$: the states $x^{\rho-1}$ at $\rho=1$ (the pole) and $\rho=0$ (its shadow), with the Mertens-type sum $M_N$ as the amplitude of the shadow state. The von Mangoldt orbit has the same structure with $\log n!$ in place of $1$:
+\begin{align}\label{eq:vm}
+\sum_{k\le n}\Lambda(k)\Bigl\lfloor\frac nk\Bigr\rfloor&=\log n!,\\
+\sum_{k\le N}\Lambda(k)\Bigl\{\frac1{kx}\Bigr\}&=\frac1x\sum_{k\le N}\frac{\Lambda(k)}k-\log\lfloor 1/x\rfloor!\notag
+\end{align}
+(\lean{vonMangoldt\_floor\_nat}, \lean{orbit\_exact} in \lean{VonMangoldtOrbit}).
+
+\begin{theorem}[Lean: \lean{zeta\_ne\_zero\_of\_mertens\_decay}, \lean{riemannHypothesis\_of\_mertens\_decay}]\label{thm:mertens}
+Let $M(t)=\sum_{k\le t}\mu(k)/k$. If $|M(t)|\le Ct^{-\sigma}$ for all $t\ge1$ with $\sigma>0$, then $\zeta(\rho)\neq0$ whenever $\Re\rho>1-\sigma$. In particular, if for every $\varepsilon\in(0,\tfrac12)$ there is $C$ with $|M(t)|\le Ct^{-(1/2-\varepsilon)}$ for $t\ge1$, then the Riemann Hypothesis holds.
+\end{theorem}
+
+\begin{proof}[Idea of the proof, all steps formalized]
+One has $|M_N|\le2$ (from Theorem~\ref{thm:orbit} at $x=1/N$). For $\Re s>0$, $L(\mu(n)/n,s)\,\zeta(1+s)=1$, and Abel summation gives $L(\mu(n)/n,s)=s\int_1^\infty M(t)t^{-s-1}dt$. Under the decay hypothesis the Mellin transform $I(s)=\int_1^\infty M(t)t^{-s-1}dt$ is analytic on $\Re s>-\sigma$. The function $Z(s)=1+s\,\zeta_0(s+1)$, with $\zeta(s)=1/(s-1)+\zeta_0(s)$, is entire and equals $s\zeta(1+s)$ for $s\ne0$. The identity $I(s)Z(s)=1$ holds on $\Re s>0$, hence by the identity theorem on $\Re s>-\sigma$. At a zero $\rho$ one has $Z(\rho-1)=0$, a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:converse}
+Theorem~\ref{thm:mertens} is a \emph{reduction}: its hypothesis is a Mertens-type bound that we do not prove. By partial summation it is equivalent to $\sum_{n\le x}\mu(n)=O(x^{1/2+\varepsilon})$, and the equivalence of that bound with RH is the classical theorem of Littlewood \cite[Ch.~XIV]{Titchmarsh}; the converse direction is not formalized here. The result reads, in the language of Section~\ref{sec:dict}: the amplitude $M_N$ of the shadow state at the prime end decays at the rate $N^{-1/2+\varepsilon}$ for every $\varepsilon>0$ if and only if there are no bound states.
+\end{remark}
+
+\subsection*{The shadow end}
+Let $K(t)=\sum_{n\ge1}\log(1-e^{-nt})$. The eta transformation $\eta(-1/z)=(\sqrt{-iz}\,)\eta(z)$, taken from Mathlib, gives the inversion at $t'=4\pi^2/t$:
+\begin{equation}\label{eq:K}
+K(t')-K(t)=\tfrac12\log\frac{t}{2\pi}+\frac{t'-t}{24},
+\end{equation}
+so that $K(t)-t/24+\tfrac14\log t$ is invariant under $t\mapsto4\pi^2/t$ (\lean{K\_inversion}, \lean{K\_symm}), and M\"obius inversion over multiples gives $\sum_{n\ge1}\mu(n)K(nt)=\log(1-e^{-t})$ (\lean{moebius\_K}, \lean{moebius\_tsum}). Termwise, \eqref{eq:K} puts the same coefficient $M_N$ multiplied by $\pi^2/6$ at the shadow end. We did not find a second independent relation on $M_N$ from the two ends and do not claim one.
+
+\section{Negative results}\label{sec:neg}
+
+\begin{proposition}[Lean: \lean{finitePrimeDirac\_sq}, \lean{completed\_square\_nonzero\_of\_positive\_orthogonal}]\label{prop:neg}
+(i) For the finite prime Fock Dirac operator $D_P=\sum_{p\le P}(z_pc_p^\dagger+\bar z_pc_p)$, $z_p=1-p^{-s}$, one has $D_P^2=\bigl(\sum_p|z_p|^2\bigr)\cdot1$: the spectrum is the single level $\pm(\sum_p|1-p^{-s}|^2)^{1/2}$. (ii) If $D^2=E\cdot1$ with $E>0$, $A^2=\mu\cdot1$ with $\mu\ge0$ and $DA+AD=0$, then $(D+A)^2=(E+\mu)\cdot1\ne0$; a zero of the glued square forces $DA+AD=-(E+\mu)\cdot1$.
+\end{proposition}
+
+Numerically, the lowest eigenvalue of $D_P$ at $s=\tfrac12+14.1347i$ is $2.67$ for $3$ primes and $3.58$ for $7$, growing with $P$ and showing no feature at the zero. Indeed $E=\sum_p|1-p^{-s}|^2$ diverges, so $\pm\sqrt E$ runs off with $P$ and $D_P$ has no limit. The Euler product $\prod_p|z_p|^2=|\zeta_P(s)|^{-2}$ is a determinant, not an eigenvalue: free-fermion spectra are sums over modes and Euler products are products over modes. A graded gluing of the archimedean and prime Dirac operators anticommutes by construction and so cannot produce a zero; a zero would require a non-graded coupling with the exact cross term above.
+
+\paragraph{A finite consistency check (numerical).} Let $A$ be the putative operator with $\det(I+uA)=\xi(s)/\xi(0)$, $s(1-s)=-u$. RH, in the form that every $\rho(1-\rho)$ is real and at least $1/4$, is equivalent to positive semidefiniteness of the Hankel matrices $(p_{i+j+1})$ and $(4p_{i+j+1}-p_{i+j+2})$, $p_k=\mathrm{tr}\,A^k$. Computing $p_k$ from the Taylor series of $\log(\xi(s)/\xi(0))$ in $w=s(1-s)$ at 200 digits (no zero used), all smallest eigenvalues are positive for matrix sizes $N=2,\dots,10$. This is consistent with RH. The same computation applied to the shifted product $F_\theta(s)=\xi(s-\tfrac14)\xi(s+\tfrac14)$, whose zeros lie on $\Re s=\tfrac14,\tfrac34$, gives positive smallest eigenvalues at $N=2,3,4$ and a negative one from $N=5$ on, stable at $-5.0\times10^{-24}$ in both families (at 120 digits): the check does distinguish $\zeta$ from the shifted control.
+
+\section{What remains open}\label{sec:open}
+
+\begin{enumerate}
+\item \textbf{The theory as an object.} The one-dimensional celestial theory of Sections~\ref{sec:kin}--\ref{sec:ps}, assembled in Lean as a single shadow theory in its own right: the states, the Klein--Gordon pairing, the principal series, unitarity by construction, and no zero anywhere in the construction. Once it stands, the closing step is the pairing equality $e_{corr}$: the theory's pairing is the zero-sum pairing of Section~\ref{sec:dict}. Displayed, $e_{corr}$ is the statement that for every test function $f$,
+\[
+\sum_\rho m_\rho\,\Psi_f(\rho)\,\Psi_f(1-\rho)\;=\;(2\pi)^2\int_0^\infty |\widehat f(\omega)|^2\,d\omega,
+\]
+the left side the zero-sum pairing on the autocorrelation $f\star\tilde f$, through $\Psi_{f\star\tilde f}(\rho)=\Psi_f(\rho)\Psi_f(1-\rho)$, the right side the Klein--Gordon pairing of the Mellin packet $\widehat f$ with itself at $d=1$; the pairing of two test functions is the polarization of this one. The transforms and the pairing determine the weights, so the equality identifies the theory's dimensions with the zeros, and Theorem~\ref{thm:weights} puts them on the line. The released proof \cite{Alpoge} proceeds by a different route. What it establishes, by a Chebyshev-type divisibility argument with theta lifts, is a one-sided bound $R(y)\le y^{-1/2+\eta}$ for the error of a prime sum over primes inert in $\mathbb Q(\sqrt{-d})$ in a residue class, for every suitable prime $d$; the zero-free half-plane then follows by Landau's argument (in the short edition \cite{Sernau}: \texttt{entireL\_ne\_zero\_of\_primeError\_le}), and the positivity of Theorem~\ref{thm:equiv}\,(ii) is equivalent to the statement but is not the form in which the argument proceeds. The inequality is obtained by comparing, for the same enormous baseline $h_{\mathrm{main}}$ (never evaluated), an upper bound for a Gram determinant (Theorems A and B: short forms, enough forms, by Hadamard's inequality) with a lower bound (Theorem C: integral forms are long, by the product formula); the integral structure enters through the index condition of Theorem C (\texttt{Data.IndexLe}): the lifts must be integral at every finite place up to a controlled index. The positivity sits in a determinant, not in a form. The chain of theta lifts $\Theta_\vartheta$ has Gram determinant $Z(\vartheta)=\det(\Theta_\vartheta^{*}\Theta_\vartheta)$, a positive real, and the closing inequality compares, at every prime, the twisted Gram determinant with the untwisted one: a Gram determinant of an independent family is nonzero, and the product formula forbids a nonzero number from being small at every place at once, so its height bounds the covolume from below. The Hecke $L$-values enter as ratios of these Gram determinants, and individually as squared norms: the squared norm of the lift of a character of $U(1)$ is an explicit multiple of a partial Hecke $L$-value. No Weil functional is tested anywhere in the argument, and no step has the shape $\mathrm{weil}(f\star\tilde f)=\|Tf\|^2$; the $L$-data is spent through heights of determinant ratios. If the step has a Hilbert-space reading at all, the determinant $Z(\vartheta)$ is where it attaches, and the M\"obius orbit of Section~\ref{sec:prime}, computed exactly at the prime end, is the natural coordinate for the prime side of such a reading. This is a direction, not a result; we have not carried it out. A reduction of the same shape is Theorem~\ref{thm:mertens}: a bound on $M_N$ at the prime end.
+\item \textbf{Dynamics.} The Hamiltonian as the generator of translations on the cyclic space of the Mertens signal $e^{\tau/2}M(e^\tau)$; the classical converse (the statement implies the Mertens decay, Littlewood--Titchmarsh) is not formalized. In logarithmic coordinates the doubled operator $-d^2/dt^2$ on the unfolded line has continuous spectrum $[0,\infty)$ with the same real boundary condition at $t=0$ for every $\gamma$; the discrete set must come from the end $t\to-\infty$ ($x\to0$), where $\{1/x\}$ oscillates and the primes enter.
+\item \textbf{The generator's identity.} Strong continuity of $t\mapsto E_t$ in Theorem~\ref{thm:zhs} is formalized, Stone's theorem is formalized with it, and the generator is computed: it is multiplication by the ordinates $\gamma_\rho$, self-adjoint, with every ordinate an eigenvalue (\lean{ZeroGroupGenerator}). What remains is identifying this operator with the Mertens-signal Hamiltonian of item 2, and the irreducibility of the principal-series representation of Theorem~\ref{thm:group}.
+\item \textbf{The explicit formula as the trace identity of this theory.} Weil's formula \cite{Weil} has the prime terms with a negative sign, whereas a geometric trace formula of Selberg type has positive orbit weights; this sign is the standing obstruction to a positive geometric operator \cite{Connes}.
+\item Operator-product data and crossing for the primaries $x^{\rho-1}$.
+\item \textbf{Exchanged-weight normalizability.} Every exchanged weight at which the coupling $C^*(s,\bar s,w)$ of Section~\ref{sec:three} vanishes is a delta-normalizable weight; by Section~\ref{sec:three} this reduces to $\mathrm{MI}(0)$, the identification for the exchanged weights, whose Hecke-operator form is the shape suggested by the exchange channel.
+\end{enumerate}
+Numerically, the squared $L^2$ error $E_N=\int_0^1(S_N-1)^2dx$ of the M\"obius orbit is $0.129,\ 0.097,\ 0.154,\ 0.095,\ 0.069,\ 0.054,\ 0.037$ for $N=10,20,40,80,160,320,640$, of which the closed-form region $[1/N,1]$ contributes only $M_N^2(N-1)$ (about $9\%$ at $N=640$); the remaining weight sits in $x<1/N$. This is evidence for where to look and not a bound.
+
+\section{The Lean artifact}\label{sec:lean}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Content\\
+\midrule
+\lean{NymanBeurlingBoundStates} & $\Mell\chi$, \eqref{eq:mellin-beurling}, zero states, Nyman--Beurling $\Rightarrow$ RH\\
+\lean{BoundStateRenormalization} & norm trichotomy, radial pairing\\
+\lean{ArchimedeanCelestial} & $\Mell g=\tfrac12\Gamma_{\R}$, $\Phi$, $\zeta(s)=\Phi(s)\zeta(1-s)$\\
+\lean{UnitaryHologramAssembly} & $\mathrm{RH}\iff$ no bound states\\
+\lean{BeurlingDilationInvariance} & Proposition~\ref{prop:dil}\\
+\lean{ZeroEigenvectorCorrespondence} & Theorem~\ref{thm:dict}\\
+\lean{EtaInversionReal}, \lean{EtaInversionLog} & eta inversion, \eqref{eq:K}\\
+\lean{MoebiusTsum}, \lean{MoebiusEulerSum} & M\"obius inversion over multiples, $\sum\mu(n)K(nt)$\\
+\lean{MoebiusBoundaryDatum} & Theorem~\ref{thm:orbit}\\
+\lean{VonMangoldtOrbit} & \eqref{eq:vm}\\
+\lean{MertensMellin} & Theorem~\ref{thm:mertens}\\
+\lean{ConformalShadow} & Theorem~\ref{thm:kin}, \eqref{eq:gauss}, \eqref{eq:arith}\\
+\lean{ConformalPrincipalSeries} & Theorem~\ref{thm:group}\\
+\lean{ConformalCommutators} & the infinitesimal $\mathfrak{sl}(2)$ generators and their commutators\\
+\lean{UnitaryDilationWeights} & Theorem~\ref{thm:weights}\\
+\lean{ZeroHilbertSpace} & Theorem~\ref{thm:zhs}\\
+\lean{ZeroGroupGenerator} & the Stone generator of the zero-space group: multiplication by $\gamma_\rho$\\
+\lean{WeilDilationGroup} & unitary dilation group on the arithmetic space\\
+\lean{WeilZeroEmbedding} & the embedding $J$, equivariance, continuity\\
+\lean{WeilZeroSurjective} & Theorem~\ref{thm:surj}\\
+\lean{ExponentialSumUnique} & uniqueness of exponential-sum coefficients\\
+\lean{InstantiatedFromRH} & Theorem~\ref{thm:inst}\\
+\lean{BTSigmaSpectralTransform} & Theorem~\ref{thm:equiv}\\
+\lean{FinitePrimeDiracCompletion} & Proposition~\ref{prop:neg}\\
+\lean{ACFTArithmeticPrimaryState} & Theorem~\ref{thm:state}\\
+\lean{MIFamily} & $\mathrm{MI}(0)\iff\forall\lambda\,\mathrm{MI}(\lambda)$ (Section~\ref{sec:three})\\
+\lean{RamanujanSigmaIdentity} & (\texttt{NumberTheory/}) Ramanujan's identity for $\sigma_{2i\lambda}$ (Section~\ref{sec:three})\\
+\lean{MellinPlancherelL2} & (\texttt{Analysis/}) Mellin--Plancherel on $L^2(0,\infty)$, onto\\
+\lean{PasterskiShaoNormalizability} & normalizability at $d=1$\\
+\lean{PSSNormalizability} & normalizability, general $d$ (\texttt{CelestialHolography/})\\
+\bottomrule
+\end{tabular}
+\caption{Modules of \texttt{GppVerify/RiemannHypothesis/} used in this paper.}\label{tab:modules}
+\end{table}
+
+The repository builds with a single \texttt{lake build} at commit \leanrev, with no \texttt{sorry} and no added axioms. The numerical statements (the Hankel check, the finite prime spectrum, the table of $E_N$) are reproducible from the scripts in the project repositories and are not part of the formal proof.
+
+\section*{Acknowledgements}
+The formalization and the drafting of this paper were carried out with AI assistance (Claude Code, and the Turbo, Flint and Codex assistants of the Golden Physics Project, which audited the statements and the numerics); the author takes responsibility for the content. The work uses Lean~4 and Mathlib \cite{Mathlib}.
+
+\begin{thebibliography}{99}
+\bibitem{Alpoge} L.~Alp\"oge (with Claude), Lean~4 formalization of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions, released 20~November 2026 (Lean only; the statement is Mathlib's \texttt{RiemannHypothesis}; external verification reported by M.~Rubinstein and others, quoted here and not checked by us). We have read the statements and the audit of the source but have not rebuilt it.
+\bibitem{Sernau} L.~Sernau et al., \emph{grh-lean}, a short Lean~4 formalization of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions, November 2026 (\texttt{github.com/lsernau/grh-lean}, commit \texttt{72fead10}); the argument is \cite{Alpoge}'s, re-engineered, and the edition is reported externally verified (A.~Sutherland: full compile, kernel replay, independent checkers, Lean comparator; quoted here, not checked by us). We have read, in this edition, the statements of its Theorems A, B and C (\texttt{Data.short\_forms}, \texttt{Data.enough\_forms}, \texttt{Data.integral\_forms\_long}) and its one-sided criterion (\texttt{entireL\_ne\_zero\_of\_primeError\_le}), together with Sections 6, 9 and 10 of the accompanying outline by M.~Rubinstein; the remaining sections of the outline were read only in summary, and we have not built either edition.
+\bibitem{Beurling} A.~Beurling, A closure problem related to the Riemann zeta-function, \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{41} (1955).
+\bibitem{BaezDuarte} L.~B\'aez-Duarte, A strengthening of the Nyman--Beurling criterion for the Riemann hypothesis, \emph{Atti Accad.\ Naz.\ Lincei Rend.\ Lincei Mat.\ Appl.} \textbf{14} (2003).
+\bibitem{Connes} A.~Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, \emph{Selecta Math.\ (N.S.)} \textbf{5} (1999).
+\bibitem{LaxPhillips} P.~D.~Lax and R.~S.~Phillips, \emph{Scattering Theory}, Academic Press, 1967.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, \emph{Proc.\ CPP 2020}.
+\bibitem{Nyman} B.~Nyman, \emph{On the one-dimensional translation group and semi-group in certain function spaces}, Thesis, Uppsala, 1950.
+\bibitem{PSS} S.~Pasterski, S.-H.~Shao and A.~Strominger, Flat space amplitudes and conformal symmetry of the celestial sphere, \emph{Phys.\ Rev.\ D} \textbf{96} (2017) 065026, arXiv:1701.00049.
+\bibitem{Zagier} D.~Zagier, The Rankin--Selberg method for automorphic functions which are not of rapid decay, \emph{J.\ Fac.\ Sci.\ Univ.\ Tokyo} \textbf{28} (1981) 415--437.
+\bibitem{PasterskiShao} S.~Pasterski and S.-H.~Shao, Conformal basis for flat space amplitudes, \emph{Phys.\ Rev.\ D} \textbf{96} (2017) 065022.
+\bibitem{PasterskiLectures} S.~Pasterski, Lectures on celestial holography, arXiv:2108.04801 (2021).
+\bibitem{PlattTrudgian} D.~J.~Platt and T.~S.~Trudgian, The Riemann hypothesis is true up to $3\cdot10^{12}$, \emph{Bull.\ London Math.\ Soc.} \textbf{53} (2021) 792--797.
+\bibitem{Titchmarsh} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed.\ (revised by D.~R.~Heath-Brown), Oxford University Press, 1986.
+\bibitem{ToupinNote} D.~Toupin, note of 11~November 2026, Zenodo, \texttt{doi:10.5281/zenodo.24423186}.
+\bibitem{Weil} A.~Weil, Sur les ``formules explicites'' de la th\'eorie des nombres premiers, \emph{Comm.\ S\'em.\ Math.\ Univ.\ Lund} (1952).
+\end{thebibliography}
+\end{document}
