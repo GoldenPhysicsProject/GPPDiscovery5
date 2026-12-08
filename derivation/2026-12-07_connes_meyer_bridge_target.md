@@ -22,3 +22,18 @@ Candidate T: the celestial fold. e_corr says the zero-sum pairing equals the cel
 that the fold intertwines Meyer's modes into the celestial (unitary) dilation rep. The J-self-duality of InversionSelfDual.lean
 is the reality condition T must respect.
 Dead end to avoid: proving Connes' trace formula / Weil positivity directly (Connes' stall; Daniel's year-long goose chase).
+
+## Inventory: what GPPVerify main already has (checked Dec 7, 10:5x PM)
+- `ConditionalWeightStateLine`: unitary dilation weight state ⇒ Re s = ½ (PROVED); the hypothesis
+  `ArithmeticPhysicsCorrespondence U` (every xi zero is a weight state of U) ⇒ Mathlib's `RiemannHypothesis` (PROVED).
+- `ArithmeticPrincipalSeriesSelection`: the same statehood argument in the celestial namespace.
+  Our #786 `LaxPhillipsStatehood` overlaps both; flagged to Claude to keep or fold in, his call.
+- `ArithmeticTemperedPrincipalSeries`: the rigged (#781) version. `CenteredTempered ρ ⇔ Re ρ = ½`, and
+  `all_strip_zeros_principal_of_tempered_bridge` closes the strip once the bridge hypothesis is given.
+- `MellinPlancherelHalfLine`/`MellinPlancherelL2`: Mellin on Re s = ½ is unitary and onto (principal basis complete).
+- `CompletedZetaDilationUnitaryBridge`, `CompletedZetaSpectralAxis`: the common axis Δ = 2s = 1 + 2iτ.
+- `WeilZeroEmbedding`: ℓ²(zeros) embedding, but it ASSUMES OnLine (not usable as the bridge; circular).
+- `AdelicPoissonStatement`, `Upstream/RatFiniteAdeleRing*` (Schwartz–Bruhat): the adelic carrier for Meyer's space.
+So the whole downstream chain to `RiemannHypothesis` is already in Lean. The single missing input is the hypothesis
+`hbridge` / `ArithmeticPhysicsCorrespondence`: a non-circular construction (from Meyer's modes via the fold) that each
+zero gives a tempered centered functional. That is the target; nothing else needs rebuilding.
