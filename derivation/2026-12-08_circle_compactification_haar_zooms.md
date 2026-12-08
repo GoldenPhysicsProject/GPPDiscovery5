@@ -34,3 +34,12 @@ So the whole obstruction is concentrated at the single point z = 1 (the fold poi
 
 ## Novelty
 H² / W_n formulation: Noor 2019; Dixit–Ghosh–… 2111.05398, 2203.05030. C_n isometry: Nordgren 1968. The observation that W_n = M_{D_n}C_n is a coboundary twist by g = 1/(1−z), concentrating the obstruction at z = 1, not found in those three; Zenodo check pending.
+
+## 5. Untwisting: primes appear at the fold point (CHECKED; sympy check k ≤ 39, d ≤ 59)
+D_n = g(z)/g(z^n) with g = 1/(1−z), so W_n = M_g C_n M_{1/g}. Set u_k = (1−z) h_k = log(D_k(z)/k). Then
+  C_n u_k = u_{nk} − u_n   (pure Haar-isometric covariance, no weight).
+D_k(z) = ∏_{d|k, d>1} Φ_d(z) (cyclotomic polynomials) and Φ_d(1) = p if d = p^a, else 1, i.e. log Φ_d(1) = Λ(d) (von Mangoldt).
+Hence u_k = Σ_{d|k, d>1} v_d with v_d(z) = log(Φ_d(z)/Φ_d(1)) = log Φ_d(z) − Λ(d), and span{u_k} = span{v_d} (Möbius).
+Reading (HEURISTIC): the basic "fields" are log Φ_d; the vacuum subtraction that makes them vanish at the fold point z = 1 is exactly Λ(d) — the primes live at the fold point.
+Logic: M_{1−z} is bounded, injective, with dense range (1−z outer), so RH ⇒ span{v_d} dense in H² (PROVED from Noor). Converse: OPEN (it would need control of M_{1/(1−z)} at z = 1).
+Target (OPEN): Reeh–Schlieder for (H², vacuum 1, Haar isometries C_n) with local vectors v_d, then transfer back through the single point z = 1.
