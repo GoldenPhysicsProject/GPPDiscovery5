@@ -70,3 +70,23 @@ RH NOT claimed.
 **Converged picture (HEURISTIC → target):** the RH content lives on the Farey points of the circle, not at the single point 1. Approximating the vacuum 1 requires the log-singularities at all roots of unity to cancel in L²-mean, with coefficients obeying Σ c_d Λ(d) → −1. This is the circle form of Franel–Landau (RH ⇔ Farey discrepancy O(N^{½+ε})). OPEN: a direct estimate of that cancellation.
 
 DEAD END logged: "localize at z = 1" — the weight is neutralised piece by piece, nothing to gain there.
+
+## 8. The circle model is the Bost–Connes system; Noor's criterion in its language (Dec 8, 2026)
+
+**Dictionary (PROVED, direct):** on H²(disk) with basis z^m:
+- multiplicative isometries μ_n : z^m ↦ z^{nm} (the Haar zooms C_n of §2);
+- additive phases e(a/d) : f(z) ↦ f(e^{2πi a/d} z), i.e. z^m ↦ e^{2πi am/d} z^m (rotation by Farey points, §7);
+- energy H z^m = (log m) z^m, Tr e^{−βH} = ζ(β) on the span of z^m, m ≥ 1.
+These satisfy the Bost–Connes relations (μ_n e(r) μ_n* = (1/n)Σ_{ns=r} e(s), μ_n*μ_n = 1); this is the regular representation of the BC algebra (Bost–Connes 1995), with an added vacuum Ω = z^0.
+
+**Noor's vectors in BC form (PROVED; sympy-CHECKED k = 2..8 to order 39):**
+with the "log state" L = Σ_{m≥1} z^m/m = −log(1−z),
+  u_k = log((1+z+…+z^{k−1})/k) = (1 − μ_k) L − (log k) Ω.
+The energy of state k is exactly the vacuum coefficient. So:
+
+**Target (equivalent to RH, via Noor 2019 + §6):** (1−z) lies in the closure of span{(1−μ_k)L − (log k)Ω : k ≥ 2} in H²(|1−z|^{−2}dθ).
+In words: the zoom-defects of the log state, each corrected by its own energy times the vacuum, must reach the fold vector 1−z.
+
+**Link to "s = Δ: the Riemann CFT" (v5, Toupin, Dec 2026), §7:** the paper's Möbius orbit S_N = −Σ μ(k) U_k{1/x}, U_k f(x) = f(kx), is the same structure on L²(0,∞): U_k is the half-line version of μ_k, and the fractional part {·} is the ℝ/ℤ wrap (Decoding Reality v5.1 conclusion: "no circle is required; only the group structure of ℝ/ℤ").
+
+**Honest status:** the BC system is a theory built with no zeros (open item 1 of the paper wants exactly this kind of object), but its Hamiltonian spectrum is {log n}, not the zeros. The zeros enter only through the Noor/e_corr pairing, i.e. the open step is unchanged: identify the pairing. Connes' sign obstruction (paper item 4) is the known wall for BC-type routes. RH not claimed. NEXT: the KMS/Haar state at β = 1 restricted to span{u_k}: compute its Gram matrix ⟨u_j,u_k⟩ in the weighted norm in closed form (Λ, φ, log terms).
