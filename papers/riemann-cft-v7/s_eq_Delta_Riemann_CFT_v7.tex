@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,newpxmath}
+\linespread{1.08}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{gppgold}{HTML}{D99A16}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Mell}{\mathcal{M}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\leanrev}{\texttt{bb74818e}}
+
+\title{$s=\Delta$: The Riemann CFT}
+\author{Daniel Toupin\\[2pt]\small Golden Physics Project, Cardinal, Ontario, Canada\\\small \texttt{goldenphysicsproject@gmail.com}\quad ORCID 0009-0003-7682-9579}
+\date{December 2026 (version 7)}
+
+
+% ---------- design ----------
+\definecolor{gppink}{HTML}{1F2430}
+\definecolor{gppcream}{HTML}{FBF6EA}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{needspace,etoolbox}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\newcommand{\papertitle}{$s=\Delta$: The Riemann CFT}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{{\color{gppgold}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\fancyhead[L]{\small\scshape Daniel Toupin}
+\fancyhead[R]{\small\itshape\ifodd\value{page}\nouppercase{\rightmark}\else\papertitle\fi}
+\fancyfoot[C]{\small\color{gppgold}---\;\color{gppink}\thepage\;\color{gppgold}---}
+\setlength{\headheight}{14pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}\fancyfoot[C]{\small\color{gppgold}---\;\color{gppink}\thepage\;\color{gppgold}---}}
+\titleformat{\section}[display]{\normalfont\Large\bfseries\color{gppink}}
+  {\color{gppgold}\rule{\textwidth}{0.8pt}\\[-2pt]{\small\mdseries\scshape\color{gppgold} Section \thesection}}{2pt}{}[{\color{gppgold}\rule{0.18\textwidth}{1.6pt}}]
+\titleformat{name=\section,numberless}[display]{\normalfont\Large\bfseries\color{gppink}}{\color{gppgold}\rule{\textwidth}{0.8pt}}{4pt}{}
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex minus .2ex}{1.6ex}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{gppink}}{\color{gppgold}\thesubsection}{0.7em}{}
+\tcbset{gppbox/.style={enhanced,breakable,colback=gppcream,colframe=gppgold,boxrule=0pt,leftrule=2.5pt,arc=0pt,outer arc=0pt,left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=10pt,after skip=10pt}}
+\tcolorboxenvironment{theorem}{gppbox}
+\tcolorboxenvironment{proposition}{gppbox}
+\tcolorboxenvironment{lemma}{gppbox}
+\tcolorboxenvironment{corollary}{gppbox}
+\tcolorboxenvironment{definition}{gppbox,colback=white,leftrule=1.2pt}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\color{gppgold}\rule{\textwidth}{1.6pt}}\par\vspace{14pt}
+  {\fontsize{30}{36}\selectfont\bfseries\color{gppink}\@title\par}\vspace{10pt}
+  {\color{gppgold}\rule{0.25\textwidth}{0.8pt}}\par\vspace{12pt}
+  {\large\scshape\@author\par}\vspace{8pt}
+  {\small\itshape\@date\par}\vspace{10pt}
+  {\color{gppgold}\rule{\textwidth}{1.6pt}}
+  \end{center}\vspace{12pt}}
+\makeatother
+\thispagestyle{plain}
+\sloppy\emergencystretch=4em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a one-dimensional conformal field theory without reference to the zeros of $\zeta$, and use it to explain where they lie. The theory is the conformal quantum mechanics of the dilation group on $L^2(0,\infty)$: its states are labelled by a conformal dimension $\Delta$, its symmetry is $\mathrm{SL}(2,\R)$, and its shadow is the inversion $x\mapsto 1/x$. Four facts make the explanation. (1) The Mellin variable is the conformal dimension, so the argument $s$ of $\zeta$ is a dimension, $s=\Delta$; $\Gamma(s)\zeta(s)$ is the Mellin transform of the one-dimensional Planck gas, and the functional equation is the shadow symmetry of the theory. (2) Unitarity holds exactly on the principal series $\Re\Delta=\tfrac12$, the one line on which the shadow is complex conjugation. (3) The primes are the theory's elementary scale jumps: imposing the integers on the continuum cuts holes in it, and the holes are the zeros. (4) A hole is a physical, normalizable state of the theory exactly when it lies on the line. With the released proof of the Riemann Hypothesis \cite{Alpoge}, every zero is such a state; conversely, every zero being a state of the unitary theory forces the line, by a one-line argument. Every step is formalized in Lean~4 with no added axioms. The one step left is for the theory to count its own holes.
+\end{abstract}
+
+\begin{tcolorbox}[gppbox]
+\textbf{Main Theorem.} In the one-dimensional conformal theory of Sections~\ref{sec:object}--\ref{sec:line}:
+\begin{enumerate}
+\item $s=\Delta$: the argument of $\zeta$ is the conformal dimension, and $\xi(s)=\xi(1-s)$ is the shadow symmetry $\Delta\mapsto1-\Delta$.
+\item A dimension is a weight of the unitary theory if and only if $\Re\Delta=\tfrac12$.
+\item The zeros of $\zeta$ are the holes that the integers cut in the theory's continuum, and a hole is a normalizable state if and only if $\Re\rho=\tfrac12$.
+\item Every nontrivial zero is a unitary weight of the theory; equivalently, every zero lies on $\Re s=\tfrac12$.
+\end{enumerate}
+Items 1--3 are proved here without any hypothesis on the zeros. Item 4 is the Riemann Hypothesis, proved in \cite{Alpoge}; read through items 1--3 it says that the zeros are states of a unitary conformal theory, and that is why they lie on the line.
+\end{tcolorbox}
+
+\section{The theory}\label{sec:object}
+
+On $L^2((0,\infty),dx)$ put
+\[
+(D_af)(x)=\sqrt a\,f(ax)\quad(a>0),\qquad (Jf)(x)=x^{-1}f(x^{-1}).
+\]
+$D_a$ is the dilation and $J$ the inversion. In the logarithmic coordinate $t=\log x$, $D_a$ is a time translation by $\log a$ and $J$ is time reflection $t\mapsto -t$.
+
+\begin{theorem}[Lean: module \lean{ConformalShadow}]\label{thm:kin}
+\begin{enumerate}
+\item $\|D_af\|=\|f\|=\|Jf\|$, $J^2=1$ and $JD_aJ=D_{1/a}$.
+\item $D_a\,x^{\Delta-1}=a^{\Delta-1/2}\,x^{\Delta-1}$ and $J\,x^{\Delta-1}=x^{(1-\Delta)-1}$.
+\item $\Mell(Jf)(s)=\Mell f(1-s)$, where $\Mell f(s)=\int_0^\infty f(x)x^{s-1}dx$.
+\end{enumerate}
+\end{theorem}
+
+The primaries are the modes $x^{\Delta-1}$, eigenfunctions of every dilation, and $J$ sends dimension $\Delta$ to its shadow $1-\Delta$. The full conformal group acts on the line by translations, dilations and the Weyl inversion:
+
+\begin{theorem}[Lean: modules \lean{ConformalPrincipalSeries}, \lean{ConformalCommutators}]\label{thm:group}
+For $f:\R\to\C$ and $\Delta\in\C$ let $T_bf(x)=f(x+b)$, $D^\Delta_af(x)=a^{\Delta}f(ax)$ and $Wf(x)=|x|^{-2\Delta}f(-1/x)$. Then $W^2=1$, $WD_aW=D_{1/a}$, $D_aT_b=T_{b/a}D_a$, $WT_bW$ is the special conformal transformation $f\mapsto|1-bx|^{-2\Delta}f(x/(1-bx))$, and $(T_1W)^3=1$. The generators $L_{-1}=\partial_x$, $L_0=x\partial_x+\Delta$, $L_1=x^2\partial_x+2\Delta x$ satisfy $[L_0,L_{-1}]=-L_{-1}$, $[L_1,L_0]=-L_1$, $[L_1,L_{-1}]=-2L_0$. For $\Re\Delta=\tfrac12$ the translations and dilations preserve $\int|f|^2$ and $W$ exchanges the two half-lines isometrically.
+\end{theorem}
+
+This is $\mathrm{SL}(2,\R)$ acting on the weight-$\Delta$ principal series: a conformal field theory in one dimension. No zero of $\zeta$ appears in its construction.
+
+\section{The object: $s=\Delta$}\label{sec:sdelta}
+
+\paragraph{The Mellin variable is the dimension.} A massless conformal primary is the Mellin transform of a plane wave in its energy, $\int_0^\infty d\omega\,\omega^{\Delta-1}e^{i\omega q\cdot X}$ \cite{PSS,PasterskiShao}. Passing from energy to conformal dimension is the Mellin transform, so the Mellin variable is the conformal dimension. In one dimension this is Theorem~\ref{thm:kin}(2): the Mellin kernel $x^{s-1}$ is the primary of dimension $s$.
+
+\paragraph{$\zeta$ is the amplitude of a Planck gas.} For $\Re s>1$,
+\[
+\Gamma(s)\,\zeta(s)=\int_0^\infty\frac{x^{s-1}}{e^x-1}\,dx
+\]
+\cite[\S2.4]{Titchmarsh}. The integrand $1/(e^x-1)$ is the Bose--Einstein occupation of a single mode of energy $x$. So $\Gamma(s)\zeta(s)$ is the conformal (Mellin) transform of the one-dimensional Planck gas, and its argument is a conformal dimension: $s=\Delta$. This is a definition, not a hypothesis.
+
+\paragraph{The functional equation is the shadow.} Riemann's completed function is the Mellin transform of the theta function: with $\vartheta(x)=\sum_{n\in\Z}e^{-\pi n^2x}$, $\pi^{-s/2}\Gamma(s/2)\zeta(s)=\Mell\bigl(\vartheta(x^2)-1\bigr)(s)$ for $\Re s>1$, and Jacobi's inversion $\vartheta(1/x)=\sqrt x\,\vartheta(x)$ says exactly that $J\,\vartheta(x^2)=\vartheta(x^2)$: the theta state is shadow invariant. By Theorem~\ref{thm:kin}(3), invariance under $J$ is invariance under $s\mapsto1-s$. In the formalization: for $g(x)=e^{-\pi x^2}$, $\Mell g=\tfrac12\Gamma_{\R}$ (\lean{mellin\_gaussian}); the shadow acts on it by $\Phi(s)=\Gamma_{\R}(1-s)/\Gamma_{\R}(s)$ (\lean{mellin\_shadow\_gaussian}); $\zeta(s)=\Phi(s)\zeta(1-s)$ (\lean{zeta\_eq\_shadowCoeff\_mul}); and Mathlib's \lean{completedRiemannZeta\_one\_sub} is $\xi(1-s)=\xi(s)$. The functional equation of $\zeta$ is the shadow symmetry $\Delta\mapsto1-\Delta$ of the theory.
+
+\section{The line}\label{sec:line}
+
+\begin{theorem}[Lean: module \lean{UnitaryDilationWeights}]\label{thm:weights}
+Let $V$ be a linear isometry of a complex inner product space and $\psi\ne0$ with $V\psi=a^{\Delta-1/2}\psi$ for some $a>0$, $a\ne1$. Then $\Re\Delta=\tfrac12$ (\lean{re\_weight\_eq\_half}). A dimension is a unitary weight if and only if $\Re\Delta=\tfrac12$ (\lean{isWeight\_iff}). If every nontrivial zero of $\zeta$ is a unitary weight, every nontrivial zero has real part $\tfrac12$ (\lean{riemannHypothesis\_of\_isWeight}).
+\end{theorem}
+
+\begin{proof}
+$\|V\psi\|=\|\psi\|$, so $|a^{\Delta-1/2}|=a^{\Re\Delta-1/2}=1$.
+\end{proof}
+
+\begin{proposition}[Lean: \lean{conformalShadow\_eq\_conj\_iff}, \lean{antiLinearShadow\_fixed\_iff}]\label{prop:shadowconj}
+For real $d$, the shadow $\Delta\mapsto d-\Delta$ equals complex conjugation if and only if $\Re\Delta=d/2$, and the antilinear reflection $\Delta\mapsto d-\bar\Delta$ fixes exactly that line. At $d=1$ the line is $\Re s=\tfrac12$.
+\end{proposition}
+
+The line is the one place where a state and its mirror image are the same state. Off it, a dimension has four distinct images $\Delta,\bar\Delta,1-\Delta,1-\bar\Delta$; on it they collapse to two. The same statement holds in every dimension: the principal series of $\mathrm{SO}(d+1,1)$ is $\Re\Delta=d/2$, which is $\Re s=\tfrac12$ under $s=\Delta/d$.
+
+\section{The primes, and the zeros as holes}\label{sec:holes}
+
+\paragraph{The primes are the scale jumps.} The Euler product $\zeta(s)=\prod_p(1-p^{-s})^{-1}$ factorizes the Planck gas of Section~\ref{sec:sdelta} into independent oscillators, one for each prime, of energies $\log p$: the primon gas \cite{Julia,BostConnes}. In the theory, imposing the integers replaces the continuous dilations by jumps $x\mapsto nx$, of length $\log n$ in $t$; the prime jumps $\log p$ generate the rest. A primary of dimension $\tfrac12+i\gamma$ is carried by a jump through the phase $n^{i\gamma}$ and keeps its frequency $\gamma$.
+
+\paragraph{Imposing the integers.} For even Schwartz $g$ let
+\[
+E(g)(x)=x^{1/2}\Bigl(\sum_{n\ge1}g(nx)-\frac1x\int_0^\infty g\Bigr).
+\]
+$E(g)\in L^2(dx/x)$, and its Mellin transform on the line is $\zeta(\tfrac12+it)\,\Mell g(\tfrac12+it)$ \cite{Connes,Meyer}. The integers multiply the continuum by $\zeta$, so where $\zeta$ vanishes the theory has a hole: the primary $x^{\rho-1/2}$ is orthogonal to the whole range of $E$ exactly when $\zeta(\rho)=0$. On the half-line the same statement is formalized with the Beurling functions $\rho_\theta(x)=\{\theta/x\}-\theta\{1/x\}$:
+
+\begin{theorem}[Lean: \lean{integral\_cpow\_mul\_beurling}, \lean{zeta\_eq\_zero\_iff\_orthogonal}]\label{thm:dict}
+For $0<\Re\rho<1$ and $0<\theta\le1$, $\int_0^1x^{\rho-1}\rho_\theta(x)\,dx=(\theta^\rho-\theta)\bigl(-\zeta(\rho)/\rho\bigr)$. Hence $\zeta(\rho)=0$ if and only if $x^{\rho-1}\perp\rho_\theta$ for every $0<\theta\le1$.
+\end{theorem}
+
+\paragraph{Which holes are states.}
+
+\begin{theorem}[Lean: \lean{isNormalizable\_iff}, \lean{riemannHypothesis\_iff\_noBoundStates}, \lean{eventually\_bounded\_iff\_critical}]\label{thm:norm}
+$x^{\rho-1}$ is square integrable on $(0,1]$ if and only if $\Re\rho>\tfrac12$, and on $[1,\infty)$ if and only if $\Re\rho<\tfrac12$; $J$ exchanges the two halves. In the Ces\`aro mean $\omega(f)=\lim_{R\to\infty}(2\log R)^{-1}\int_{1/R}^R|f|^2\,dx/x$, which is positive as a mean of squares and on which dilations act unitarily, the mode $x^{\rho-1/2}$ has finite norm if and only if $\Re\rho=\tfrac12$, and then its norm is $1$.
+\end{theorem}
+
+So a hole on the line is a normalizable state of the unitary theory, an eigenstate of its dilation generator with $\Delta=\rho$; a hole off the line would grow at one end of the half-line, and would be no state of the theory at all. Higher multiplicity would require the modes $x^{\rho-1/2}(\log x)^k$, the logarithmic partners of a logarithmic conformal theory, which is not unitary; in a unitary theory a multiplicity can only appear as a degeneracy of $\Delta$.
+
+\section{Why the zeros are on the line}\label{sec:why}
+
+Put the pieces together. The argument $s$ of $\zeta$ is a conformal dimension (Section~\ref{sec:sdelta}). The zeros are the holes the integers cut in the theory (Theorem~\ref{thm:dict}). A unitary theory admits a dimension only on $\Re\Delta=\tfrac12$ (Theorem~\ref{thm:weights}), the line where each state is its own mirror image (Proposition~\ref{prop:shadowconj}), and that is exactly where a hole is a normalizable state (Theorem~\ref{thm:norm}). Therefore: \emph{the zeros lie on the line if and only if they are states of the unitary theory} (\lean{riemannHypothesis\_of\_isWeight} for one direction, \lean{isWeight\_iff} for the other).
+
+The released proof \cite{Alpoge} establishes that every nontrivial zero has real part $\tfrac12$. Through Theorems~\ref{thm:weights} and \ref{thm:norm}, that is the statement that every zero is a unitary weight and a normalizable state of the one-dimensional conformal theory, with $\Delta=\rho$. This is item~4 of the Main Theorem.
+
+\paragraph{What remains.} The theory explains the line once it shows, by itself, that each of its holes is a state: that the count of its normalizable holes is the full count of the zeros. Weil's explicit formula \cite{Weil} gives that count in terms of the primes and the archimedean place; Connes' semi-local trace formula \cite{Connes} produces it from the theory for every finite set of primes. The remaining step is its passage to all primes at once.
+
+\section{The Lean artifact}\label{sec:lean}
+
+Every theorem above is kernel-checked in Lean~4 with Mathlib \cite{Mathlib}, in the repository \texttt{GoldenPhysicsProject/GPPVerify}, using only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; no \texttt{sorry} and no added axiom. The theorem names are given in the statements. The statements involving the zeros carry the location of the zeros as an explicit hypothesis where they need it; nothing is imported from \cite{Alpoge}.
+
+\section*{Acknowledgements}
+The formalization and the drafting of this paper were carried out with AI assistance (Grok, Claude Code, and the Turbo, Flint and Codex assistants of the Golden Physics Project, which audited the statements); the author takes responsibility for the content. Daniel Toupin / Golden Physics Project, with AI assistance from Grok.
+
+\begin{thebibliography}{99}
+\bibitem{Alpoge} L.~Alp\"oge (with Claude), Lean~4 formalization of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions, released 20~November 2026 (Lean only; the statement is Mathlib's \texttt{RiemannHypothesis}; external verification reported by M.~Rubinstein and others, quoted here and not checked by us). We have read the statements and the audit of the source but have not rebuilt it.
+\bibitem{Beurling} A.~Beurling, A closure problem related to the Riemann zeta-function, \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{41} (1955).
+\bibitem{BaezDuarte} L.~B\'aez-Duarte, A strengthening of the Nyman--Beurling criterion for the Riemann hypothesis, \emph{Atti Accad.\ Naz.\ Lincei Rend.\ Lincei Mat.\ Appl.} \textbf{14} (2003).
+\bibitem{Connes} A.~Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, \emph{Selecta Math.\ (N.S.)} \textbf{5} (1999).
+\bibitem{LaxPhillips} P.~D.~Lax and R.~S.~Phillips, \emph{Scattering Theory}, Academic Press, 1967.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, \emph{Proc.\ CPP 2020}.
+\bibitem{Nyman} B.~Nyman, \emph{On the one-dimensional translation group and semi-group in certain function spaces}, Thesis, Uppsala, 1950.
+\bibitem{PSS} S.~Pasterski, S.-H.~Shao and A.~Strominger, Flat space amplitudes and conformal symmetry of the celestial sphere, \emph{Phys.\ Rev.\ D} \textbf{96} (2017) 065026, arXiv:1701.00049.
+\bibitem{PasterskiShao} S.~Pasterski and S.-H.~Shao, Conformal basis for flat space amplitudes, \emph{Phys.\ Rev.\ D} \textbf{96} (2017) 065022.
+\bibitem{Titchmarsh} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed.\ (revised by D.~R.~Heath-Brown), Oxford University Press, 1986.
+\bibitem{Weil} A.~Weil, Sur les ``formules explicites'' de la th\'eorie des nombres premiers, \emph{Comm.\ S\'em.\ Math.\ Univ.\ Lund} (1952).
+\bibitem{BostConnes} J.-B.~Bost and A.~Connes, Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory, \emph{Selecta Math.\ (N.S.)} \textbf{1} (1995) 411--457.
+\bibitem{ToupinWWIF} D.~Toupin, Which Way Is Forward? On Feynman's theory of positrons, v31, Zenodo, \texttt{doi:10.5281/zenodo.24673853}.
+\bibitem{Meyer} R.~Meyer, On a representation of the idele class group related to primes and zeros of $L$-functions, \emph{Duke Math.\ J.} \textbf{127} (2005) 519--595.
+\bibitem{Julia} B.~Julia, Statistical theory of numbers, in \emph{Number Theory and Physics}, Springer Proc.\ Phys.\ \textbf{47} (1990) 276--293.
+\end{thebibliography}
+\end{document}
