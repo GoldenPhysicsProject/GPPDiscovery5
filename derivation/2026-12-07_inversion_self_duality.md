@@ -16,3 +16,13 @@ Via y = s/(1−s), y ↦ 1/y is s ↦ 1 − s, and on the modular axis it is S. 
 (PROVED, modularity). Target: F_ρ is J-self-dual, i.e. it equals its own hologram including the conjugation. By
 `prim_selfDual_iff` this puts Δ = ρ on the line. What modularity gives is invariance without the conjugation; the missing
 input is the reality of the mode (conj F_ρ matched to F_ρ). RH not claimed.
+
+## WWIF form of the target (Daniel, Dec 7): exact restatement, not a proof
+Zero quadruplet {ρ, ρ̄, 1−ρ, 1−ρ̄} = lifts {++, −−, −+, +−}. On the line the anti-aligned pair falls onto the aligned pair
+(1−ρ̄ = ρ, 1−ρ = ρ̄): four lifts collapse to two, and only χ = ± is visible. RH ⇔ no zero ever shows its hidden lift label.
+
+## Primes live on the circle (CHECKED, elementary)
+On Re s = ½ each prime enters as p^{−s} = p^{−1/2}·e^{−it log p}: fixed size, pure phase. The primes act as rotations p^{it},
+which preserve length only on the line. So "primes are phases on the circle" is the statehood lemma's norm-preserving flow.
+Next (OPEN): the space where all primes rotate together (prior art: Connes' scaling action on the adele class space); show
+the zero modes are its states, and then the line follows.
