@@ -31,3 +31,16 @@ Pasterski's Δ's are on the line because they are the normalizable basis. They a
 
 ## 5. The concrete attack (OPEN)
 In Benjamin–Chang form, the target is a positivity statement inside a unitary CFT: the oscillating remainder R(T) in the scalar density must be O(T^{c/2−3/4+ε}). Physics supplies positivity for free, since operator counts are non-negative (N(Δ) is nondecreasing) and the OPE is reflection positive. NEXT: pick the cleanest theory, the ℤ^c lattice boson, where 𝒮 is lattice data and the remainder is a lattice-point error term (an Epstein-zeta problem). Find which reflection-positive quantity of the CFT controls R(T). Then test whether positivity of the density alone bounds the envelope, or whether (as in Connes' obstruction) the sign goes the wrong way. Labels: §§1–3 PROVED (literature), §4 GAP named precisely, §5 OPEN. RH not claimed.
+
+## 6. Pasterski–Shao (arXiv:1705.01027), read directly — the mechanism, and where ζ sits in it
+**Their theorem:** the scalar conformal primary wavefunctions with Δ ∈ d/2 + iℝ span a complete set of normalizable solutions. For massless fields, momentum space goes to the conformal basis by a **Mellin transform** in the energy ω, φ_Δ ∝ ∫₀^∞ dω ω^{Δ−1} e^{iω q·x}. The line Re Δ = d/2 is the Mellin–Plancherel line, where the Mellin transform is unitary on L²(ℝ₊), with the Haar measure dω/ω weighted. So the principal series is the unitarity line of the *multiplicative* group ℝ₊, which is the same group that ζ's Mellin integral lives on (PROVED, standard).
+
+**Where ζ sits (PROVED, one-line identity):** take a massless boson in a thermal (Planck) state, occupation n(ω) = 1/(e^{βω} − 1). Its conformal primary (Mellin) component at dimension Δ is
+  ∫₀^∞ dω ω^{Δ−1} / (e^{βω} − 1) = β^{−Δ} Γ(Δ) ζ(Δ).
+For fermions (Fermi–Dirac occupation) it is β^{−Δ} Γ(Δ)(1 − 2^{1−Δ}) ζ(Δ), which is the boson/fermion pairing of the primon gas.
+
+**Dimension match:** the principal series Re Δ = d/2 equals the critical line Re Δ = ½ exactly when d = 1. That's a celestial circle, i.e. flat 2+1 spacetime, and it matches the team's "d = 1 arithmetic theory".
+
+**Reading (exact statement, not analogy):** decompose a thermal massless gas in 2+1 dimensions into celestial conformal primaries. A zero of ζ at Δ = ½ + iγ is a principal-series primary that is **completely absent** from the thermal state, a hole in the conformal spectrum of the Planck gas. RH ⇔ every zero of the continued celestial thermal weight Γ(Δ)ζ(Δ) in 0 < Re Δ < 1 lies in the normalizable (principal-series) basis.
+
+**Honest gap:** Pasterski–Shao's theorem says which Δ's make a *complete normalizable basis*. It says nothing about where the zeros of a particular weight function fall. Unitarity of the Mellin map alone does not force the zeros onto its line (that is the same dead end as §2). The missing step is still §4's: show that a zero is forced to be a normalizable (principal-series) object. Novelty: the Bose-integral identity is classical; framing it as the celestial decomposition of a thermal gas is to be checked (arXiv + Zenodo) before any claim. RH not claimed.
