@@ -54,3 +54,19 @@ In that weighted space the vacuum 1 has infinite norm — the same obstruction a
 DEAD END (logged): Reeh–Schlieder via Haar zooms on the circle. It proves only what is already unconditional (density in H², Noor Thm 9; compact-open density, Thm 10); it cannot see the weight at z = 1.
 OPEN target (exact): completeness of {log Φ_d(z) − Λ(d)} in H²(|1−z|^{−2}dθ) modulo approximating (1−z). Equivalent to RH; attack it at the single point z = 1 (local behaviour of Σ c_d (log Φ_d − Λ(d)) near the fold point).
 RH NOT claimed.
+
+## 7. Local analysis at the fold point z = 1 (Dec 8, 2026)
+
+**PROVED (elementary; sympy-CHECKED d = 2..79):**
+- For d ≥ 2, Φ_d is palindromic of degree φ(d), so Φ_d'(1)/Φ_d(1) = φ(d)/2. Also Φ_d(0) = 1.
+- Hence v_d(z) = log Φ_d(z) − Λ(d) **vanishes at z = 1**, and v_d(z)/(1−z) → −φ(d)/2 there (Euler's φ appears).
+- So every prime piece cancels the weight 1/|1−z|² by itself: near z = 1 all the functions g_d := v_d/(1−z) are smooth. **The fold point is not a local obstruction.** This corrects the "all RH sits at z = 1" phrasing of §6.
+- Inner product with the vacuum: ⟨g_d, 1⟩_{H²} = g_d(0) = −Λ(d). The von Mangoldt function is the vacuum overlap of each piece.
+
+**Where the singularities really are:** g_d has logarithmic singularities exactly at the primitive d-th roots of unity e^{2πi a/d}, i.e. at the Farey fractions a/d on the circle (z = 1 is the fraction 0/1 = 1/1, where the singularity is removed by subtracting Λ(d)).
+
+**Status of the target:** since u_k = Σ_{d|k, d>1} v_d, span{g_d} = span{h_k}; the weighted target of §6 is exactly Noor's criterion RH ⇔ 1 ∈ closure span{h_k} in H². It is a restatement, not new content (labelled honestly).
+
+**Converged picture (HEURISTIC → target):** the RH content lives on the Farey points of the circle, not at the single point 1. Approximating the vacuum 1 requires the log-singularities at all roots of unity to cancel in L²-mean, with coefficients obeying Σ c_d Λ(d) → −1. This is the circle form of Franel–Landau (RH ⇔ Farey discrepancy O(N^{½+ε})). OPEN: a direct estimate of that cancellation.
+
+DEAD END logged: "localize at z = 1" — the weight is neutralised piece by piece, nothing to gain there.
