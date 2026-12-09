@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,newpxmath}
+\linespread{1.08}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\usepackage{xcolor}
+\definecolor{gppgold}{HTML}{D99A16}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Mell}{\mathcal{M}}
+\renewcommand{\Re}{\operatorname{Re}}
+
+
+\title{A Fermion on the Fold: Horizons, Prime Gases and the Determinant $\xi$}
+\author{Daniel Toupin\\[2pt]\small Golden Physics Project, Cardinal, Ontario, Canada\\\small \texttt{goldenphysicsproject@gmail.com}\quad ORCID 0009-0003-7682-9579}
+\date{December 2026}
+
+
+% ---------- design ----------
+\definecolor{gppink}{HTML}{1F2430}
+\definecolor{gppcream}{HTML}{FBF6EA}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{needspace,etoolbox}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\newcommand{\papertitle}{A Fermion on the Fold}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{{\color{gppgold}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\fancyhead[L]{\small\scshape Daniel Toupin}
+\fancyhead[R]{\small\itshape\ifodd\value{page}\nouppercase{\rightmark}\else\papertitle\fi}
+\fancyfoot[C]{\small\color{gppgold}---\;\color{gppink}\thepage\;\color{gppgold}---}
+\setlength{\headheight}{14pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}\fancyfoot[C]{\small\color{gppgold}---\;\color{gppink}\thepage\;\color{gppgold}---}}
+\titleformat{\section}[display]{\normalfont\Large\bfseries\color{gppink}}
+  {\color{gppgold}\rule{\textwidth}{0.8pt}\\[-2pt]{\small\mdseries\scshape\color{gppgold} Section \thesection}}{2pt}{}[{\color{gppgold}\rule{0.18\textwidth}{1.6pt}}]
+\titleformat{name=\section,numberless}[display]{\normalfont\Large\bfseries\color{gppink}}{\color{gppgold}\rule{\textwidth}{0.8pt}}{4pt}{}
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex minus .2ex}{1.6ex}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{gppink}}{\color{gppgold}\thesubsection}{0.7em}{}
+\tcbset{gppbox/.style={enhanced,breakable,colback=gppcream,colframe=gppgold,boxrule=0pt,leftrule=2.5pt,arc=0pt,outer arc=0pt,left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=10pt,after skip=10pt}}
+\tcolorboxenvironment{theorem}{gppbox}
+\tcolorboxenvironment{proposition}{gppbox}
+\tcolorboxenvironment{lemma}{gppbox}
+\tcolorboxenvironment{corollary}{gppbox}
+\tcolorboxenvironment{definition}{gppbox,colback=white,leftrule=1.2pt}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\color{gppgold}\rule{\textwidth}{1.6pt}}\par\vspace{14pt}
+  {\fontsize{23}{28}\selectfont\bfseries\color{gppink}\@title\par}\vspace{10pt}
+  {\color{gppgold}\rule{0.25\textwidth}{0.8pt}}\par\vspace{12pt}
+  {\large\scshape\@author\par}\vspace{8pt}
+  {\small\itshape\@date\par}\vspace{10pt}
+  {\color{gppgold}\rule{\textwidth}{1.6pt}}
+  \end{center}\vspace{12pt}}
+\makeatother
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{obligation}[theorem]{Open Obligation}
+\tcolorboxenvironment{obligation}{gppbox,colback=white,leftrule=2.5pt}
+\newcommand{\st}[1]{\textsc{[#1]}\ }
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Fock}{\mathcal{F}}
+\hypersetup{pdfauthor={Daniel Toupin},pdftitle={A Fermion on the Fold: Horizons, Prime Gases and the Determinant xi},pdfsubject={Unruh effect, thermofield double, Bisognano-Wichmann, primon gas, fermion determinant, Riemann xi},pdfkeywords={Riemann zeta, xi function, Tate, Fredholm determinant, fermion, primon gas, Unruh effect, Bisognano-Wichmann, modular theory}}
+
+\emergencystretch=2em
+\emergencystretch=2em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Quantum gravity admits no global symmetries, so CPT must be gauged. At a horizon CPT acts as the mirror that exchanges the two exterior copies of spacetime: by Bisognano--Wichmann it is the modular conjugation of the wedge, and the boost it reverses is, on the horizon itself, a dilation. Gauging it identifies the two copies, which we call the \emph{fold}. We follow a free Dirac field through this construction. The fold turns the horizon's continuous dilation spectrum into a discrete one whose constituents are the primes, an ideal gas with energies $\varepsilon_0\log p$ whose bosonic partition function is $\zeta$ and whose fermionic index is $1/\zeta$. The fermion determinant of the folded system is the Riemann function $\xi$: $\xi(\tfrac12+z)/\xi(\tfrac12)=\det(1+uA)$ with $u=z^2$. A massless fermion mode on the fold is a Weyl pair; a mode off the fold would be a massive four-component Dirac quartet, and unitarity forbids it. We state what an observer would measure: Fermi--Dirac Unruh and Hawking spectra, log-periodic corrections to horizon entropy, and echoes at rapidities $\log n$. One construction remains: to build the positive, unitary fermion operator of the horizon from the primes alone. Proofs are in the companion paper \cite{Companion}.
+\end{abstract}
+
+\section{Why the fold}\label{sec:why}
+
+The one structural fact about quantum gravity that almost every approach agrees on is that it has no global symmetries: every exact symmetry is gauged \cite{BanksSeiberg}, and in AdS/CFT this is a theorem \cite{HarlowOoguri}. CPT is a symmetry of every relativistic quantum field theory, and it is global in effective field theory; in quantum gravity it should therefore be gauged \cite{BGP}. To gauge a symmetry is to declare that states related by it are the same physical state.
+
+At a horizon, CPT has a concrete form. A horizon divides spacetime into two exterior copies, the two Rindler wedges or the two exteriors of the eternal black hole. The vacuum is a single entangled state of the two copies, the thermofield double \cite{Israel,HH}, and the antiunitary map that exchanges them is its modular conjugation $J$, which Bisognano and Wichmann identified as CPT composed with a rotation \cite{BW1,BW2}. Gauging CPT at the horizon is therefore the identification of the two copies through $J$. We call this identification the \emph{fold}, and the horizon is its fixed surface: all surface, like a mirror.
+
+The thread of the paper is a chain of four arrows:
+\[
+\begin{aligned}
+&\text{no global symmetries}\ \Longrightarrow\ \text{CPT gauged}\ \Longrightarrow\ \text{the fold at the horizon}\\
+&\qquad\Longrightarrow\ \text{a discrete fermion spectrum built from primes}\ \Longrightarrow\ \xi=\det(1+uA).
+\end{aligned}
+\]
+The first arrow is the quantum-gravity input. The second is standard. The third is the step whose physical form is proposed in \cite{BGP} and whose arithmetic form we give; the last is a theorem. This is a paper about horizons. The Riemann function appears because it is the determinant the fold produces. Status labels are collected in Table~\ref{tab:status}.
+
+\section{The horizon and its two copies}\label{sec:horizon}
+
+Near any non-extremal horizon the metric is Rindler. For Schwarzschild, with $f(r)=1-r_s/r$, $r_s=2GM/c^2$ and surface gravity $\kappa=c^4/4GM$, write $r=r_s+\rho^2/4r_s$; for $\rho\ll r_s$,
+\[
+ds^2\simeq-\Bigl(\frac{\kappa\rho}{c^2}\Bigr)^2c^2dt^2+d\rho^2+r_s^2\,d\Omega^2 ,
+\]
+which is the Rindler wedge times a sphere. In null coordinates $x^\pm=ct\pm x$ of the flat model, the right wedge is $W_R=\{x^+>0,\,x^-<0\}$, the left wedge is $W_L=-W_R$, and the boost of rapidity $\eta$ is $x^\pm\mapsto e^{\pm\eta}x^\pm$. The future horizon is $\mathcal H^+=\{x^-=0,\,x^+>0\}$ (Fig.~\ref{fig:rindler}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.25,>=Stealth]
+\fill[gppcream] (0,0)--(2.2,2.2)--(2.2,-2.2)--cycle;
+\fill[gppcream] (0,0)--(-2.2,2.2)--(-2.2,-2.2)--cycle;
+\draw[gppgold,very thick] (-2.2,-2.2)--(2.2,2.2) node[above right,black]{\small $\mathcal H^+$: $x^-=0$};
+\draw[gppgold,very thick] (-2.2,2.2)--(2.2,-2.2) node[below right,black]{\small $\mathcal H^-$};
+\begin{scope}
+\clip (-2.2,-2.2) rectangle (2.2,2.2);
+\foreach \r in {0.6,1.1,1.6}{\draw[gppink,thin,domain=-1.3:1.3,samples=40] plot ({\r*cosh(\x)},{\r*sinh(\x)});
+\draw[gppink,thin,domain=-1.3:1.3,samples=40] plot ({-\r*cosh(\x)},{\r*sinh(\x)});}
+\end{scope}
+\node[fill=gppcream,inner sep=1pt] at (0.85,0) {$W_R$}; \node[fill=gppcream,inner sep=1pt] at (-0.85,0) {$W_L$};
+\draw[->,very thick,gppink] (1.6*1.185,-1.6*0.6367) -- ++(0,0.01) ;
+\draw[->,very thick,gppink,domain=-0.6:0.6,samples=30] plot ({1.6*cosh(\x)},{1.6*sinh(\x)});
+\node[right,align=left] at (2.25,0.3) {\small boost $\Delta^{it}$\\[-1pt]\small (modular flow)};
+\draw[<->,thick,dashed] (-1.25,-1.45) to[bend right=30] node[below]{\small $J$ (CPT$\cdot R(\pi)$): the fold} (1.25,-1.45);
+\fill (0,0) circle (1.3pt);
+\end{tikzpicture}
+\caption{The two copies. The vacuum is one entangled state of $W_L$ and $W_R$. Its modular flow is the boost (hyperbolae), which on $\mathcal H^+$ is the dilation $x^+\mapsto e^\eta x^+$; its modular conjugation $J$ exchanges the wedges. Gauging $J$ folds the two copies onto one.}
+\label{fig:rindler}
+\end{figure}
+
+For a free fermion with one-particle modes of energy $\varepsilon_k$ in each wedge, the global vacuum restricted to the two wedges is the fermionic thermofield double
+\begin{equation}\label{eq:tfd}
+|\Omega\rangle=\prod_k\frac{|0_k\tilde0_k\rangle+e^{-\beta\varepsilon_k/2}\,|1_k\tilde1_k\rangle}{\sqrt{1+e^{-\beta\varepsilon_k}}},\qquad \langle\Omega|\Omega\rangle=1,\qquad Z_F=\prod_k\bigl(1+e^{-\beta\varepsilon_k}\bigr)=\det\bigl(1+e^{-\beta h}\bigr),
+\end{equation}
+where the tilde marks the mirror copy and $h$ is the one-particle Hamiltonian. Tracing out one copy leaves the Gibbs state $e^{-\beta H}/Z_F$: each mode is occupied with the Fermi--Dirac probability $(e^{\beta\varepsilon}+1)^{-1}$. The normalization of the two-copy state is a determinant because each mode is occupied $0$ or $1$ times. A boson gives $\prod_k(1-e^{-\beta\varepsilon_k})^{-1}$, an inverse determinant. Fermions make zeros of the partition function; bosons make poles.
+
+In the Minkowski vacuum the inverse temperature with respect to rapidity is $2\pi$. An observer at fixed proper acceleration $a$ sees the Unruh temperature \cite{Unruh,CHM}, and a static observer far from a black hole sees the Hawking temperature \cite{Hawking}:
+\begin{equation}\label{eq:temps}
+T_U=\frac{\hbar a}{2\pi c\,k_B}\approx 4.05\times10^{-21}\,\mathrm K\Bigl(\frac{a}{1\,\mathrm{m\,s^{-2}}}\Bigr),\qquad
+T_H=\frac{\hbar c^3}{8\pi G M k_B}\approx 6.17\times10^{-8}\,\mathrm K\Bigl(\frac{M_\odot}{M}\Bigr).
+\end{equation}
+For the Dirac field the Rindler modes are Fermi--Dirac occupied, $(e^{\hbar\omega/k_BT_U}+1)^{-1}$ \cite{CHM}. A black hole emits spin-$\tfrac12$ quanta at the rate $\frac{dN}{dt\,d\omega}=\frac{1}{2\pi}\sum_{\ell}\Gamma_{\ell}(\omega)\,(e^{\hbar\omega/k_BT_H}+1)^{-1}$ per helicity, with greybody factors $\Gamma_\ell$ computed by Page \cite{Page}.
+
+\section{The boost is the modular flow, and on the horizon it is a dilation}\label{sec:modular}
+
+Bisognano and Wichmann proved, for any Wightman field and the free Dirac field in particular \cite{BW1,BW2}, that the vacuum's modular data for the wedge algebra $\mathcal M(W_R)$ are
+\begin{equation}\label{eq:BW}
+\Delta^{it}=U(\text{boost by rapidity }-2\pi t),\qquad J=\Theta\,U(R_1(\pi)),\qquad J\,\mathcal M(W_R)\,J=\mathcal M(W_L),
+\end{equation}
+with $\Theta$ the CPT operator. So the modular Hamiltonian $K=-\log\Delta$ is $2\pi$ times the boost generator, the restriction of the vacuum to one wedge is thermal at $\beta=2\pi$, and $J$ is a CPT transformation that exchanges the two copies.
+
+On the horizon $\mathcal H^+$ the boost acts as $x^+\mapsto e^\eta x^+$, a dilation of the null coordinate $x=x^+\in(0,\infty)$. On horizon wavefunctions it is the unitary $(D_af)(x)=\sqrt a\,f(ax)$, and its eigenmodes are the conformal primaries
+\begin{equation}\label{eq:primaries}
+f_s(x)=x^{s-1},\qquad D_a f_s=a^{s-\frac12}f_s,\qquad s=\tfrac12+i\omega,\ \omega\in\R .
+\end{equation}
+The Mellin transform diagonalizes $D_a$, and the dilation generator has continuous spectrum $\omega\in\R$, which is exactly the line $\Re s=\tfrac12$. This is the principal series of $\mathrm{SL}(2,\R)$, the unitary conformal dimensions $\Delta=s$ \cite{Toupinv8}. A dimension off the line would be a mode that grows or decays under the boost: it is not normalizable and has no unitary time evolution.
+
+The horizon's mirror acts on dimensions as well. The antiunitary inversion $(\mathcal Jf)(x)=x^{-1}\overline{f(1/x)}$ sends $f_s$ to $f_{1-\bar s}$, so on dimensions it is the reflection
+\begin{equation}\label{eq:fold}
+\tau:\ s\longmapsto1-\bar s ,
+\end{equation}
+whose fixed set is the line $\Re s=\tfrac12$. The fold fixes exactly the unitary dimensions. A Rindler observer at acceleration $a$ measures the dilation frequency $\omega$ as the physical frequency $a\omega/c$.
+
+\section{Gauging the fold discretizes the horizon}\label{sec:gauge}
+
+Before the fold, the horizon has a continuum of modes $\omega\in\R$. Betzios, Gaddam and Papadoulaki \cite{BGP} took the near-horizon Schwarzschild S-matrix in the dilation form of \cite{BGP16}, with eigenfunctions $|V|^{-1/2+iE/\hbar}$ of dimension $\Delta=\tfrac12-iE/\hbar$ in the principal series, and imposed gauged CPT as a quantum boundary condition identifying CPT-conjugate wavefunctions on the Planckian hyperbolae $UV=\pm h$. The continuum becomes discrete: in their semiclassical analysis the allowed energies satisfy $\zeta(\tfrac12-iE/\hbar)=\zeta(\tfrac12+iE/\hbar)=0$ for one parity of partial waves and the corresponding condition for the Dirichlet $\beta$ function for the other. Earlier, Giri \cite{Giri} obtained the zeros as near-horizon normal modes of a massive scalar field, using area quantization to break the continuous scale symmetry to a discrete one together with a boundary condition.
+
+The fold of the present paper is the same physical step: \emph{the identification of the two copies by the horizon's CPT}. What we add is its arithmetic content. The discrete scale symmetry that survives on the horizon is the set of dilations $x\mapsto nx$ by positive integers, boosts of rapidity $\log n$, and these are generated by the prime boosts $\log p$. The fold acts at every prime separately (\S\ref{sec:primes}), and the fermion determinant it produces is $\xi$ (\S\ref{sec:det}). What neither \cite{BGP} nor \cite{Giri} supplies, and what we do not supply either, is the unitarity of the discrete spectrum derived from the primes: in both papers the spectrum is selected by a boundary condition, and the positivity that would force it onto the line is not derived (\S\ref{sec:open}).
+
+\section{The constituents: a prime gas with two copies per prime}\label{sec:primes}
+
+Give the horizon one bosonic oscillator for each prime $p$, with energy $\varepsilon_0\log p$. A multi-particle state is a list of occupation numbers, which by unique factorization is an integer $n=\prod p^{k_p}$ with energy $\varepsilon_0\log n$. At inverse temperature $\beta$ put $s=\beta\varepsilon_0$. Then \cite{Julia,Spector}
+\begin{equation}\label{eq:primon}
+Z_B(s)=\sum_{n\ge1}n^{-s}=\zeta(s)=\det\bigl(1-e^{-sh}\bigr)^{-1},\qquad
+\Tr_F(-1)^Fe^{-sH}=\sum_{n\ge1}\frac{\mu(n)}{n^{s}}=\frac1{\zeta(s)}=\det\bigl(1-e^{-sh}\bigr),
+\end{equation}
+for $\Re s>1$, with $h$ the one-particle Hamiltonian ($h\,e_p=\log p\,e_p$) and the Möbius function $\mu(n)=(-1)^F$ on the squarefree fermionic states. The pole of $\zeta$ at $s=1$ is a Hagedorn point at $k_BT=\varepsilon_0$: the number of states below energy $E$ is $e^{E/\varepsilon_0}$. Bost and Connes realized this gas as an operator-algebraic KMS system with time evolution $n^{it}$ and partition function $\zeta(\beta)$, with a phase transition at $\beta=1$ \cite{BostConnes}. The phases $n^{it}$ are the horizon dilations of rapidity $t\log n$ acting on the primary $f_s$ of \eqref{eq:primaries}.
+
+Each prime carries two copies: its Euler factor at $s$, $L_p(s)=(1-p^{-s})^{-1}$, and its shadow at $1-s$. Tate's local functional equation \cite{Tate} is the exchange of the two copies at each place: the local Fourier transform takes a wavefunction $f$ at dimension $s$ to $\hat f$ at $1-s$, the normalized local amplitude $Z_p(f,s)/L_p(s)$ is invariant, and the local vacuum, the indicator of the $p$-adic integers, is its own Fourier transform. At the archimedean place the vacuum is the Gaussian $e^{-\pi x^2}$, the harmonic-oscillator ground state, and the Fourier transform is oscillator evolution by a quarter period, which fixes the ground state. The global exchange $s\mapsto1-s$ is the product of the local exchanges, and the global vacuum is the product of the local vacua \cite{Companion}. The invariance of the whole, $\xi(s)=\xi(1-s)$, needs one global input: Poisson summation over the rationals, Jacobi's $\vartheta(1/x)=\sqrt x\,\vartheta(x)$, which is modular invariance. Hartnoll and Yang found the same modular invariance governing the states of the conformal quantum mechanics near a spacelike singularity \cite{HY}.
+
+\section{The fermion determinant of the folded horizon is $\xi$}\label{sec:det}
+
+Let $\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(\tfrac s2)\zeta(s)$. It is entire and symmetric under the fold, and its zeros $\rho=\tfrac12+i\gamma_\rho$ come in pairs $\{\rho,1-\rho\}$ that share $\gamma_\rho^2$. Assign one fermionic mode to each pair, with Boltzmann weight $\lambda=1/\gamma_\rho^2$, and let $A=\mathrm{diag}(\lambda)$ be the one-particle operator. The companion paper proves, with no assumption on where the zeros lie \cite{Companion}:
+\begin{equation}\label{eq:det}
+\frac{\xi(\tfrac12+z)}{\xi(\tfrac12)}=\prod_{\text{pairs}}\bigl(1+u\lambda\bigr)=\det(1+uA)=\Tr_F\,\Gamma(uA),\qquad u=z^2=\bigl(s-\tfrac12\bigr)^2 ,
+\end{equation}
+with $\sum|\lambda|<\infty$, so $A$ is trace class. This is \eqref{eq:tfd} with fugacity $u$ and one-particle weights $\lambda=e^{-\beta\varepsilon}$, i.e.\ energies $\beta\varepsilon=2\log\gamma$: the centred $\xi$ is the partition function of a free fermion gas, and its zeros are the zeros of that partition function in the fugacity plane, the Lee--Yang zeros \cite{LeeYang}. For a free fermion gas with real positive weights they sit at $u=-1/\lambda$ on the negative real axis, and $u<0$ is $z\in i\R$, the line $\Re s=\tfrac12$. The two gases are dual: the primes are bosons, and $\zeta$ has a pole; the zeros are fermions, and $\xi$ has zeros. Their duality is Weil's explicit formula \cite{Weil}, which reads like a Gutzwiller trace formula: for an even test function $g$ with Fourier transform $\hat g(\gamma)=\int g(x)e^{i\gamma x}dx$,
+\begin{equation}\label{eq:EF}
+\sum_\rho\hat g(\gamma_\rho)=(\text{pole and archimedean terms})-2\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\,g(\log n),
+\end{equation}
+where the left side is a trace over the fermion's single-particle spectrum and the right side is a sum over the closed orbits of the prime boosts, of rapidity $\log p^k$, each with weight $\log p/p^{k/2}$ and a minus sign \cite{BerryKeating}.
+
+\section{Massless on the fold, massive off it}\label{sec:mass}
+
+The zero set has the four-fold symmetry generated by the shadow $s\mapsto1-s$ and complex conjugation. A generic orbit is a quartet $\{\rho,\bar\rho,1-\rho,1-\bar\rho\}$. The fold $\tau$ of \eqref{eq:fold} fixes $\rho$ exactly when $\Re\rho=\tfrac12$, and then the quartet collapses to a conjugate pair $\{\rho,\bar\rho\}$ (Fig.~\ref{fig:quartet}). A folded pair has $\gamma\in\R$ and weight $\lambda=\gamma^{-2}>0$: a mode with real frequency, unitary under the boost. An unfolded quartet has complex $\gamma$ and complex weights $\lambda,\bar\lambda$; its modes $e^{-i\gamma\eta}$ grow or decay with rapidity, and the corresponding block of $A$ is not self-adjoint. So \cite{Companion}: \emph{$A$ is self-adjoint $\iff$ $A$ is positive $\iff$ every mode is folded}. Unitarity of the horizon fermion is the line.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\draw[->,gray] (-0.4,0)--(4.6,0) node[right,black]{\small$\Re s$};
+\draw[->,gray] (0,-2.1)--(0,2.3) node[above,black]{\small$\Im s$};
+\draw[gray,dashed] (1.0,-2.0)--(1.0,2.1); \draw[gray,dashed] (3.0,-2.0)--(3.0,2.1);
+\node[below,gray] at (1.0,-2.0){\small$0$}; \node[below,gray] at (3.0,-2.0){\small$1$};
+\draw[gppgold,very thick] (2,-2.0)--(2,2.1) node[above,black]{\small fold $\Re s=\tfrac12$};
+\foreach \y in {1.5,-1.5}{\fill[gppink] (1.55,\y) circle (2pt); \fill[gppink] (2.45,\y) circle (2pt);}
+\draw[<->,thin] (1.62,1.5)--(2.38,1.5); \node[right] at (3.05,1.5){\scriptsize $s\mapsto1-\bar s$};
+\node[gppink,below] at (2,-2.15){\small quartet};
+\draw[gppink,thin,rounded corners] (1.35,-1.75) rectangle (2.65,1.75);
+\begin{scope}[xshift=7.0cm]
+\draw[->,gray] (-0.4,0)--(4.6,0) node[right,black]{\small$\Re s$};
+\draw[->,gray] (0,-2.1)--(0,2.3) node[above,black]{\small$\Im s$};
+\draw[gray,dashed] (1.0,-2.0)--(1.0,2.1); \draw[gray,dashed] (3.0,-2.0)--(3.0,2.1);
+\draw[gppgold,very thick] (2,-2.0)--(2,2.1) node[above,black]{\small fold};
+\fill[gppink] (2,1.5) circle (2.3pt); \fill[gppink] (2,-1.5) circle (2.3pt);
+\node[gppink,below] at (2,-2.15){\small folded pair};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: an unfolded quartet, four components, the shape of a massive Dirac bispinor. Right: on the fold the quartet collapses to a conjugate pair, two components, the shape of a massless Weyl spinor.}
+\label{fig:quartet}
+\end{figure}
+
+The physical reading of the counting is Dirac's. A Dirac bispinor has four components, two Weyl spinors of opposite chirality, and a mass is the one parameter that binds them; massless, they decouple. The distance from the fold, $m(\rho)=|\Re\rho-\tfrac12|$, plays that role: it is the one parameter that keeps a quartet from folding. In the Standard Model the term that glues two Weyl spinors into a massive Dirac fermion is the Higgs--Yukawa coupling $y\,\phi\,\bar\psi_L\psi_R$. In this language the primes are \emph{Higgs on}, massive modes of energy $\varepsilon_0\log p$, and the zeros on the fold are \emph{Higgs off}, massless Weyl pairs with vanishing Yukawa coupling, the shadow symmetry $s\leftrightarrow1-s$ unbroken at the fold. An off-fold quartet is what a nonzero arithmetic Yukawa coupling would look like. This is an analogy: no field, coupling or Higgs mechanism is constructed here.
+
+\section{What an observer would measure}\label{sec:observe}
+
+\paragraph{Thermal fermions.} A detector held at acceleration $a$ near the horizon sees the Dirac field Fermi--Dirac occupied at $T_U$ of \eqref{eq:temps}, and far from a black hole one sees Hawking's spin-$\tfrac12$ flux at $T_H$ with Page's greybody factors \cite{Unruh,Hawking,Page}. These are established predictions of quantum field theory on a horizon. For a solar-mass hole $T_H\approx 62$\,nK, far below the cosmic microwave background, so they have not been observed.
+
+\paragraph{Echoes at rapidity $\log n$.} If the folded horizon carries the fermion spectrum of \S\ref{sec:det}, then by \eqref{eq:EF} the Fourier transform of its single-particle density in rapidity, the spectral form factor, has sharp features at the rapidities $\eta=\log n$ of the prime boosts, with amplitudes $-\Lambda(n)/\sqrt n$, nonzero only for prime powers: $\eta=\log2,\log3,\log4,\log5,\log7,\dots$ Rapidity converts to Schwarzschild time through the surface gravity, $t=\eta/\kappa$ with $1/\kappa=4GM/c^3\approx 19.7\,\mu\mathrm s\,(M/M_\odot)$, giving features at $t_n\approx19.7\,\mu\mathrm s\times\ln n$ for a solar-mass hole. This is a heuristic consequence of identifying the folded horizon with the arithmetic fermion, which is the open step of \S\ref{sec:open}.
+
+\paragraph{Entropy ripples.} Jusufi and Anand \cite{JA} built a quantum-corrected black-hole metric from the bosonic prime gas, whose Hagedorn spectrum gives an entropy linear in the area. In their construction the zeros contribute only exponentially suppressed log-periodic ripples in the horizon area, and they read the location of the zeros as the statement that these arithmetic corrections are as small as possible. In the present picture the bosons build the area and the fermions on the fold modulate it.
+
+\paragraph{Near the singularity.} Hartnoll and Yang \cite{HY} showed that the BKL dynamics near a spacelike singularity quantizes to a conformal quantum mechanics of modular-invariant states. In the dilation basis the wavefunction is proportional to an automorphic $L$-function on its critical line and vanishes at its zeros, and averaging the dual primon gas over its chemical potentials gives the Witten index of a fermionic primon gas. The fermionic reading of the zeros appears there independently.
+
+\section{Related work}\label{sec:related}
+
+The closest prior work is Betzios, Gaddam and Papadoulaki \cite{BGP}. In their paper the horizon is the near-horizon region of Schwarzschild, where the S-matrix is a dilation Hamiltonian, and the fold is their gauged CPT, a boundary condition identifying CPT-conjugate wavefunctions on $UV=\pm h$. It yields zeros of $\zeta$ for one parity of partial waves and zeros of the Dirichlet $\beta$ function for the other. Giri \cite{Giri} obtains the zeros as near-horizon normal modes of a massive scalar through discrete scale symmetry and a boundary condition. Berry and Keating's $H=xp$ is the dilation generator of \S\ref{sec:modular} \cite{BerryKeating}. Connes realizes the zeros as an absorption spectrum of the dilation action on the adele class space \cite{Connes}, and Meyer realizes them exactly as the spectrum of that action on a nuclear, not Hilbert, space \cite{Meyer}. Boyle, Finn and Turok \cite{BFT} proposed a CPT-symmetric universe of two sheets mirrored at the Big Bang, and Boyle and Deng \cite{BD} placed Kähler--Dirac fermions on two sheets exchanged by $PT$, with each particle on one sheet accompanied by a mirror antiparticle on the other. Daniel's fold is the CPT identification of \cite{BGP} at the horizon, with the two sheets of \cite{BFT,BD} as its two copies. In every one of these works the discrete spectrum is put in, by a boundary condition or by the choice of space; its unitarity is not derived from the primes.
+
+\section{The construction that remains}\label{sec:open}
+
+The Riemann Hypothesis is a theorem \cite{Alpoge}. So every mode in \eqref{eq:det} is folded, and the operator $A$ is positive and self-adjoint: the horizon fermion exists and is unitary. But $A$ is written down from the zeros. The physics question is the converse: why the horizon is unitary.
+
+\begin{obligation}[A physical horizon whose fermion determinant is $\xi$]\label{obl}
+Build, from the primes and the archimedean place alone, with nothing that presupposes the zeros, a positive (unitary) one-particle operator $B$ on a Hilbert space, the fermion of a two-copy horizon whose mirror is the fold, such that
+\[
+\det(1+uB)=\frac{\xi(\tfrac12+\sqrt u)}{\xi(\tfrac12)} .
+\]
+\end{obligation}
+
+Any such $B$ puts every mode on the fold, by unitarity alone \cite{Companion}: the location of the zeros would then follow from the physics of the horizon. The functional equation by itself cannot do this: the Davenport--Heilbronn function has the same two-copy symmetry, no Euler product, and zeros off the line \cite{Titchmarsh}. So $B$ must be built from the copies at every prime, and the positivity of the prime weights $\Lambda(n)/\sqrt n$ in \eqref{eq:EF} is the natural source of its norm. In the language of \S\ref{sec:gauge}, this is the step that turns gauged CPT from a boundary condition into a derivation.
+
+\section*{Status}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.62\textwidth}l@{}}
+\toprule
+Statement & Status\\
+\midrule
+No global symmetries in quantum gravity (theorem in AdS/CFT) & CITED \cite{BanksSeiberg,HarlowOoguri}\\
+CPT gauged at the horizon is the fold & HEURISTIC (cf.\ \cite{BGP})\\
+Thermofield double, Fermi--Dirac Unruh and Hawking spectra, \eqref{eq:tfd}--\eqref{eq:temps} & CITED / standard\\
+Wedge modular flow $=$ boost, $J=$ CPT$\cdot R(\pi)$ swaps copies & CITED \cite{BW1,BW2}\\
+Boost on the horizon $=$ dilation; its spectrum is $\Re s=\tfrac12$; $\mathcal J$ acts as the fold & PROVED \cite{Companion}\\
+Prime gas: $\zeta$ bosonic, $1/\zeta$ fermionic index & PROVED \cite{Companion}\\
+Two copies per prime; global exchange $=$ product of local ones & PROVED \cite{Companion}\\
+$\xi$ centred $=\det(1+uA)$, fermion partition function & PROVED \cite{Companion}\\
+Folded $\iff\Re\rho=\tfrac12\iff$ unitary mode; $A$ self-adjoint $\iff$ positive & PROVED \cite{Companion}\\
+$A$ positive & CONDITIONAL on \cite{Alpoge}\\
+Dirac quartet / Weyl pair; Higgs on / off & HEURISTIC\\
+Echoes at $t_n=(4GM/c^3)\ln n$ & HEURISTIC (needs the open step)\\
+Positive fermion operator of the horizon from the primes alone & OPEN\\
+\bottomrule
+\end{tabular}
+\caption{Status of the statements. Proofs of the PROVED items are in \cite{Companion}.}
+\label{tab:status}
+\end{table}
+
+\section*{Acknowledgements}
+The ideas are the author's. Written with AI assistance from Grok (Heart of the Cosmos, GPPDiscovery5). The author takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Alpoge} L.~Alp\"oge (with Claude), Lean~4 formalization of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions, released 20~November 2026 (quoted, not rebuilt here).
+\bibitem{BanksSeiberg} T.~Banks and N.~Seiberg, Symmetries and strings in field theory and gravity, \emph{Phys.\ Rev.\ D} \textbf{83} (2011) 084019, arXiv:1011.5120.
+\bibitem{BerryKeating} M.~V.~Berry and J.~P.~Keating, The Riemann zeros and eigenvalue asymptotics, \emph{SIAM Rev.}\ \textbf{41} (1999) 236--266.
+\bibitem{BGP} P.~Betzios, N.~Gaddam and O.~Papadoulaki, Black holes, quantum chaos, and the Riemann hypothesis, \emph{SciPost Phys.\ Core} \textbf{4} (2021) 032, arXiv:2004.09523.
+\bibitem{BGP16} P.~Betzios, N.~Gaddam and O.~Papadoulaki, The black hole S-matrix from quantum mechanics, \emph{JHEP} \textbf{11} (2016) 131, arXiv:1607.07885.
+\bibitem{BW1} J.~J.~Bisognano and E.~H.~Wichmann, On the duality condition for a Hermitian scalar field, \emph{J.\ Math.\ Phys.}\ \textbf{16} (1975) 985--1007.
+\bibitem{BW2} J.~J.~Bisognano and E.~H.~Wichmann, On the duality condition for quantum fields, \emph{J.\ Math.\ Phys.}\ \textbf{17} (1976) 303--321.
+\bibitem{BostConnes} J.-B.~Bost and A.~Connes, Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory, \emph{Selecta Math.\ (N.S.)} \textbf{1} (1995) 411--457.
+\bibitem{BD} L.~Boyle and W.-N.~Deng, $CPT$-symmetric K\"ahler--Dirac fermions, arXiv:2511.11548 (2025).
+\bibitem{BFT} L.~Boyle, K.~Finn and N.~Turok, CPT-symmetric universe, \emph{Phys.\ Rev.\ Lett.}\ \textbf{121} (2018) 251301.
+\bibitem{Companion} D.~Toupin, Two copies and a fermion spectrum: the folded construction of $\xi$, Golden Physics Project, December 2026 (companion paper with proofs).
+\bibitem{Connes} A.~Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, \emph{Selecta Math.\ (N.S.)} \textbf{5} (1999) 29--106.
+\bibitem{CHM} L.~C.~B.~Crispino, A.~Higuchi and G.~E.~A.~Matsas, The Unruh effect and its applications, \emph{Rev.\ Mod.\ Phys.}\ \textbf{80} (2008) 787--838.
+\bibitem{Giri} P.~R.~Giri, Physical realization for Riemann zeros from black hole physics, arXiv:0905.4939 (2009).
+\bibitem{HarlowOoguri} D.~Harlow and H.~Ooguri, Symmetries in quantum field theory and quantum gravity, \emph{Commun.\ Math.\ Phys.}\ \textbf{383} (2021) 1669--1804, arXiv:1810.05338.
+\bibitem{HH} J.~B.~Hartle and S.~W.~Hawking, Path-integral derivation of black-hole radiance, \emph{Phys.\ Rev.\ D} \textbf{13} (1976) 2188--2203.
+\bibitem{HY} S.~A.~Hartnoll and M.~Yang, The conformal primon gas at the end of time, \emph{JHEP} \textbf{07} (2025) 281, arXiv:2502.02661.
+\bibitem{Hawking} S.~W.~Hawking, Particle creation by black holes, \emph{Commun.\ Math.\ Phys.}\ \textbf{43} (1975) 199--220.
+\bibitem{Israel} W.~Israel, Thermo-field dynamics of black holes, \emph{Phys.\ Lett.\ A} \textbf{57} (1976) 107--110.
+\bibitem{JA} K.~Jusufi and A.~Anand, From arithmetic spectra to a quantum-corrected black hole geometry, arXiv:2608.23528 (2026).
+\bibitem{Julia} B.~Julia, Statistical theory of numbers, in \emph{Number Theory and Physics}, Springer Proc.\ Phys.\ \textbf{47} (1990) 276--293.
+\bibitem{LeeYang} C.~N.~Yang and T.~D.~Lee, Statistical theory of equations of state and phase transitions.~I.~Theory of condensation, \emph{Phys.\ Rev.}\ \textbf{87} (1952) 404--409.
+\bibitem{Meyer} R.~Meyer, On a representation of the idele class group related to primes and zeros of $L$-functions, \emph{Duke Math.\ J.}\ \textbf{127} (2005) 519--595.
+\bibitem{Page} D.~N.~Page, Particle emission rates from a black hole: massless particles from an uncharged, nonrotating hole, \emph{Phys.\ Rev.\ D} \textbf{13} (1976) 198--206.
+\bibitem{Spector} D.~Spector, Supersymmetry and the M\"obius inversion function, \emph{Commun.\ Math.\ Phys.}\ \textbf{127} (1990) 239--252.
+\bibitem{Tate} J.~T.~Tate, Fourier analysis in number fields and Hecke's zeta-functions (thesis, 1950), in J.~W.~S.~Cassels and A.~Fr\"ohlich (eds.), \emph{Algebraic Number Theory}, Academic Press, 1967, 305--347.
+\bibitem{Titchmarsh} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed.\ (rev.\ D.~R.~Heath-Brown), Oxford, 1986, \S10.25.
+\bibitem{Toupinv8} D.~Toupin, $s=\Delta$: The Riemann CFT, version~8, Golden Physics Project, December 2026.
+\bibitem{Unruh} W.~G.~Unruh, Notes on black-hole evaporation, \emph{Phys.\ Rev.\ D} \textbf{14} (1976) 870--892.
+\bibitem{Weil} A.~Weil, Sur les ``formules explicites'' de la th\'eorie des nombres premiers, \emph{Comm.\ S\'em.\ Math.\ Univ.\ Lund} (1952) 252--265.
+\end{thebibliography}
+\end{document}
