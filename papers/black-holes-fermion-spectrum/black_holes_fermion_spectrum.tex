@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,newpxmath}
+\linespread{1.08}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{gppgold}{HTML}{D99A16}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Mell}{\mathcal{M}}
+\renewcommand{\Re}{\operatorname{Re}}
+
+
+\title{Two Copies and a Fermion Spectrum: the Folded Construction of $\xi$}
+\author{Daniel Toupin\\[2pt]\small Golden Physics Project, Cardinal, Ontario, Canada\\\small \texttt{goldenphysicsproject@gmail.com}\quad ORCID 0009-0003-7682-9579}
+\date{December 2026}
+
+
+% ---------- design ----------
+\definecolor{gppink}{HTML}{1F2430}
+\definecolor{gppcream}{HTML}{FBF6EA}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{needspace,etoolbox}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\newcommand{\papertitle}{Two Copies and a Fermion Spectrum}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{{\color{gppgold}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\fancyhead[L]{\small\scshape Daniel Toupin}
+\fancyhead[R]{\small\itshape\ifodd\value{page}\nouppercase{\rightmark}\else\papertitle\fi}
+\fancyfoot[C]{\small\color{gppgold}---\;\color{gppink}\thepage\;\color{gppgold}---}
+\setlength{\headheight}{14pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}\fancyfoot[C]{\small\color{gppgold}---\;\color{gppink}\thepage\;\color{gppgold}---}}
+\titleformat{\section}[display]{\normalfont\Large\bfseries\color{gppink}}
+  {\color{gppgold}\rule{\textwidth}{0.8pt}\\[-2pt]{\small\mdseries\scshape\color{gppgold} Section \thesection}}{2pt}{}[{\color{gppgold}\rule{0.18\textwidth}{1.6pt}}]
+\titleformat{name=\section,numberless}[display]{\normalfont\Large\bfseries\color{gppink}}{\color{gppgold}\rule{\textwidth}{0.8pt}}{4pt}{}
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex minus .2ex}{1.6ex}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{gppink}}{\color{gppgold}\thesubsection}{0.7em}{}
+\tcbset{gppbox/.style={enhanced,breakable,colback=gppcream,colframe=gppgold,boxrule=0pt,leftrule=2.5pt,arc=0pt,outer arc=0pt,left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=10pt,after skip=10pt}}
+\tcolorboxenvironment{theorem}{gppbox}
+\tcolorboxenvironment{proposition}{gppbox}
+\tcolorboxenvironment{lemma}{gppbox}
+\tcolorboxenvironment{corollary}{gppbox}
+\tcolorboxenvironment{definition}{gppbox,colback=white,leftrule=1.2pt}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\color{gppgold}\rule{\textwidth}{1.6pt}}\par\vspace{14pt}
+  {\fontsize{23}{28}\selectfont\bfseries\color{gppink}\@title\par}\vspace{10pt}
+  {\color{gppgold}\rule{0.25\textwidth}{0.8pt}}\par\vspace{12pt}
+  {\large\scshape\@author\par}\vspace{8pt}
+  {\small\itshape\@date\par}\vspace{10pt}
+  {\color{gppgold}\rule{\textwidth}{1.6pt}}
+  \end{center}\vspace{12pt}}
+\makeatother
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{obligation}[theorem]{Open Obligation}
+\tcolorboxenvironment{obligation}{gppbox,colback=white,leftrule=2.5pt}
+\newcommand{\st}[1]{\textsc{[#1]}\ }
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Fock}{\mathcal{F}}
+\hypersetup{pdfauthor={Daniel Toupin},pdftitle={Two Copies and a Fermion Spectrum: the Folded Construction of xi},pdfsubject={Riemann zeta, Tate local functional equation, fermionic determinants, Bisognano-Wichmann, thermofield double},pdfkeywords={Riemann zeta, xi function, Tate, Fredholm determinant, fermion, primon gas, Unruh effect, Bisognano-Wichmann, modular theory}}
+
+\emergencystretch=2em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We give the rigorous form of a physical picture of the Riemann $\xi$ function. Every prime holds two copies of itself, its Euler factor at $s$ and its shadow at $1-s$; the exchange of the copies is the local Fourier transform, and the global exchange is the tensor product of the local ones. The zeros are fermions: the centred function $\xi(\tfrac12+z)/\xi(\tfrac12)$ is, unconditionally, the Fredholm determinant $\det(I+uA)$, $u=z^2$, of a normal trace-class operator, hence the grand-canonical partition function of a free fermion gas, while the prime side is a free boson gas with $\zeta(s)=\det(I-e^{-sh})^{-1}$. The four-fold symmetry of the zero set folds an orbit $\{\rho,\bar\rho,1-\rho,1-\bar\rho\}$ to a conjugate pair exactly when $\Re\rho=\tfrac12$, and this is exactly when the corresponding block of $A$ is self-adjoint and positive. The flat-space model of the fold is the Rindler horizon: by Bisognano--Wichmann the modular flow of the wedge is the boost, which on the horizon is the dilation, its spectrum is the line $\Re s=\tfrac12$, and modular conjugation exchanges the two wedges. Every statement is labelled. The Riemann Hypothesis is a theorem \cite{Alpoge}, so the positive operator $A$ exists; what remains, stated exactly, is one construction: to build $A$ from the primes alone.
+\end{abstract}
+
+\paragraph{Labels.} \st{PROVED} full proof here. \st{CITED THEOREM} a published theorem, quoted with its source. \st{CONDITIONAL} proved here from a stated input. \st{HEURISTIC} a physical reading, not a mathematical claim. \st{OPEN} a construction not yet carried out. No zero of $\zeta$ is used as an input to any proof; the zeros appear only as the objects described.
+
+\section{Setting and the one-line summary}\label{sec:setting}
+
+Write $\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)$, $\Lambda(s)=\Gamma_\R(s)\zeta(s)$ and $\xi(s)=\tfrac12 s(s-1)\Lambda(s)$. Then $\xi$ is entire, $\xi(s)=\xi(1-s)$, $\overline{\xi(\bar s)}=\xi(s)$, and the zeros of $\xi$ are the nontrivial zeros of $\zeta$, all in $0<\Re s<1$ \cite{Titchmarsh}. Write $Z$ for this zero set with multiplicity, and for $\rho\in Z$ put $\rho=\tfrac12+i\gamma_\rho$ with $\gamma_\rho\in\C$.
+
+The picture of \cite{ToupinBH} has five parts, and the paper takes them in order: the two copies at each prime (\S\ref{sec:copies}); the zeros as fermions and the primes as bosons (\S\ref{sec:fermions}); the quartet and its folding (\S\ref{sec:quartet}); the horizon as the fold (\S\ref{sec:horizon}); and the one construction left (\S\ref{sec:open}). In one line: \emph{the zeros are the single-particle spectrum of a fermion whose two copies are exchanged by the fold, and unitarity of that fermion is the critical line.}
+
+\section{The two copies at every place}\label{sec:copies}
+
+Let $v$ be a place of $\Q$: a prime $p$ or $\infty$. On $\Q_v$ take the absolute value $|\cdot|_v$, the additive character $\psi_p(x)=e^{2\pi i\{x\}_p}$, $\psi_\infty(x)=e^{-2\pi i x}$, the self-dual Haar measure $dx$ ($\mathrm{vol}(\Z_p)=1$; Lebesgue measure on $\R$), and the Fourier transform $\hat f(y)=\int f(x)\psi_v(xy)\,dx$ on Schwartz--Bruhat functions $\mathcal S(\Q_v)$. Put $d^\times x=c_v\,dx/|x|_v$ with $c_\infty=1$, $c_p=(1-p^{-1})^{-1}$, so $\mathrm{vol}(\Z_p^\times)=1$, and define the local zeta integral and local factor
+\[
+Z_v(f,s)=\int_{\Q_v^\times}f(x)|x|_v^s\,d^\times x\quad(\Re s>0),\qquad L_p(s)=(1-p^{-s})^{-1},\quad L_\infty(s)=\Gamma_\R(s).
+\]
+
+\begin{definition}[The two copies and their exchange]
+At the place $v$ the \emph{copy} at $s$ is the pair $(f,s)$ and the \emph{shadow copy} is $(\hat f,1-s)$. The \emph{local exchange} is $E_v(f,s)=(\hat f,1-s)$. The \emph{vacuum vector} at $v$ is $f_v^0=\mathbf 1_{\Z_p}$ for $v=p$ and $f_\infty^0(x)=e^{-\pi x^2}$.
+\end{definition}
+
+\begin{proposition}[The vacuum is self-dual and carries the Euler factor]\st{PROVED}\label{prop:vac}
+At every place $v$: (i) $\widehat{f_v^0}=f_v^0$; (ii) $Z_v(f_v^0,s)=L_v(s)$; (iii) $E_v^2(f,s)=(f(-\,\cdot),s)$, and $Z_v(f(-\,\cdot),s)=Z_v(f,s)$, so $E_v$ is an involution on zeta data.
+\end{proposition}
+\begin{proof}
+(i) At $\infty$ this is the Gaussian integral. At $p$, $\int_{\Z_p}\psi_p(xy)\,dx$ is the integral of a character of the compact group $\Z_p$, equal to $1$ if the character is trivial, i.e.\ $y\in\Z_p$, and $0$ otherwise; so $\widehat{\mathbf 1_{\Z_p}}=\mathbf 1_{\Z_p}$. (ii) At $p$, $\Z_p\setminus\{0\}=\bigsqcup_{k\ge0}p^k\Z_p^\times$, each shell has $d^\times x$-volume $1$ and $|x|_p^s=p^{-ks}$ on it, so $Z_p=\sum_{k\ge0}p^{-ks}=L_p(s)$. At $\infty$, $\int_{\R^\times}e^{-\pi x^2}|x|^{s}\,dx/|x|=2\int_0^\infty e^{-\pi x^2}x^{s-1}dx=\pi^{-s/2}\Gamma(s/2)$. (iii) Fourier inversion for the self-dual measure gives $\hat{\hat f}(x)=f(-x)$; $|\cdot|_v$ and $d^\times x$ are invariant under $x\mapsto -x$.
+\end{proof}
+
+\begin{theorem}[Tate's local functional equation is the exchange of copies]\st{PROVED}\label{thm:local}
+For every place $v$, every $f\in\mathcal S(\Q_v)$ and $0<\Re s<1$,
+\[
+\frac{Z_v(f,s)}{L_v(s)}=\frac{Z_v(\hat f,1-s)}{L_v(1-s)}.
+\]
+That is, the normalized zeta integral $Z_v/L_v$ is invariant under the exchange $E_v$, and both sides continue to entire functions of $s$.
+\end{theorem}
+\begin{proof}
+For $f,g\in\mathcal S(\Q_v)$ and $0<\Re s<1$ all integrals below converge absolutely. Write $Z_v(f,s)Z_v(\hat g,1-s)=c_v^2\iint f(x)\hat g(y)|x|^{s}|y|^{1-s}\frac{dx\,dy}{|x||y|}$ and substitute $y=xt$, $dy=|x|\,dt$. The powers of $|x|$ cancel exactly, leaving
+\[
+Z_v(f,s)Z_v(\hat g,1-s)=c_v^2\int|t|^{-s}\,I(t)\,dt,\]\[ I(t)=\int f(x)\hat g(xt)\,dx=\iint f(x)g(w)\psi_v(xwt)\,dx\,dw .
+\]
+$I(t)$ is symmetric in $f\leftrightarrow g$, so $Z_v(f,s)Z_v(\hat g,1-s)=Z_v(g,s)Z_v(\hat f,1-s)$. Take $g=f_v^0$ and use Proposition~\ref{prop:vac}: $Z_v(f,s)L_v(1-s)=L_v(s)Z_v(\hat f,1-s)$. Entirety of $Z_v(f,s)/L_v(s)$ is Tate's computation \cite[\S2.4--2.5]{Tate}: at $p$ it is a Laurent polynomial in $p^{-s}$, at $\infty$ it is $\Gamma$-regularized.
+\end{proof}
+
+The archimedean place is not special: it is the same exchange with the Gaussian as its vacuum. Now go global. Let $\A$ be the adeles, $\mathcal S(\A)=\bigotimes'_v\mathcal S(\Q_v)$ (restricted with respect to $f_p^0$), $\psi=\prod_v\psi_v$, and $F_\A$ the adelic Fourier transform, $Z(f,s)=\int_{\A^\times}f(x)|x|^s\,d^\times x$.
+
+\begin{theorem}[The global exchange is the product of the local ones]\label{thm:global}
+\begin{enumerate}
+\item \st{PROVED} On factorizable $f=\otimes_vf_v$, $F_\A f=\otimes_v\hat f_v$, and the global vacuum $f^0=\otimes_vf_v^0$ satisfies $F_\A f^0=f^0$ and, for $\Re s>1$, $Z(f^0,s)=\prod_vL_v(s)=\Lambda(s)$.
+\item \st{CITED THEOREM} (Tate \cite[Main Theorem 4.4.1]{Tate}) For $f\in\mathcal S(\A)$, $Z(f,s)$ continues meromorphically to $\C$ with at most simple poles at $s=0,1$, and $Z(f,s)=Z(F_\A f,1-s)$. The proof is Poisson summation for $\Q\subset\A$, which is discrete, cocompact and its own annihilator under $\psi$.
+\item \st{PROVED from 1--2} $\Lambda(s)=\Lambda(1-s)$ and $\xi(s)=\xi(1-s)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\psi$ and $dx$ are products, and $f$ is a finite product times $\prod_{p\notin S}\mathbf 1_{\Z_p}$, so the Fourier integral factors; Proposition~\ref{prop:vac}(i) at each place gives $F_\A f^0=f^0$. For $\Re s>1$ the integral over $\A^\times$ of the factorizable integrand is the absolutely convergent product $\prod_vZ_v(f_v^0,s)=\Gamma_\R(s)\prod_p(1-p^{-s})^{-1}$. (3) Apply (2) to $f^0$, use $F_\A f^0=f^0$, and multiply by $\tfrac12s(s-1)$.
+\end{proof}
+
+\begin{remark}[What is local and what is global]\label{rem:poisson}
+The exchange is local: Theorem~\ref{thm:global}(1) says the global involution $s\mapsto1-s$ is implemented by the tensor product of the local exchanges, and the global vacuum is the product of the local vacua. The \emph{invariance} $\Lambda(s)=\Lambda(1-s)$ is not a product of local statements: the product $\prod_pL_p(1-s)$ of the shadow copies diverges where $\prod_pL_p(s)$ converges, and the two are joined only by Poisson summation over the rationals, Jacobi's $\vartheta(1/x)=\sqrt x\,\vartheta(x)$ in the classical form. The integers are what make the vacuum globally self-dual.
+\end{remark}
+
+\begin{remark}[The shadow does not place the zeros]\st{CITED THEOREM}\label{rem:DH}
+The Davenport--Heilbronn function, a linear combination of two Dirichlet $L$-functions modulo $5$, satisfies a functional equation $s\mapsto1-s$ of the same type, has no Euler product, and has zeros off the line \cite[\S10.25]{Titchmarsh}. So the two-copy symmetry alone cannot be the reason for the line; the reason must use the Euler product, the copies \emph{at every prime}. This is why the open construction of \S\ref{sec:open} must be built from the primes.
+\end{remark}
+
+\section{The zeros are fermions, the primes are bosons}\label{sec:fermions}
+
+\subsection{Fock-space determinants}
+For a Hilbert space $K$ let $\Fock_\pm(K)$ be the symmetric (bosonic) and antisymmetric (fermionic) Fock spaces, and for a contraction $T$ let $\Gamma_\pm(T)=\bigoplus_n T^{\otimes n}|_{\Fock_\pm^{(n)}}$ be its second quantization.
+
+\begin{proposition}[Fermions give determinants, bosons inverse determinants]\st{PROVED}\label{prop:fock}
+Let $T$ be a normal trace-class operator on a separable Hilbert space $K$ with eigenvalues $\mu_j$ (with multiplicity).
+\begin{enumerate}
+\item $\Gamma_-(T)$ is trace class on $\Fock_-(K)$ and $\Tr\,\Gamma_-(T)=\det(I+T)=\prod_j(1+\mu_j)$; moreover $\Tr\,(-1)^F\Gamma_-(T)=\det(I-T)$, where $F$ is the number operator.
+\item If $\|T\|<1$, then $\Gamma_+(T)$ is trace class on $\Fock_+(K)$ and $\Tr\,\Gamma_+(T)=\det(I-T)^{-1}=\prod_j(1-\mu_j)^{-1}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Choose an orthonormal eigenbasis $e_j$ of $T$. The vectors $e_{j_1}\wedge\dots\wedge e_{j_n}$ ($j_1<\dots<j_n$) form an eigenbasis of $\Gamma_-(T)$ with eigenvalue $\mu_{j_1}\cdots\mu_{j_n}$: each mode is occupied $0$ or $1$ times. Summing, $\sum_n\sum_{j_1<\dots<j_n}|\mu_{j_1}\cdots\mu_{j_n}|=\prod_j(1+|\mu_j|)<\infty$ since $\sum|\mu_j|<\infty$, so $\Gamma_-(T)$ is trace class and its trace is $\prod_j(1+\mu_j)$, which is the Fredholm determinant $\det(I+T)$ \cite[Thm.~3.7]{Simon}. Inserting $(-1)^F$ replaces $\mu_j$ by $-\mu_j$. In (2) the symmetric basis vectors are labelled by occupation numbers $(k_j)$, $k_j\ge0$, with eigenvalue $\prod\mu_j^{k_j}$; the sum of absolute values is $\prod_j(1-|\mu_j|)^{-1}<\infty$ and the trace is $\prod_j(1-\mu_j)^{-1}$.
+\end{proof}
+
+\subsection{The primes: a free boson gas}
+Let $K_P=\ell^2(\text{primes})$ and $h\,e_p=(\log p)\,e_p$. For $\Re s>1$, $e^{-sh}$ is trace class since $\sum_p p^{-\Re s}<\infty$.
+
+\begin{theorem}[Primon gas \cite{Julia,Spector}]\st{PROVED}\label{thm:primon}
+For $\Re s>1$, with $H=d\Gamma(h)$ the second-quantized energy,
+\[
+\zeta(s)=\Tr_{\Fock_+}e^{-sH}=\det(I-e^{-sh})^{-1},\qquad \frac{1}{\zeta(s)}=\sum_{n\ge1}\frac{\mu(n)}{n^s}=\Tr_{\Fock_-}(-1)^Fe^{-sH}=\det(I-e^{-sh}),
+\]
+and $\Tr_{\Fock_-}e^{-sH}=\zeta(s)/\zeta(2s)$.
+\end{theorem}
+\begin{proof}
+Bosonic basis vectors are occupation vectors $(k_p)$ of finite support, which by unique factorization are the integers $n=\prod p^{k_p}$, with energy $\log n$. Fermionic basis vectors are the squarefree $n$, and $(-1)^F$ is $(-1)^{\omega(n)}=\mu(n)$. Now apply Proposition~\ref{prop:fock} with $T=e^{-sh}$, $\|T\|=2^{-\Re s}<1$, and $\prod_p(1+p^{-s})=\zeta(s)/\zeta(2s)$.
+\end{proof}
+
+So on the prime side $\zeta$ is a \emph{boson} partition function at complex inverse temperature $s$; its pole at $s=1$ is the Hagedorn pole of the integers \cite{Julia}; $1/\zeta$ is the Witten index of the fermionic gas, the sign $\mu(n)=(-1)^F$.
+
+\subsection{The zeros: a free fermion gas}
+Since $\xi$ is even about $\tfrac12$, its zeros come in pairs $\{\rho,1-\rho\}$, which share the number $\gamma_\rho^2$. Let $\mathcal P$ be the set of such pairs (with multiplicity) and set
+\[
+\lambda_\pi=\frac{1}{\gamma_\rho^{2}}\quad(\pi=\{\rho,1-\rho\}\in\mathcal P),\qquad K_Z=\ell^2(\mathcal P),\qquad A\,e_\pi=\lambda_\pi e_\pi .
+\]
+
+\begin{lemma}[No real zeros]\st{PROVED}\label{lem:real}
+$\xi$ has no zeros on $\R$; in particular $\xi(\tfrac12)\ne0$ and $\gamma_\rho^2\ne0$.
+\end{lemma}
+\begin{proof}
+Real zeros of $\xi$ lie in $(0,1)$. For $0<\sigma<1$, $\eta(\sigma)=\sum(-1)^{n-1}n^{-\sigma}>0$ (an alternating series with decreasing terms) and $\eta(\sigma)=(1-2^{1-\sigma})\zeta(\sigma)$ with $1-2^{1-\sigma}<0$, so $\zeta(\sigma)<0$; also $\tfrac12\sigma(\sigma-1)\Gamma_\R(\sigma)\ne0$.
+\end{proof}
+
+\begin{theorem}[Shadow Euler identity: $\xi$ is a fermion determinant]\st{PROVED}\label{thm:det}
+$A$ is a normal trace-class operator, $\sum_\pi|\lambda_\pi|<\infty$, and for all $u\in\C$
+\[
+\frac{\xi(\tfrac12+\sqrt u)}{\xi(\tfrac12)}=\prod_{\pi\in\mathcal P}(1+u\lambda_\pi)=\det(I+uA)=\Tr_{\Fock_-(K_Z)}\Gamma_-(uA),
+\]
+the left side being independent of the choice of $\sqrt u$. The product converges absolutely and locally uniformly.
+\end{theorem}
+\begin{proof}
+$\Xi(z)=\xi(\tfrac12+z)$ is even and entire of order $1$ \cite[\S2.12]{Titchmarsh}, so $\Xi(z)=G(z^2)$ with $G$ entire, and $\max_{|w|=r}|G(w)|=\max_{|z|=\sqrt r}|\Xi(z)|$ shows $G$ has order $\tfrac12$. An entire function of order $<1$ has genus $0$, so by Hadamard's theorem $G(w)=G(0)\prod_k(1-w/w_k)$ with $\sum_k|w_k|^{-1}<\infty$ (the exponent of convergence is at most $\tfrac12$), and $G(0)=\xi(\tfrac12)\neq0$ by Lemma~\ref{lem:real}. The zeros $w_k$ of $G$ are the numbers $(\rho-\tfrac12)^2=-\gamma_\rho^2$, one for each pair $\pi$. Hence $1-w/w_k=1+u\lambda_\pi$ with $u=w$, and $\sum|\lambda_\pi|<\infty$ is $\sum|w_k|^{-1}<\infty$. A diagonal operator with summable eigenvalues is normal and trace class, and the last two equalities are Proposition~\ref{prop:fock}(1).
+\end{proof}
+
+\begin{remark}[Reading]\st{HEURISTIC}
+Each pair of zeros is one fermionic mode, occupied $0$ or $1$ times (Pauli), with Boltzmann weight $u\lambda_\pi$; $u=(s-\tfrac12)^2$ is the fugacity. Fermions make \emph{zeros} of a partition function ($1+u\lambda=0$), bosons make \emph{poles} ($(1-\mu)^{-1}$): $\zeta$ has its one pole from the boson gas of the primes, $\xi$ has its zeros from a fermion gas. The theorem is unconditional: the fermion exists, as a normal operator, with no assumption on where the zeros lie.
+\end{remark}
+
+The two gases see each other through Weil's explicit formula \cite{Weil}: for even $g\in C_c^\infty(\R)$ with $h(r)=\int g(x)e^{irx}dx$,
+\[
+\sum_{\rho}h(\gamma_\rho)=h(\tfrac i2)+h(-\tfrac i2)-g(0)\log\pi+\frac1{2\pi}\int_\R h(r)\,\Re\frac{\Gamma'}{\Gamma}\Bigl(\frac14+\frac{ir}2\Bigr)dr-2\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\,g(\log n).
+\]
+\st{CITED THEOREM} The left side is a trace over the fermion's single-particle spectrum; on the right the prime current enters with a minus sign, each prime power once at $p^k$ and once at $p^{-k}$ ($g$ is even), with the balancing weight $p^{-k/2}$: the two copies of every prime, centred on the fold.
+
+\section{The quartet and the fold}\label{sec:quartet}
+
+Let $\sigma(s)=1-s$ (the shadow), $\kappa(s)=\bar s$ (conjugation) and $\tau=\sigma\kappa$, $\tau(s)=1-\bar s$ (the \emph{fold}). They generate a Klein four-group $V=\{1,\sigma,\kappa,\tau\}$ acting on $\C$, and the fixed set of $\tau$ is the line $\Re s=\tfrac12$.
+
+\begin{theorem}[Folding]\st{PROVED}\label{thm:fold}
+\begin{enumerate}
+\item $Z$ is $V$-invariant, with multiplicities.
+\item Every $V$-orbit in $Z$ has $4$ elements $\{\rho,\bar\rho,1-\rho,1-\bar\rho\}$ (the \emph{quartet}) or $2$ elements $\{\rho,\bar\rho\}$ (the \emph{folded pair}), and it has $2$ elements if and only if $\Re\rho=\tfrac12$. The stabilizer of a folded pair is $\{1,\tau\}$.
+\item The following are equivalent for $\rho\in Z$: (a) $\Re\rho=\tfrac12$; (b) $\gamma_\rho\in\R$; (c) $\lambda_\pi\in\R$; (d) $\lambda_\pi>0$.
+\item On the real span of the modes of a quartet, i.e.\ of the two pairs $\pi=\{\rho,1-\rho\}$ and $\bar\pi=\{\bar\rho,1-\bar\rho\}$, $A$ acts by $\lambda_\pi$, $\lambda_{\bar\pi}=\overline{\lambda_\pi}$, non-real; $A$ restricted there is normal but not self-adjoint. For a folded pair $\pi=\bar\pi$ and $A$ acts by one positive number.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\xi(1-s)=\xi(s)$ and $\overline{\xi(\bar s)}=\xi(s)$. (2) An orbit has fewer than $4$ points iff a nontrivial element fixes $\rho$. $\kappa\rho=\rho$ or $\sigma\rho=\rho$ would make $\rho$ real, excluded by Lemma~\ref{lem:real}; $\tau\rho=\rho$ iff $\Re\rho=\tfrac12$. (3) $\rho-\tfrac12=i\gamma_\rho$, so $\Re\rho-\tfrac12=-\Im\gamma_\rho$, giving (a)$\Leftrightarrow$(b). If $\gamma\in\R\setminus\{0\}$ then $\lambda=\gamma^{-2}>0$. If $\lambda\in\R$ then $\gamma^2\in\R\setminus\{0\}$, so $\gamma$ is real or purely imaginary, and purely imaginary $\gamma$ means $\rho$ real, excluded. (4) $\gamma_{\bar\rho}=-\overline{\gamma_\rho}$, so $\lambda_{\bar\pi}=\overline{\lambda_\pi}$; off the line $\lambda_\pi\notin\R$ by (3), so $\pi\neq\bar\pi$; on the line $\bar\rho=1-\rho$, so $\pi=\bar\pi$.
+\end{proof}
+
+\begin{corollary}[Unitarity of the fermion is the line]\st{PROVED}\label{cor:sa}
+The following are equivalent: (i) every $\rho\in Z$ has $\Re\rho=\tfrac12$; (ii) $A$ is self-adjoint; (iii) $A$ is positive; (iv) the single-particle Hamiltonian $h_Z=-\log A$ (defined on the eigenbasis, $h_Z e_\pi=2\log\gamma_\pi\,e_\pi$ for a branch of the logarithm) is self-adjoint.
+\end{corollary}
+
+\begin{remark}[Quartet and bispinor]\st{HEURISTIC}
+A Dirac bispinor has four components, two Weyl spinors of opposite chirality, and a massless Dirac field decouples into two independent Weyl fields. Theorem~\ref{thm:fold} is the exact arithmetic statement this picture points to: an orbit of the four-fold symmetry is a quartet unless the fold $\tau$ fixes it, and then it collapses to a conjugate pair. The \emph{defect} $m(\rho)=|\Re\rho-\tfrac12|=|\Im\gamma_\rho|$ is the one parameter that keeps a quartet from folding, as a mass keeps the two chiralities of a Dirac fermion bound together. The dictionary stops at component counting and the role of a single gluing parameter; it is not an isomorphism of representations.
+\end{remark}
+
+\begin{remark}[Primes Higgs on, zeros Higgs off]\st{HEURISTIC}\label{rem:higgs}
+Daniel's picture of the two sides: the primes are massive, each a mode of the primon gas with energy $\log p>0$ (Theorem~\ref{thm:primon}), while a zero on the line is a massless conjugate pair, the analogue of a Weyl spinor. In the Standard Model a Higgs--Yukawa mass term $y\,\phi\,\bar\psi_L\psi_R$ is exactly the term that glues two Weyl spinors into one massive Dirac bispinor. An off-line quartet is therefore the shape an arithmetic Yukawa coupling would take, with the defect $m(\rho)$ in the role of the mass, and a zero on the line is the case of vanishing coupling, where the shadow symmetry $s\leftrightarrow1-s$ is unbroken at the fold. This is an analogy only; no field, coupling or Higgs mechanism is constructed here.
+\end{remark}
+
+\section{The horizon is the fold}\label{sec:horizon}
+
+The flat model in which every piece is a theorem is the Rindler wedge. In $1+1$ (or the $t$--$x^1$ plane of $3+1$) Minkowski space use null coordinates $x^\pm=t\pm x$. The right wedge is $W_R=\{x^+>0,\ x^-<0\}$, its mirror is $W_L=-W_R$, and the boost of rapidity $\eta$ is $B_\eta:x^\pm\mapsto e^{\pm\eta}x^\pm$.
+
+\begin{proposition}[On the horizon the boost is the dilation]\st{PROVED}\label{prop:boostdil}
+$B_\eta$ preserves $W_R$, $W_L$ and the future horizon $\mathcal H^+=\{x^-=0,\ x^+>0\}$, and on $\mathcal H^+$, with coordinate $x=x^+\in(0,\infty)$, it is the dilation $x\mapsto e^\eta x$. The reflection $x\mapsto-x$ (with $t\mapsto -t$) exchanges $W_R$ and $W_L$. The horizon $\mathcal H^+\cup\mathcal H^-$ is the fixed structure: the bifurcation point is the only fixed point of every $B_\eta$.
+\end{proposition}
+\begin{proof}
+Immediate from $B_\eta(x^+,x^-)=(e^\eta x^+,e^{-\eta}x^-)$.
+\end{proof}
+
+\begin{theorem}[Bisognano--Wichmann \cite{BW1,BW2}]\st{CITED THEOREM}\label{thm:BW}
+Let $\phi$ be a Wightman field in Minkowski space (the free Dirac field included), $\Omega$ its vacuum and $\mathcal M(W_R)$ the von Neumann algebra of the wedge. Then $\Omega$ is cyclic and separating for $\mathcal M(W_R)$; its Tomita--Takesaki modular operator and conjugation are
+\[
+\Delta^{it}=U\bigl(B_{-2\pi t}\bigr),\qquad J=\Theta\,U\bigl(R_1(\pi)\bigr),
+\]
+with $\Theta$ the CPT operator and $R_1(\pi)$ the rotation by $\pi$ about the axis $x^1$ of the boost; and $J\mathcal M(W_R)J=\mathcal M(W_R)'=\mathcal M(W_L)$.
+\end{theorem}
+
+So the vacuum restricted to one wedge is thermal (KMS at $\beta=2\pi$ for the boost), which is the Unruh effect \cite{Unruh,CHM}: an observer of proper acceleration $a$ sees temperature $a/2\pi$, and for the Dirac field the mode occupations are Fermi--Dirac, $(e^{2\pi\omega/a}+1)^{-1}$ \cite{CHM}. Hawking's emission from a black hole \cite{Hawking} is the curved form, its rates by species computed by Page \cite{Page}, and the global state on the two exterior regions is the Hartle--Hawking state, the thermofield double \cite{HH,Israel}. The modular conjugation is the exchange of the two copies. In finite dimensions this is an exact computation:
+
+\begin{proposition}[Thermofield double]\st{PROVED}\label{prop:tfd}
+Let $K$ be finite-dimensional, $H=H^*$ on $K$ with eigenbasis $e_n$, $H e_n=E_ne_n$, $\beta>0$, $p_n=e^{-\beta E_n}/\sum_me^{-\beta E_m}$. On $K\otimes\bar K$ let $\Omega=\sum_n\sqrt{p_n}\,e_n\otimes\bar e_n$ and $\mathcal M=B(K)\otimes1$. Then $\Omega$ is cyclic and separating for $\mathcal M$, $\langle\Omega,(a\otimes1)\Omega\rangle=\Tr(\rho a)$ with $\rho=e^{-\beta H}/Z$, and
+\[
+\Delta^{it}=e^{-i\beta tH}\otimes e^{i\beta t\bar H},\qquad J(\xi\otimes\bar\eta)=\eta\otimes\bar\xi,\qquad J\mathcal MJ=1\otimes B(\bar K)=\mathcal M'.
+\]
+\end{proposition}
+\begin{proof}
+Identify $K\otimes\bar K$ with Hilbert--Schmidt operators, $\xi\otimes\bar\eta\mapsto|\xi\rangle\langle\eta|$, with inner product $\Tr(X^*Y)$. Then $\Omega=\rho^{1/2}$, $\mathcal M$ acts by left multiplication and $\mathcal M'$ by right multiplication. $\Omega$ is cyclic and separating since $\rho^{1/2}$ is invertible. The Tomita map $S:a\rho^{1/2}\mapsto a^*\rho^{1/2}$ has polar decomposition $S=J\Delta^{1/2}$ with $\Delta X=\rho X\rho^{-1}$ and $JX=X^*$, since $\Delta^{1/2}(a\rho^{1/2})=\rho^{1/2}a\rho^{1/2}\rho^{-1/2}=\rho^{1/2}a$ and then $J(\rho^{1/2}a)=a^*\rho^{1/2}$; $\Delta$ is positive and $J$ antiunitary and involutive. In tensor form $X\mapsto X^*$ is $\xi\otimes\bar\eta\mapsto\eta\otimes\bar\xi$, and $J(aX)J=Xa^*$ shows $J\mathcal MJ=\mathcal M'$.
+\end{proof}
+
+\begin{proposition}[The modular spectrum of the horizon is the critical line]\st{PROVED}\label{prop:line}
+On $L^2((0,\infty),dx)$ let $(D_af)(x)=\sqrt a\,f(ax)$ and $(\mathcal Jf)(x)=x^{-1}\overline{f(x^{-1})}$. The Mellin transform $\Mell f(s)=\int_0^\infty f(x)x^{s-1}dx$ on $\Re s=\tfrac12$ is unitary onto $L^2(\tfrac12+i\R,|ds|/2\pi)$ and
+\[
+\Mell(D_af)(s)=a^{\frac12-s}\,\Mell f(s),\qquad \Mell(\mathcal Jf)(s)=\overline{\Mell f(1-\bar s)} .
+\]
+Hence the generator of the dilations has purely absolutely continuous spectrum, its generalized eigenvectors are $x^{s-1}$ with $\Re s=\tfrac12$ exactly, and the antiunitary involution $\mathcal J$ acts on dimensions by the fold $\tau(s)=1-\bar s$, whose fixed set is that line.
+\end{proposition}
+\begin{proof}
+With $x=e^t$, $f\mapsto e^{t/2}f(e^t)$ is unitary $L^2(0,\infty)\to L^2(\R)$, carries $D_a$ to translation by $\log a$, and $\Mell f(\tfrac12+i\gamma)$ to the Fourier transform at $\gamma$; Plancherel gives unitarity and the first identity. For the second substitute $x\mapsto1/x$: $\int x^{-1}\overline{f(1/x)}x^{s-1}dx=\overline{\int f(y)y^{-\bar s}dy}=\overline{\Mell f(1-\bar s)}$.
+\end{proof}
+
+\begin{remark}[The two dialects meet]\st{HEURISTIC}
+Propositions~\ref{prop:boostdil}--\ref{prop:line} and Theorem~\ref{thm:BW} say: the horizon's modular flow is the dilation, the dilation's unitary spectrum is the line $\Re s=\tfrac12$, and the antiunitary exchange of the two copies acts on dimensions as the fold $\tau$. This is the same group, $s=\Delta$, and the same involution as in \S\ref{sec:copies}--\ref{sec:quartet} \cite{Toupinv8}. The continuous Rindler spectrum is the whole line; the arithmetic theory must cut a discrete set out of it. Connes \cite{Connes} realizes the zeros as an absorption spectrum of the dilation action on the adele class space, and Meyer \cite{Meyer} realizes them exactly, with multiplicity, as the spectrum of that action on a nuclear (not Hilbert) space, with trace given by the explicit formula. Neither supplies a positive Hilbert norm for which the zeros are eigenvalues; that norm is the open construction.
+\end{remark}
+
+\begin{remark}[Context]
+Hartnoll and Yang \cite{HY} found, near a spacelike singularity, a conformal quantum mechanics whose dilation-eigenbasis wavefunctions vanish at the zeros of automorphic $L$-functions, with a dual primon gas whose averaged partition function is a fermionic Witten index. Jusufi and Anand \cite{JA} built a quantum-corrected black-hole metric from the bosonic prime gas, with the zeros surviving only as exponentially suppressed log-periodic ripples in the area. Boyle, Finn and Turok \cite{BFT} proposed a CPT-symmetric two-sheeted universe, and Boyle and Deng \cite{BD} placed K\"ahler--Dirac fermions on two sheets exchanged by $PT$ (equivalently $i\leftrightarrow-i$), with a reality condition pairing each particle on one sheet with a mirror antiparticle on the other. The present paper supplies the arithmetic side of the same two-copy structure.
+\end{remark}
+
+\section{The construction that remains}\label{sec:open}
+
+\begin{theorem}[Two dialects, one object]\label{thm:dialects}
+\begin{enumerate}
+\item \st{PROVED} If $B$ is a self-adjoint trace-class operator on a Hilbert space with $\det(I+uB)=\xi(\tfrac12+\sqrt u)/\xi(\tfrac12)$ for all $u$, then every $\rho\in Z$ has $\Re\rho=\tfrac12$, $B$ is positive, and $B$ is unitarily equivalent to $A$ on the orthocomplement of its kernel.
+\item \st{PROVED from a CITED THEOREM} Given such $B$, restricted to $\ker B^\perp$ where $B>0$, put $h=-\log B$. Then $\det(I+uB)=\Tr\,\Gamma_-(u\,e^{-h})$, and the gauge-invariant quasi-free state of the CAR algebra over $\ker B^\perp$ with one-particle density $B(I+B)^{-1}$ (the Gibbs state of $h$ at $\beta=1$) has the Araki--Wyss representation \cite{ArakiWyss}: a cyclic and separating vector on two copies of the Fock space, the fermionic form of Proposition~\ref{prop:tfd}, whose modular conjugation exchanges the copies. This is a two-copy fermion system whose partition function is the centred $\xi$.
+\item \st{CONDITIONAL on \cite{Alpoge}} Since every $\rho\in Z$ lies on the line, $A$ itself is positive and self-adjoint; the fermion of Theorem~\ref{thm:det} is unitary.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\det(I+uB)=\prod_j(1+u\mu_j)$ over the eigenvalues $\mu_j\in\R$ of $B$ \cite[Thm.~3.7]{Simon}, so every zero $u=-1/\mu_j$ is real. A zero $u>0$ would give a real zero $\tfrac12+\sqrt u$ of $\xi$, excluded by Lemma~\ref{lem:real}; so $\mu_j>0$, $u<0$, $\sqrt u\in i\R$ and every zero of $\xi$ is on the line. Two entire functions $\prod(1+u\mu_j)$ and $\prod(1+u\lambda_\pi)$ that agree have the same zeros with multiplicity, so the nonzero eigenvalues agree with multiplicity, which for self-adjoint trace-class operators is unitary equivalence on $\ker^\perp$. (2) The identity is Proposition~\ref{prop:fock}(1) with $T=uB$. Since $0<B(I+B)^{-1}<I$ on $\ker B^\perp$, the Araki--Wyss representation of the quasi-free state exists and its vector is cyclic and separating \cite{ArakiWyss}; mode by mode it is Proposition~\ref{prop:tfd} for a two-level system. (3) Corollary~\ref{cor:sa}.
+\end{proof}
+
+\begin{obligation}[The one construction]\st{OPEN}\label{obl}
+Construct, from the Euler factors $L_p$ at every prime and $L_\infty$, and from nothing that presupposes the zeros, a Hilbert space $K$ and a self-adjoint trace-class operator $B$ with
+\[
+\det(I+uB)=\frac{\xi(\tfrac12+\sqrt u)}{\xi(\tfrac12)}\qquad(u\in\C).
+\]
+Equivalently (Theorem~\ref{thm:dialects}(2)): a two-copy fermion system, built from the primes, whose horizon exchange is the fold and whose partition function is the centred $\xi$.
+\end{obligation}
+
+By Theorem~\ref{thm:dialects}(1), any solution gives the critical line directly, with no appeal to \cite{Alpoge}: unitarity of the fermion is the line, as Corollary~\ref{cor:sa} says quartet by quartet. By Remark~\ref{rem:DH}, the solution must use the Euler product and not only the functional equation. By Theorem~\ref{thm:dialects}(3), a solution exists (it is $A$); the obligation is to reach it from the primes. The known partial routes are Connes' semi-local trace formula \cite{Connes}, which holds for every finite set of places and whose global unitary form is equivalent to Weil's positivity \cite{Weil}, and Meyer's spectral realization \cite{Meyer}, which is unconditional and exact but carries no inner product; the obligation is precisely to put the positive norm on Meyer's space, using the positivity of the prime weights $\Lambda(n)/\sqrt n$ in the explicit formula of \S\ref{sec:fermions}.
+
+\section*{Summary of status}
+\begin{center}\small
+\begin{tabular}{@{}p{0.55\textwidth}ll@{}}
+\toprule
+Statement & Where & Status\\
+\midrule
+Vacuum self-dual, carries $L_v$; exchange is involutive & Prop.~\ref{prop:vac} & PROVED\\
+Local functional equation $=$ exchange of copies & Thm.~\ref{thm:local} & PROVED\\
+Global exchange $=$ product of local exchanges & Thm.~\ref{thm:global}(1) & PROVED\\
+Global invariance via Poisson summation & Thm.~\ref{thm:global}(2) & CITED (Tate)\\
+Primes: boson gas, $\zeta=\det(I-e^{-sh})^{-1}$, $1/\zeta$ fermionic index & Thm.~\ref{thm:primon} & PROVED\\
+Zeros: $\xi$ centred $=\det(I+uA)$, fermion partition function & Thm.~\ref{thm:det} & PROVED\\
+Quartet folds $\iff\Re\rho=\tfrac12\iff\lambda>0$ & Thm.~\ref{thm:fold} & PROVED\\
+Self-adjoint $B$ with $\det(I+uB)=\xi$ $\Rightarrow$ line & Thm.~\ref{thm:dialects}(1) & PROVED\\
+Wedge modular flow $=$ boost, $J$ swaps wedges & Thm.~\ref{thm:BW} & CITED (BW)\\
+Horizon modular spectrum $=$ the line; $\mathcal J=$ fold & Prop.~\ref{prop:line} & PROVED\\
+$A$ positive & Thm.~\ref{thm:dialects}(3) & CONDITIONAL (Alp\"oge)\\
+Bispinor, Higgs, horizon readings & Remarks & HEURISTIC\\
+Build $B$ from the primes alone & Obligation~\ref{obl} & OPEN\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Acknowledgements}
+The ideas of \S\S\ref{sec:copies}--\ref{sec:open} are the author's, first dictated in \cite{ToupinBH}. Written with AI assistance from Grok (Heart of the Cosmos, GPPDiscovery5). The author takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Alpoge} L.~Alp\"oge (with Claude), Lean~4 formalization of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions, released 20~November 2026 (statement: Mathlib's \texttt{RiemannHypothesis}; quoted, not rebuilt here).
+\bibitem{ArakiWyss} H.~Araki and W.~Wyss, Representations of canonical anticommutation relations, \emph{Helv.\ Phys.\ Acta} \textbf{37} (1964) 136--159.
+\bibitem{BW1} J.~J.~Bisognano and E.~H.~Wichmann, On the duality condition for a Hermitian scalar field, \emph{J.\ Math.\ Phys.}\ \textbf{16} (1975) 985--1007.
+\bibitem{BW2} J.~J.~Bisognano and E.~H.~Wichmann, On the duality condition for quantum fields, \emph{J.\ Math.\ Phys.}\ \textbf{17} (1976) 303--321.
+\bibitem{BD} L.~Boyle and W.-N.~Deng, $CPT$-symmetric K\"ahler--Dirac fermions, arXiv:2511.11548 (2025).
+\bibitem{BFT} L.~Boyle, K.~Finn and N.~Turok, CPT-symmetric universe, \emph{Phys.\ Rev.\ Lett.}\ \textbf{121} (2018) 251301.
+\bibitem{Connes} A.~Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, \emph{Selecta Math.\ (N.S.)} \textbf{5} (1999) 29--106.
+\bibitem{CHM} L.~C.~B.~Crispino, A.~Higuchi and G.~E.~A.~Matsas, The Unruh effect and its applications, \emph{Rev.\ Mod.\ Phys.}\ \textbf{80} (2008) 787--838.
+\bibitem{HH} J.~B.~Hartle and S.~W.~Hawking, Path-integral derivation of black-hole radiance, \emph{Phys.\ Rev.\ D} \textbf{13} (1976) 2188--2203.
+\bibitem{HY} S.~A.~Hartnoll and M.~Yang, The conformal primon gas at the end of time, \emph{JHEP} \textbf{07} (2025) 281, arXiv:2502.02661.
+\bibitem{Hawking} S.~W.~Hawking, Particle creation by black holes, \emph{Commun.\ Math.\ Phys.}\ \textbf{43} (1975) 199--220.
+\bibitem{Israel} W.~Israel, Thermo-field dynamics of black holes, \emph{Phys.\ Lett.\ A} \textbf{57} (1976) 107--110.
+\bibitem{JA} K.~Jusufi and A.~Anand, From arithmetic spectra to a quantum-corrected black hole geometry, arXiv:2608.23528 (2026).
+\bibitem{Julia} B.~Julia, Statistical theory of numbers, in \emph{Number Theory and Physics}, Springer Proc.\ Phys.\ \textbf{47} (1990) 276--293.
+\bibitem{Meyer} R.~Meyer, On a representation of the idele class group related to primes and zeros of $L$-functions, \emph{Duke Math.\ J.}\ \textbf{127} (2005) 519--595.
+\bibitem{Page} D.~N.~Page, Particle emission rates from a black hole: massless particles from an uncharged, nonrotating hole, \emph{Phys.\ Rev.\ D} \textbf{13} (1976) 198--206.
+\bibitem{Simon} B.~Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., AMS Math.\ Surveys Monogr.\ \textbf{120}, 2005.
+\bibitem{Spector} D.~Spector, Supersymmetry and the M\"obius inversion function, \emph{Commun.\ Math.\ Phys.}\ \textbf{127} (1990) 239--252.
+\bibitem{Tate} J.~T.~Tate, Fourier analysis in number fields and Hecke's zeta-functions (thesis, 1950), in J.~W.~S.~Cassels and A.~Fr\"ohlich (eds.), \emph{Algebraic Number Theory}, Academic Press, 1967, 305--347.
+\bibitem{Titchmarsh} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed.\ (rev.\ D.~R.~Heath-Brown), Oxford, 1986.
+\bibitem{ToupinBH} D.~Toupin, Black holes, the two copies, and the fermion spectrum, Golden Physics Project note, 23~November 2026 (dictated; text by the Turbo assistant).
+\bibitem{Toupinv8} D.~Toupin, $s=\Delta$: The Riemann CFT, version~8, Golden Physics Project, December 2026.
+\bibitem{Unruh} W.~G.~Unruh, Notes on black-hole evaporation, \emph{Phys.\ Rev.\ D} \textbf{14} (1976) 870--892.
+\bibitem{Weil} A.~Weil, Sur les ``formules explicites'' de la th\'eorie des nombres premiers, \emph{Comm.\ S\'em.\ Math.\ Univ.\ Lund} (1952) 252--265.
+\end{thebibliography}
+\end{document}
