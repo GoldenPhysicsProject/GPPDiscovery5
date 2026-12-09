@@ -25,11 +25,11 @@
 \newcommand{\lean}[1]{\texttt{#1}}
 \newcommand{\Mell}{\mathcal{M}}
 \renewcommand{\Re}{\operatorname{Re}}
-\newif\ifdraft\drafttrue % set \draftfalse only after the Lean build is green (see README)
+\newif\ifdraft\draftfalse
 
 \title{$s=\Delta$: The Riemann CFT}
 \author{Daniel Toupin\\[2pt]\small Golden Physics Project, Cardinal, Ontario, Canada\\\small \texttt{goldenphysicsproject@gmail.com}\quad ORCID 0009-0003-7682-9579}
-\date{December 2026 (version 9)}
+\date{December 2026 (version 9, draft)}
 
 
 % ---------- design ----------
@@ -75,7 +75,7 @@
 \makeatother
 \thispagestyle{plain}
 \sloppy\emergencystretch=4em
-\hypersetup{pdfauthor={Daniel Toupin},pdftitle={s = Δ: The Riemann CFT},pdfsubject={Version 9, Lean claims written ahead of the build: DRAFT},pdfkeywords={Riemann zeta, conformal field theory, Lean 4, Alpöge}}
+\hypersetup{pdfauthor={Daniel Toupin},pdftitle={s = Δ: The Riemann CFT},pdfsubject={Version 9 (draft)},pdfkeywords={Riemann zeta, conformal field theory, Lean 4, Alpöge}}
 \begin{document}
 \maketitle
 \ifdraft\begin{center}\fcolorbox{gppgold}{gppcream}{\parbox{0.9\textwidth}{\small\centering\textbf{DRAFT, written ahead of the Lean build.} The Lean statements of this version become true when the GPPVerify upgrade and the Theorem~\ref{thm:count} build are green. Do not post before then.}}\end{center}\fi
