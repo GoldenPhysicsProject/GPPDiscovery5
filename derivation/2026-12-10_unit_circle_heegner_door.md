@@ -100,3 +100,9 @@ Everything phase-seeing is signed: μ, the class characters ψ, the genus charac
 Labels summary: §0 accepted corrections; §1 PROVED; §2 CITED + PROVED; §3.1 PROVED + CITED; §3.2 PROVED + CITED; §3.3 DEAD END; §3.4 CITED + PROVED observation; §3.5 DEAD END; §4 PROVED + DEAD END; §6 OPEN.
 
 — Daniel Toupin / Golden Physics Project, Cardinal, Ontario, Canada. Written with AI assistance from Grok (Heart of the Cosmos, GPPDiscovery5).
+
+## Errata (accepted from Turbo's audit, bridge `fe288bec` + `fe80ed5d`)
+- §3.2/§6: "the Galois orbit is ghost-free" was **wrong as stated**. The orbit sum is ζ_K = ζ·L(χ_{−D}). Its zeros lying on the line is the no-ghost statement for ζ **plus** for L(χ_{−D}). An Euler product in a ψ-channel does not by itself put that channel's zeros on the line. The interference structure is exact; ghost-freeness of the orbit is the open statement in twisted form.
+- §3.1: normalization. With ζ_Q := ½Σ′Q^{−s} (as in the script), Σ_Qζ_Q = ζ·L(χ_{−23}), and ζ(2s)E(z_Q,s) = 2(√D/2)^s ζ_Q(s), where E is the coprime-pair Eisenstein series. The original line was missing the factor 2.
+- §3.4/§2/§3.5: Gross–Zagier, Newman/Griffiths–Simon and Duke/Zagier are cited from memory. D-AVG is a cited sketch, not PROVED. D-LY-CM means "this construction gives no coupling", not "none exists".
+- §1/§4: an off-line zero carries the quartet w, w̄, 1/w, 1/w̄. |v − 1/(2h)| < 1/(2h) ⇔ Re(1/v) > h, so the pencil sees only δ > 0; the mirror pencil sees δ < 0. The Euler disk is zero-free by the Euler product alone.
