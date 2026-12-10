@@ -1,0 +1,11 @@
+x, Chebyshev-weight sum - x log2 (zero-blind, expect O(log x)), psi(x)-x (zero-sensitive)
+1000 -3.68 -3.319  log x= 6.91  sqrt x= 31.6
+10000 -4.831 13.397  log x= 9.21  sqrt x= 100.0
+100000 -5.982 51.564  log x= 11.51  sqrt x= 316.2
+300000 -6.532 -340.057  log x= 12.61  sqrt x= 547.7
+1000000 -7.134 -413.403  log x= 13.82  sqrt x= 1000.0
+identity: 5912.128178488163 5912.128178488163
+t 0.7 |phi| 1.0
+t 3.3 |phi| 1.0
+t 11.0 |phi| 1.0
+max local half-density norm 2^-1/2 = 0.7071067811865476  log 2 = 0.6931471805599453
