@@ -1,0 +1,36 @@
+=== lam^2=2  N=44 (basis size 89)  dps=60
+  prolate delta_n: {0: '1.473e-10', 2: '6.0508e-7', 4: '0.00029501', 6: '0.032192', 8: '0.45285', 10: '0.90948', 12: '0.9925'}
+  [ev] lowest QW eigenvalues: ['0.00133218', '0.660816', '1.19191', '1.55089', '1.81655', '2.02681']
+  [ev] eps(j)/delta_{4j}: ['4.5158', '1.4592', '1.2009']
+  [ev] pole direction (truncated): Q(rho,rho)=0.523111  |rho|^2=2.80051  Rayleigh=0.18679
+  [ev] #minuscule(<1e-3)=0; min QW on complement of minuscule+pole = 0.547224  (ACL mu ~ 2/lam = 1.414)
+  [ev] pole Schur complement 1/<rho,Q^-1 rho> * |rho|^2 = 0.00168287
+  [odd] lowest QW eigenvalues: ['0.0770654', '0.929831', '1.38173', '1.69174', '1.92801', '2.11897']
+  [odd] eps(j)/delta_{4j+2}: ['1.2736e+5', '28.884']
+  [odd] pole direction (truncated): Q(rho,rho)=0.00725914  |rho|^2=0.0275363  Rayleigh=0.26362
+  [odd] #minuscule(<1e-3)=0; min QW on complement of minuscule+pole = 0.84702  (ACL mu ~ 2/lam = 1.414)
+  [odd] pole Schur complement 1/<rho,Q^-1 rho> * |rho|^2 = 0.089511
+=== lam^2=3  N=44 (basis size 89)  dps=60
+  prolate delta_n: {0: '6.3723e-16', 2: '6.3576e-12', 4: '8.7032e-9', 6: '3.7612e-6', 8: '0.00063738', 10: '0.039106', 12: '0.44187'}
+  [ev] lowest QW eigenvalues: ['5.71153e-8', '0.00147268', '0.687685', '1.10481', '1.21809', '1.47944']
+  [ev] eps(j)/delta_{4j}: ['6.5625', '2.3105', '1.5563']
+  [ev] pole direction (truncated): Q(rho,rho)=0.578639  |rho|^2=4.50663  Rayleigh=0.1284
+  [ev] #minuscule(<1e-3)=1; min QW on complement of minuscule+pole = 0.614011  (ACL mu ~ 2/lam = 1.155)
+  [ev] pole Schur complement 1/<rho,Q^-1 rho> * |rho|^2 = 9.86789e-8
+  [odd] lowest QW eigenvalues: ['1.69076e-5', '0.0883978', '0.836556', '1.10853', '1.42695', '1.58408']
+  [odd] eps(j)/delta_{4j+2}: ['2.6594e+6', '23503.0']
+  [odd] pole direction (truncated): Q(rho,rho)=0.0153077  |rho|^2=0.110629  Rayleigh=0.13837
+  [odd] #minuscule(<1e-3)=1; min QW on complement of minuscule+pole = 0.808887  (ACL mu ~ 2/lam = 1.155)
+  [odd] pole Schur complement 1/<rho,Q^-1 rho> * |rho|^2 = 4.2013e-5
+=== lam^2=5  N=44 (basis size 89)  dps=60
+  prolate delta_n: {0: '1.0104e-26', 2: '2.9592e-22', 4: '1.2984e-18', 6: '2.0261e-15', 8: '1.4855e-12', 10: '5.8381e-10', 12: '1.3146e-7'}
+  [ev] lowest QW eigenvalues: ['1.18638e-17', '6.32105e-12', '4.78744e-7', '0.00246549', '0.607869', '0.853197']
+  [ev] eps(j)/delta_{4j}: ['9.1374', '4.255', '3.6419']
+  [ev] pole direction (truncated): Q(rho,rho)=0.627307  |rho|^2=6.79658  Rayleigh=0.092297
+  [ev] #minuscule(<1e-3)=3; min QW on complement of minuscule+pole = 0.510802  (ACL mu ~ 2/lam = 0.8944)
+  [ev] pole Schur complement 1/<rho,Q^-1 rho> * |rho|^2 = 2.8406e-17
+  [odd] lowest QW eigenvalues: ['1.09282e-14', '1.95817e-9', '6.1145e-5', '0.101284', '0.783796', '0.850084']
+  [odd] eps(j)/delta_{4j+2}: ['3.693e+7', '9.6645e+5']
+  [odd] pole direction (truncated): Q(rho,rho)=0.0349021  |rho|^2=0.353825  Rayleigh=0.098642
+  [odd] #minuscule(<1e-3)=3; min QW on complement of minuscule+pole = 0.743753  (ACL mu ~ 2/lam = 0.8944)
+  [odd] pole Schur complement 1/<rho,Q^-1 rho> * |rho|^2 = 6.66532e-14

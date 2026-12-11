@@ -179,3 +179,19 @@ Reading (NUMERICAL):
 * Convergence: N = 10 → 30 changes ε_ev(1) at λ² = 2 from 1.385e−3 to 1.335e−3 (4%). The N = 44 run (`schur_audit_N44.log`, if
   present) checks the remaining truncation error.
 This is evidence for the *shape* at three scales, not a proof, and it uses no zeros.
+
+### 5b. Convergence check (N = 44, 60 digits; `schur_audit_N44.log`, odd labels printed with the old δ_{4j−2} index)
+
+Galerkin (Rayleigh–Ritz) eigenvalues are **upper bounds** for the true ones and decrease as N grows. So the ratios are
+upper estimates; the decrease from N = 30 to N = 44 measures what is left.
+
+| λ² | ε_ev(1)/δ₄ | ε_ev(2)/δ₈ | ε_ev(3)/δ₁₂ | ε_odd(1)/δ₆ | ε_odd(2)/δ₁₀ |
+|---|---|---|---|---|---|
+| 2 | 4.52 | 1.46 | 1.20 | 2.39 | — |
+| 3 | 6.56 | 2.31 | 1.56 | 4.50 | 2.26 |
+| 5 | 9.14 | 4.26 | 3.64 | 5.39 | 3.35 |
+
+N = 30 → 44 changes: ε_ev(1) by −0.2% (λ²=2), −4% (3), −3% (5); ε_ev(3) at λ²=5 by −17%; ε_odd(1) at λ²=5 by −16%.
+The low rungs are converged to a few percent. The higher rungs at λ² = 5 are still moving down. The smallest ratio stays above 1.2
+(ev) and 2.2 (odd). NUMERICAL: the shape of Hyp 3.4 with c ≈ 1 holds at λ² = 2, 3, 5 to this accuracy. It is not a certificate,
+because the truncation error is not rigorously bounded.
