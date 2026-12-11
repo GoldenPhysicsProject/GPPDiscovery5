@@ -59,7 +59,7 @@ Label: PROVED. This is **multiplicative**: it is the right replacement for addit
 **Step (2), what Theorem A + Prop B + the ladder give — Corollary C (CONDITIONAL).**
  If (i) the ladder μ_n(∞) has the Fuchs form with ratio ≥ ρ_n = 8c/(n+1) *uniformly in n over the relevant range*, and (ii) ε_λ(j) is the n = j-type rung of this pair (identification with δ_{4j} indexing to be done), then multiplicative comparison gives
  μ_n(S) ≥ κ_S^{-2} μ_n(∞) ≥ μ_{n+m}(∞), m = ⌈log κ_S² / log ρ⌉,
- i.e. **the lower bound holds with an index shift of m rungs.** Table of m (at n = 1 and n = 10): 1.6/… λ²=2: 0.90 / 1.59; λ²=10: 1.75 / 2.53; λ²=100: 3.0 / 3.9; λ²=1000: 5.1 / 6.2; λ²=10⁴: 9.5 / 11.0.
+ i.e. **the lower bound holds with an index shift of m rungs.** Table of the exact quotient log κ_S²/log(8c/n) (at n = 1 and n = 10; m is its ceiling): λ²=2: 0.90 / 1.59; λ²=10: 1.75 / 2.53; λ²=100: 3.0 / 3.9; λ²=1000: 5.1 / 6.2; λ²=10⁴: 9.5 / 11.0.
  So m ~ λ/ log²λ, a vanishing **fraction** of the ~2c/π ≈ 4λ² near-1 rungs, but it is **not** the statement ε_λ(j) ≥ c·δ_{4j} with c an absolute constant for small j: for fixed j the shift m grows with λ.
 
 **Status of the lower bound: still OPEN.** What remains (precisely):
