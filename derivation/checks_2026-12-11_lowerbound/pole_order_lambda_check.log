@@ -1,0 +1,17 @@
+zero-free constant 2(2+gamma-log4pi) = 0.09238;  Rayleigh limit (2+gamma-log4pi) = 0.04619
+lam^2=   10 ev   QW=   0.4241  QW/lam= 0.1341  Rayleigh= 0.0412
+lam^2=   10 odd  QW=   0.1564  QW/lam= 0.0495  Rayleigh= 0.1439
+lam^2=   30 ev   QW=   0.8747  QW/lam= 0.1597  Rayleigh= 0.0503
+lam^2=   30 odd  QW=   0.2610  QW/lam= 0.0476  Rayleigh= 0.0689
+lam^2=   50 ev   QW=   0.7335  QW/lam= 0.1037  Rayleigh= 0.0338
+lam^2=   50 odd  QW=   0.5519  QW/lam= 0.0781  Rayleigh= 0.0914
+lam^2=  100 ev   QW=   1.4155  QW/lam= 0.1415  Rayleigh= 0.0488
+lam^2=  100 odd  QW=   0.5436  QW/lam= 0.0544  Rayleigh= 0.0513
+lam^2=  250 ev   QW=   1.8651  QW/lam= 0.1180  Rayleigh= 0.0438
+lam^2=  250 odd  QW=   1.1140  QW/lam= 0.0705  Rayleigh= 0.0545
+lam^2=  500 ev   QW=   1.7828  QW/lam= 0.0797  Rayleigh= 0.0312
+lam^2=  500 odd  QW=   2.2821  QW/lam= 0.1021  Rayleigh= 0.0709
+lam^2= 1000 ev   QW=   3.7637  QW/lam= 0.1190  Rayleigh= 0.0489
+lam^2= 1000 odd  QW=   2.1626  QW/lam= 0.0684  Rayleigh= 0.0438
+lam^2= 2000 ev   QW=   4.2050  QW/lam= 0.0940  Rayleigh= 0.0402
+lam^2= 2000 odd  QW=   4.0480  QW/lam= 0.0905  Rayleigh= 0.0546
