@@ -1,0 +1,34 @@
+== (a) rho_theta = theta*floor(1/x) - floor(theta/x), exact check at theta=1/2
+ s= (0.5 + 3.0j)  |H-rhs|= 1.23259516440783094595582588325e-32
+ s= (0.299999999999999988897769753748 - 7.0j)  |H-rhs|= 2.75616657635343930929624524811e-32
+ s= (0.900000000000000022204460492503 + 1.0j)  |H-rhs|= 3.48630559684209875158296648037e-32
+ s= (2.0 + 1.0j)  |H-rhs|= 0.0
+  frac-form - floor-form = -1.23556043662283895975481269996e-16
+  frac-form - floor-form = 2.77602524280047429496417037379e-17
+  frac-form - floor-form = -1.44940471317387711549682952871e-16
+  frac-form - floor-form = -4.04691704107847189581092084761e-17
+  frac-form - floor-form = -7.10788569871265907267809737062e-16
+  theta=1/3 direct (K=2e5)= (0.065029141660279107939459709598 - 0.185322385319617683190496687593j)  closed= (0.0650370670232716092048613599135 - 0.18532640805018620662970139223j)
+== (e) Mellin of E-variants, g=exp(-x^2), Int_0^inf g = sqrt(pi)/2, Mg(s)=Gamma(s/2)/2
+ E_A=F:  M F(1/2+2i) = (-0.0586610166342019495644973504894 - 0.129246679596132889639206243651j)  zeta*Mg = (-0.0586610166342019464309532406493 - 0.129246679596132892783433024963j)
+ off strip: Re s=0.2 : (-0.416554795000193791497077999285 - 0.0338720047875235385966558225146j) (-0.416554843292187413258849417169 - 0.0338720401370947929264965687931j)
+ x^{1/2}F literal Mellin at 1/2+2i = MF(1+2i) edge of strip -> compare zeta(1+2i)Mg(1+2i) = (0.0151691010572458586796604766276 - 0.180000990838225604889229884126j)  (MF(1+2i) integral is only conditionally/borderline convergent, tail ~ x^{-1}: diverges log)
+ paper's x^{1/2}F, Fourier-Mellin on L2(dx/x): int x^{1/2}F x^{it} dx/x = MF(1/2+it) = (-0.0586610166342019495644973504894 - 0.129246679596132889639206243651j)
+ G1 near 0: x*G1(x) -> int g = 0.885726925452758013638675400815 (not integrable against x^{s-1} unless Re s>1);
+   at infinity G1 ~ -(int g)/x, needs Re s<1.  => no common strip, Mellin transform does not exist anywhere.
+   its 'formal' transform: zeta*Mg + (int g)/(s-1) with the sign + (since int_1^inf x^{s-2}dx = -1/(s-1), Re s<1)
+ G2 (1_{x<1}) at (0.5 + 2.0j) : (0.0456009745955342893224386072678 + 0.287801285322812055407394951463j)  zeta*Mg-(int g)/(s-1) = (0.0456009745955342904689389642531 + 0.287801285322812054816135794647j)
+ G2 (1_{x<1}) at (0.299999999999999988897769753748 + 1.0j) : (-0.0232417558616240319945211819668 + 0.485417611487098685964153315728j)  zeta*Mg-(int g)/(s-1) = (-0.0232417558768134354906266572466 + 0.48541761147370219528641379378j)
+ G2 (1_{x<1}) at (1.5 + 0.5j) : (-0.140824997781175459495709876409 + 0.121966926476834917182827095604j)  zeta*Mg-(int g)/(s-1) = (-0.140824997781175459495709876409 + 0.121966926476834917182827095604j)
+== (b) Cesaro mean of x^{sigma-1/2+i gamma}, log partners, Jordan block
+ sigma= 1/2  lim (2 log R)^-1 I = 1
+ sigma= 3/5  lim (2 log R)^-1 I = oo
+ sigma= 2/5  lim (2 log R)^-1 I = oo
+ log partner j= 1  (2logR)^-1 int |log^j x|^2 dx/x -> oo
+ log partner j= 2  (2logR)^-1 int |log^j x|^2 dx/x -> oo
+ D_a on span{1,log x,log^2 x} (up to scalar a^{rho-1/2}):
+ Matrix([[1, log(a), log(a)**2], [0, 1, 2*log(a)], [0, 0, 1]]) 
+  M-1 nilpotent?  True  diagonalizable? False
+== (6) printed explicit formula (Thm 7(1)) with g = exp(-u^2/2), 300 zeros, numerical test of the PRINTED statement
+ LHS = 5.68076390362337220081537235074
+ P-A = 5.6807639036233722008153721147   diff = 2.36040593477515489379881186118e-25
