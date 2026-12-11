@@ -1,0 +1,20 @@
+--- random generic pair: N=10, dimK=4, dimL=6
+ |Delta-(2-R)/R|/|Delta|      = 1.7034950445851227e-14
+ spectrum vs tan^2,cot^2(th/2) rel err = 9.9298347322474e-13
+ |J - sgn(P-Q)(+)-sgn(P-Q)|    = 5.564126096402052e-13
+ |J T J + T|                    = 8.204520122275347e-13
+ max eig of T on H_s (<=0)      = 9.835235271700747e-17
+ min eig of T on H_s' (>=0)     = -1.308369135925712e-16
+ |R - 2 n_F(log Delta)|         = 2.906515646808888e-14
+DFT on even vectors: |F^2-1| = 2.5323401880451136e-14  |F-F^T| = 4.327222421404393e-16
+  Z_64 even, a=7, b=24: dim(K cap L) = 3  -> pair NOT standard (like the p-adic case); RvD needs K cap L = 0
+  Z_64 even, a=10, b=21: dim(K cap L) = 4  -> pair NOT standard (like the p-adic case); RvD needs K cap L = 0
+  Z_64 even, a=16, b=15: dim(K cap L) = 5  -> pair NOT standard (like the p-adic case); RvD needs K cap L = 0
+p=2: |[P,Q]| = 1.4998798865218462e-16  |PQ - |1><1|| = 2.608654899744051e-16  F(1_sub)=1_sub: True
+p=3: |[P,Q]| = 1.2034821688089717e-15  |PQ - |1><1|| = 9.559594154552774e-16  F(1_sub)=1_sub: True
+p=5: |[P,Q]| = 3.2520729266287002e-15  |PQ - |1><1|| = 2.5148899816558065e-15  F(1_sub)=1_sub: True
+--- continuous prolate blocks, lambda=1 (n even):
+  n=0: |chi|=0.999971376267395  delta=2.8624e-05  Fuchs(leading)=3.0988e-05  Delta_n=tan^2(th/2)=1.4312e-05  log Delta_n=-11.1544
+  n=2: |chi|=0.979484734668143  delta=2.0515e-02  Fuchs(leading)=3.9147e-02  Delta_n=tan^2(th/2)=1.0364e-02  log Delta_n=-4.5694
+  n=4: |chi|=0.524085896228290  delta=4.7591e-01  Fuchs(leading)=8.2425e+00  Delta_n=tan^2(th/2)=3.1226e-01  log Delta_n=-1.1639
+  n=6: |chi|=0.058976589182357  delta=9.4102e-01  Fuchs(leading)=6.9419e+02  Delta_n=tan^2(th/2)=8.8862e-01  log Delta_n=-0.1181
