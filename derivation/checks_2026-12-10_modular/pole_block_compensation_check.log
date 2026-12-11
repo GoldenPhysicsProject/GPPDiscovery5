@@ -1,0 +1,16 @@
+lam^2 | sector | pole W02 | arch W_R | primes sum W_p | QW(rho,rho) | ||rho||^2 | Rayleigh
+    2 | even |     3.921 |    3.398 |     0.000 |    0.5231 |    2.801 |   0.1868
+    2 | odd  |    -0.000 |   -0.008 |    -0.000 |    0.0075 |    0.028 |   0.2683
+      cross even/odd QW = 0.00e+00 (should vanish by iota-parity)
+    3 | even |    10.155 |    7.933 |     1.644 |    0.5786 |    4.507 |   0.1284
+    3 | odd  |    -0.006 |    0.021 |    -0.043 |    0.0158 |    0.112 |   0.1410
+      cross even/odd QW = 0.00e+00 (should vanish by iota-parity)
+    5 | even |    23.097 |   15.201 |     7.269 |    0.6273 |    6.797 |   0.0923
+    5 | odd  |    -0.064 |    0.208 |    -0.309 |    0.0360 |    0.359 |   0.1002
+      cross even/odd QW = 0.00e+00 (should vanish by iota-parity)
+   50 | even |   235.084 |   71.642 |   162.709 |    0.7335 |   21.683 |   0.0338
+   50 | odd  |   -18.212 |    9.741 |   -28.505 |    0.5519 |    6.035 |   0.0914
+      cross even/odd QW = 0.00e+00 (should vanish by iota-parity)
+  250 | even |   904.792 |  150.298 |   752.629 |    1.8651 |   42.539 |   0.0438
+  250 | odd  |  -209.170 |   42.549 |  -252.833 |    1.1140 |   20.453 |   0.0545
+      cross even/odd QW = 0.00e+00 (should vanish by iota-parity)

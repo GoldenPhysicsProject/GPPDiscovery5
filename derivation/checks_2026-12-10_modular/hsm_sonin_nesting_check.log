@@ -1,0 +1,14 @@
+=== N=120 even Hermite modes;  check |A_8 - 1| on first 40 modes = 2.2250360535298827e-12
+  eps=0.001: Sonin proxy dim at a=1: 81 | a=sqrt2: 69 | a=sqrt3: 60 | a=sqrt5: 47
+  eps=1e-06: Sonin proxy dim at a=1: 78 | a=sqrt2: 64 | a=sqrt3: 56 | a=sqrt5: 42
+  lam^2=2: #eig(A)>1/2 at a=1,lam (truncation-dependent, not Landau): 18,25;  witness: <w,U_1 w>=1.99999991  <w,U_lam w>=1.8196  overlap with Sonin_lam=8.06e-16
+  lam^2=3: #eig(A)>1/2 at a=1,lam (truncation-dependent, not Landau): 18,30;  witness: <w,U_1 w>=1.99999999  <w,U_lam w>=1.3177  overlap with Sonin_lam=1.09e-15
+  lam^2=5: #eig(A)>1/2 at a=1,lam (truncation-dependent, not Landau): 18,39;  witness: <w,U_1 w>=1.99999996  <w,U_lam w>=1.4185  overlap with Sonin_lam=6.72e-16
+  nesting: max <v,U_1 v> deficit over Sonin_sqrt5 basis: 9.41e-08  (Sonin_lam subset Sonin_1)
+=== N=160 even Hermite modes;  check |A_8 - 1| on first 40 modes = 2.2250360535298827e-12
+  eps=0.001: Sonin proxy dim at a=1: 116 | a=sqrt2: 101 | a=sqrt3: 91 | a=sqrt5: 74
+  eps=1e-06: Sonin proxy dim at a=1: 112 | a=sqrt2: 96 | a=sqrt3: 86 | a=sqrt5: 69
+  lam^2=2: #eig(A)>1/2 at a=1,lam (truncation-dependent, not Landau): 20,29;  witness: <w,U_1 w>=1.99999999  <w,U_lam w>=1.1222  overlap with Sonin_lam=4.53e-15
+  lam^2=3: #eig(A)>1/2 at a=1,lam (truncation-dependent, not Landau): 20,35;  witness: <w,U_1 w>=1.99999999  <w,U_lam w>=1.3525  overlap with Sonin_lam=1.07e-15
+  lam^2=5: #eig(A)>1/2 at a=1,lam (truncation-dependent, not Landau): 20,45;  witness: <w,U_1 w>=1.99999996  <w,U_lam w>=1.2570  overlap with Sonin_lam=1.07e-15
+  nesting: max <v,U_1 v> deficit over Sonin_sqrt5 basis: 5.45e-08  (Sonin_lam subset Sonin_1)

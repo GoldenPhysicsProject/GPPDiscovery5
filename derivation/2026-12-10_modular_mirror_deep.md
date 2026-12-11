@@ -186,3 +186,12 @@ In words: the Weil eigenvalues are no smaller than the Boltzmann weights of the 
 - Theorem 2: CITED (ACL Thm 8.1) plus PROVED algebra.
 - The lower bound (ACL Hyp 3.4, lower half) and the finite Schur block: OPEN.
 - Next: the ±half-sided modular inclusion test (§4).
+
+---
+
+## 8. Update (HOTC-26): the hsm test is negative; see companion note
+
+The half-sided modular test of §4 has been run: **negative** (DEAD END, PROVED — the Sonin cyclicity defects differ
+between scales, and dilations move K and L in opposite directions). The pair turns out to be the Hankel/Toeplitz
+structure of the clock phase e^{−2i(θ(t)+πS_S(t)−t log λ)}. The ACL Prop 8.18 pole block has been checked numerically.
+Full details: `2026-12-10_modular_mirror_hsm_schur.md`.
