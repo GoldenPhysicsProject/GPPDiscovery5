@@ -1,0 +1,37 @@
+== A / Thm 2: generators and relations as printed (sympy)
+ [L0,L-1]+L-1 = 0
+ [L1,L0]+L1   = 0
+ [L1,L-1]+2L0 = 0
+ L0 x^(D-1) / x^(D-1) = 2*Delta - 1    (printed: weight Delta)
+ L0 on constant 1 = Delta  (constant is the weight-Delta lowest-weight vector, L_{-1}1=0)
+ L0 on x^(-Delta) = 0
+ Thm1 D_a x^(D-1) = a^(D-1/2) x^(D-1);  Thm2 D^D_a x^(D-1) = a**(2*Delta - 1)
+ repair: weight kappa, D^kappa_a x^(D-1) -> a**(Delta + kappa - 1) ; kappa=1/2 reproduces Thm 1; L0^(kappa) x^(D-1) = Delta + kappa - 1
+ Venice fix 1 (L0=x d+1): D_a f=a f(ax) isometric on L2(dx)? int|a f(ax)|^2dx = a int|f|^2 -> only a=1: NOT unitary.
+== Thm 2 identities numerically (complex Delta, test f)
+ x= 0.7  |WW f-f|= 1.689396873860164199250266e-26  |W D_a W f - D_{1/a} f|= 9.139140943785751351349652e-27  |D_aT_b f - T_{b/a}D_a f|= 0.0  |(T_1W)^3 f - f|= 1.615285841950844605428398e-26
+ x= -1.9  |WW f-f|= 6.163823880049497449434538e-29  |W D_a W f - D_{1/a} f|= 1.332247280085644862888316e-26  |D_aT_b f - T_{b/a}D_a f|= 0.0  |(T_1W)^3 f - f|= 9.27030274302581105296293e-29
+ x= 2.3  |WW f-f|= 7.8522774260434255072763e-30  |W D_a W f - D_{1/a} f|= 3.23117426778526435496644e-27  |D_aT_b f - T_{b/a}D_a f|= 0.0  |(T_1W)^3 f - f|= 1.04742877346152001076539e-26
+ |W T_b W f - special conformal| = 4.523643974899370096953016e-26
+ unitarity: int|D^D_a f|^2 = a^(2ReD-1) int|f|^2 ; ReD=1/2 -> 1.
+== B / C: Thm 7(2)
+ B: v9 prints h(log n)+h(-log n) with h=f*f~ in 7(2) (checked by grep: no \hat h(\log n) anywhere in v8/v9).
+ complex f, printed f~(x)=f(-x):   sum m f^(rho)f^(1-rho) = (-8.474183385397025233494458e-82 - 8.525960502947751407185628e-84j)
+ complex f, f~(x)=conj f(-x):      sum m |f^(rho)|^2     = (8.474612277242468041214965e-82 + 0.0j)
+ real f,    printed f~:            sum                    = (4.305869436018156475643504e-84 + 0.0j)
+== D: theta Mellin identity (v9 theta(x)=sum_{n in Z} exp(-pi n^2 x))
+ s= (2.0 + 1.0j)   M(theta(x^2)-1) = (0.1233614593619657556362264 - 0.2988489865320739128174505j)    pi^(-s/2)G(s/2)zeta = (0.1233302751259126939956724 - 0.2992456442121795940589037j)    half of it = (0.06166513756295634699783619 - 0.1496228221060897970294519j)
+ s= (3.0 + 0.0j)   M(theta(x^2)-1) = (0.1913130342521617048242208 + 0.0j)    pi^(-s/2)G(s/2)zeta = (0.1913132980155851711250766 + 0.0j)    half of it = (0.09565664900779258556253829 + 0.0j)
+ s= (1.5 - 2.0j)   M(theta(x^2)-1) = (-0.09333108460062627983683152 + 0.1492882009060078745361952j)    pi^(-s/2)G(s/2)zeta = (-0.1000718761426335164418536 + 0.1496385922518962828650738j)    half of it = (-0.05003593807131675822092679 + 0.07481929612594814143253691j)
+ M(e^{-pi x^2})(s) = (0.09004872770676850250148192 - 0.09581707986991599104893001j)  1/2 Gamma_R(s) = (0.09004872770676850250148192 - 0.09581707986991599104893001j)
+== I: Prop 4 clauses, 'four images'
+ clause1: d-Delta = conj(Delta)  <=>  Re part: d - 2*xr  Im part: 0
+ clause2: d-conj(Delta) = Delta  <=>  Re part: d - 2*xr  Im part: 0  (identical equations)
+ Delta= (0.3+0.7j)  number of distinct images of {D, conj D, 1-D, 1-conj D}: 4
+ Delta= (0.5+0.7j)  number of distinct images of {D, conj D, 1-D, 1-conj D}: 2
+ Delta= (0.5+0j)  number of distinct images of {D, conj D, 1-D, 1-conj D}: 1
+ Delta= (0.3+0j)  number of distinct images of {D, conj D, 1-D, 1-conj D}: 2
+== I: Jordan block with a positive inner product but non-unitary dilation
+ M^*M =
+ [[1.   0.7 ]
+ [0.7  1.49]]  unitary? False   diagonalizable? False
