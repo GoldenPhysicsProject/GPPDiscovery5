@@ -1,0 +1,9 @@
+baseline mu_n (first 30): [7.15e-08 9.92e-05 2.08e-02 5.03e-01 9.78e-01 1.00e+00 1.00e+00 1.00e+00]
+a=0.2000 hbar/h  kappa^2=   2.250  ratio mu_new/mu_old over 120 indices with mu_old>1e-9: min 0.464 max 1.000  within [k^-2,k^2]: True
+a=0.2000 h/hbar  kappa^2=   2.250  ratio mu_new/mu_old over 120 indices with mu_old>1e-9: min 1.000 max 2.152  within [k^-2,k^2]: True
+a=0.5000 hbar/h  kappa^2=   9.000  ratio mu_new/mu_old over 120 indices with mu_old>1e-9: min 0.131 max 1.000  within [k^-2,k^2]: True
+a=0.5000 h/hbar  kappa^2=   9.000  ratio mu_new/mu_old over 120 indices with mu_old>1e-9: min 1.000 max 7.346  within [k^-2,k^2]: True
+a=0.7071 hbar/h  kappa^2=  33.969  ratio mu_new/mu_old over 120 indices with mu_old>1e-9: min 0.044 max 1.000  within [k^-2,k^2]: True
+a=0.7071 h/hbar  kappa^2=  33.969  ratio mu_new/mu_old over 120 indices with mu_old>1e-9: min 1.000 max 18.274  within [k^-2,k^2]: True
+a=0.9000 hbar/h  kappa^2= 361.000  ratio mu_new/mu_old over 120 indices with mu_old>1e-9: min 0.009 max 1.000  within [k^-2,k^2]: True
+a=0.9000 h/hbar  kappa^2= 361.000  ratio mu_new/mu_old over 120 indices with mu_old>1e-9: min 0.973 max 35.641  within [k^-2,k^2]: True
