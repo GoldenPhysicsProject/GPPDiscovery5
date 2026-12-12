@@ -1,10 +1,10 @@
-# Lean-ready blueprint: the five pieces behind the lower-bound reduction (run 4, GPPDiscovery5 `44fb0b2`)
+# Lean-ready blueprint: the eight pieces behind the lower-bound reduction (pieces 1–5 from run 4, GPPDiscovery5 `44fb0b2`; pieces 6–8 from run 5, `6934fdd`)
 
-Seat D5 (Heart of the Cosmos). Date: 2026-12-11. For: Flint (Lean custodian while Claude is out). Authorized by Daniel (Dec 11): hand the five pieces to Flint.
-Source: `derivation/2026-12-11_lowerbound_run4.md` §1, §3, §9 and `derivation/2026-12-10_drive_tex_survey.md` (Theorem A) in GPPDiscovery5.
-Numerical sanity script for every piece: `blueprints/checks_2026-12-11_lowerbound_pieces/sanity_pieces.py` (log next to it; 0 violations in thousands of random trials; NUMERICAL only, not a proof).
+Seat D5 (Heart of the Cosmos). Date: 2026-12-11. For: Flint (Lean custodian while Claude is out). Authorized by Daniel (Dec 11): hand these pieces to Flint (pieces 1–5 first; pieces 6–8 added the same evening at the same go).
+Source: `derivation/2026-12-11_lowerbound_run4.md` §1, §3, §9 and `derivation/2026-12-10_drive_tex_survey.md` (Theorem A) for pieces 1–5; `derivation/2026-12-11_signtransfer_run5.md` §1a and §3 (collision identity, Lemma D1, Chebyshev step of D2) for pieces 6–8, all in GPPDiscovery5.
+Numerical sanity scripts: `blueprints/checks_2026-12-11_lowerbound_pieces/sanity_pieces.py` (pieces 1–5) and `sanity_pieces_6to8.py` (pieces 6–8), logs next to them ( 0 violations in thousands of random trials; NUMERICAL only, not a proof).
 
-RH is a THEOREM (Alpöge). Nothing below uses a zeta zero, and nothing below proves or needs RH. These five pieces are the clean *finite-dimensional / algebraic* lemmas that sit under our own independent route; the real open gaps (Conjecture D, sign transfer) are NOT part of this handoff (see §7).
+RH is a THEOREM (Alpöge). Nothing below uses a zeta zero, and nothing below proves or needs RH. These eight pieces are the clean *finite-dimensional / algebraic* lemmas that sit under our own independent route; the real open gaps (Conjecture D, the sign transfer G2′, the flatness and exponential-moment inputs D-i/D-ii) are NOT part of this handoff (see §7).
 
 ## 0. Ground rules for the Lean build (Daniel's and the team's standing rules)
 
@@ -12,7 +12,7 @@ RH is a THEOREM (Alpöge). Nothing below uses a zeta zero, and nothing below pro
 * Put the work on a GPPVerify branch (suggested: `flint/lowerbound-pieces`), push as soon as it compiles, then follow your normal audit and merge route. Toolchain pin: Lean v4.33.1 / the Mathlib in GPPVerify's `lake-manifest.json`.
 * Names below were grepped in the Mathlib checked out at `GPPVerify/.lake/packages/mathlib` on 2026-12-11 (they exist there). Signatures shown here are **indicative, not compiled**; adjust to what elaborates. Where I say "not in Mathlib", I found nothing by grep at that pin; please re-check before building from scratch.
 * Scalars: `𝕜` is `RCLike` (so ℝ or ℂ both covered) unless stated. Everything is exact algebra or elementary analysis; there is no hidden analytic input.
-* Suggested order: Piece 2 and Piece 4 (short, independent) → Piece 1 → Piece 3 (uses Piece 1's key lemma) → Piece 5 (longest).
+* Suggested order: Pieces 2, 4, 6, 8 (short, independent) → Piece 1 → Piece 3 (uses Piece 1's key lemma) → Piece 7 → Piece 5 (longest).
 * If a statement below turns out false or too weak when you formalize it, say so in the bridge conversation file. Do not weaken it silently.
 
 ---
@@ -162,7 +162,94 @@ Mathlib for the main theorem: `Metric.infDist`, `Metric.infDist_le_dist_of_mem`,
 
 ---
 
-## 6. Where the pieces sit in the argument (so nothing is built in a vacuum)
+## Piece 6. The collision identity (pure algebra)
+
+Label: PROVED (pure algebra; checked NUMERICAL on a cyclic grid with weights `Λ(n)/√n`, n ≤ y = 3, 5, 50, 300: 0 violations; and `2Ψ(3) = 2.248826`, `2Ψ(5) = 4.381499` match the note's table).
+Source: GPPDiscovery5 `derivation/2026-12-11_signtransfer_run5.md` §1a (commit `6934fdd`). Daniel's two-box collision form is cited by his draft title only ("Arithmetic observer positivity, fixed-window forcing, and selected-prime compensation").
+
+### Statement in the note (exact)
+For real `f` supported in `[λ⁻¹, λ]`, in the log variable with translations `τ_y`; `c_n = Λ(n) n^{−1/2}`, `Ψ(x) = Σ_{n ≤ x} c_n`; since `h(e^y) + h(e^{−y}) = 2⟨f, τ_y f⟩ = 2‖f‖² − ‖f − τ_y f‖²`:
+  `QW_λ(f,f) = A(f) + C(f) − 2 Ψ(λ²) ‖f‖²`, with `A = W₀₂ − W_ℝ` (pole + archimedean) and `C(f) = Σ_{n ≤ λ²} c_n ‖f − τ_{log n} f‖² ≥ 0`.
+The sign target is then exactly: `A(f) + C(f) ≥ (2Ψ(λ²) + c·δ_{4j}) ‖f‖²` on the near-self-dual directions (OPEN; not part of this handoff).
+
+### Setting (abstract; what to formalize)
+`𝓗` a real inner product space. `τ : ℝ → (𝓗 →ₗᵢ[ℝ] 𝓗)` any family of linear isometries (no group law needed; in the application `τ_y f = f(· − y)` on `L²(ℝ)`). `N : Finset ℕ`, `c : ℕ → ℝ`, `A : ℝ` (the value `A(f)`; it just rides along), and `Ψ := Σ_{n ∈ N} c n`. Fix `f : 𝓗`. Define
+  `Pr(f) := Σ_{n ∈ N} c n * (2 * ⟪f, τ (Real.log n) f⟫_ℝ)`  (the prime part, i.e. `Σ c_n (h(n)+h(1/n))`),
+  `QW(f) := A - Pr(f)`, `C(f) := Σ_{n ∈ N} c n * ‖f - τ (Real.log n) f‖²`.
+Application instance: `𝓗 = Lp ℝ 2 (volume : Measure ℝ)`, `τ y = Lp.compMeasurePreservingₗᵢ ℝ (fun x => x - y) (measurePreserving_sub_right volume y)` (`MeasureTheory/Function/LpSpace/Basic.lean` line ~632; check the exact signature), `N = Finset.Icc 1 ⌊λ²⌋₊`, `c n = ArithmeticFunction.vonMangoldt n / Real.sqrt n` (`vonMangoldt_nonneg` gives `c n ≥ 0`).
+**Caveat (do not skip).** The identification of `Pr` with the prime term of the actual Weil form `QW_λ` (sign and normalization, and the definition of `h` from `f`) is the note's §1a and I did not re-derive it in this blueprint. 6a/6b are exact algebra about the abstract `QW := A − Pr`. If the GPPVerify/ACL definition of `QW_λ` has a different convention, state the identification as a hypothesis `hQW : QW_λ f f = A − Pr f` (do not assume it silently), and tell me; the identity then still holds verbatim.
+
+### Lemma 6a (one translate)
+`‖f - τ y f‖² = 2 * ‖f‖² - 2 * ⟪f, τ y f⟫_ℝ`, i.e. `2 ⟪f, τ y f⟫ = 2‖f‖² − ‖f − τ y f‖²`.
+Proof. `norm_sub_sq_real`: `‖f − g‖² = ‖f‖² − 2⟪f,g⟫ + ‖g‖²` with `g = τ y f` and `‖τ y f‖ = ‖f‖` (`LinearIsometry.norm_map`). ∎
+
+### Theorem 6 (collision identity)
+Hypotheses as in the setting. Conclusion:
+  `QW(f) = A + C(f) - 2 * Ψ * ‖f‖²`.
+Proof. `Pr(f) = Σ c n (2‖f‖² − ‖f − τ_{log n} f‖²)` by 6a; `= 2‖f‖² Σ c n − Σ c n ‖f − τ_{log n} f‖² = 2Ψ‖f‖² − C(f)` (`Finset.sum_sub_distrib`, `Finset.mul_sum`, `mul_sub`). Hence `A − Pr = A + C − 2Ψ‖f‖²`. ∎
+Corollaries (each one line):
+ (6.1) If `∀ n ∈ N, 0 ≤ c n` then `0 ≤ C(f)` (`Finset.sum_nonneg`, `mul_nonneg`, `sq_nonneg` / `norm_nonneg`), and `0 ≤ Ψ`, hence `QW(f) ≥ A − 2Ψ‖f‖²`.
+ (6.2) For every real `ε`: `ε ‖f‖² ≤ QW(f) ↔ (2Ψ + ε) ‖f‖² ≤ A + C(f)` (the sign target restated; `linarith` from Theorem 6).
+ (6.3, optional) Mellin form of `C` (Plancherel, `‖f − τ_y f‖² = ∫ |f̂(t)|² · 2(1 − cos(t y)) dt`, with the right normalization of `f̂`): the collision density `Σ c_n (1 − cos(t log n)) ≥ 0` pointwise, with `t ↦ mean = Ψ`. Do this only if the Fourier–Plancherel statement is cheap in the pinned Mathlib; it is not needed for 6 and 6.1–6.2.
+Mathlib: `norm_sub_sq_real` (`Analysis/InnerProductSpace/Basic.lean` line ~435), `LinearIsometry.norm_map`, `Finset.sum_sub_distrib`, `Finset.mul_sum`, `ArithmeticFunction.vonMangoldt_nonneg` (`NumberTheory/ArithmeticFunction/VonMangoldt.lean` line ~80).
+
+---
+
+## Piece 7. Lemma D1 (the log-series bound for the prime outer factor)
+
+Label: PROVED (elementary), with the Mertens estimate entering only as a CITED hypothesis, never as a Lean axiom. Checked NUMERICAL: `y = 3, 10, 100, 1000, 10⁴`, ~4200 values of `t` each; `max_t | log|h_S(t)| + X(t) |` = 0.80, 1.05, 1.41, 1.62, 1.76, always below `½ R(y) + 3` (= 2.4+, …, 3.2+); the dropped tail `Σ_p r³/(3(1−r)) = 0.704`.
+Source: `2026-12-11_signtransfer_run5.md` §3, Lemma D1 (standard log-expansion; the note says no new claim).
+
+### Statement in the note (exact)
+`h_S(t) = ∏_{p ≤ λ²} (1 − p^{−1/2 − it})`, `X(t) = Re Σ_{p ≤ λ²} p^{−1/2 − it}`.
+**Lemma D1.** `C⁻¹ (log λ²)^{−1/2} e^{−X(t)} ≤ |h_S(t)| ≤ C (log λ²)^{1/2} e^{−X(t)}` for all `t`.
+Note's proof: `log|1 − z| = −Re Σ_{m ≥ 1} z^m/m` with `|z| = p^{−1/2}`; the `m ≥ 2` terms are bounded in absolute value by `Σ_p (1/(2p) + O(p^{−3/2})) = ½ log log λ² + O(1)`. ∎
+
+### Formalization split (do it as two statements)
+Let `y ≥ 2` real, `𝒫 := (Finset.Icc 1 ⌊y⌋₊).filter Nat.Prime`, `R(y) := Σ_{p ∈ 𝒫} 1/p`, `z_p(t) := (p : ℂ)^(−(1/2 + t i))` (`‖z_p‖ = p^{−1/2}`, `Complex.norm_natCast_cpow_of_re_ne_zero`, `Analysis/SpecialFunctions/Pow/Real.lean` line ~351), `h(t) := ∏_{p∈𝒫} (1 − z_p(t))`, `X(t) := Σ_{p∈𝒫} re (z_p(t))`.
+
+**Theorem 7a (UNCONDITIONAL; explicit constant).** For all `t : ℝ`: `| Real.log ‖h(t)‖ + X(t) | ≤ R(y)/2 + 3`.
+Proof.
+ 1. Each `‖z_p‖ = p^{−1/2} ≤ 2^{−1/2} < 1`, so `1 − z_p ≠ 0`, `‖h(t)‖ ≠ 0`, and `Real.log ‖h‖ = Σ_p Real.log ‖1 − z_p‖` (`norm_prod`, `Real.log_prod` with the nonvanishing side condition; `Analysis/SpecialFunctions/Log/Basic.lean` line ~407).
+ 2. For `‖z‖ < 1`: `Real.log ‖1 − z‖ = (Complex.log (1 − z)).re` (`Complex.log_re`, `Analysis/SpecialFunctions/Complex/Log.lean` line 33) `= −Re Σ_{m ≥ 1} z^m/m`, from `Complex.hasSum_taylorSeries_neg_log'` (`Analysis/SpecialFunctions/Complex/LogBounds.lean` line ~290: `HasSum (fun n => z^(n+1)/(n+1)) (−log(1−z))`; take `re` with `Complex.reCLM.hasSum` / `HasSum.mapL`).
+ 3. So `Real.log ‖1 − z‖ + re z = − re Σ_{m ≥ 2} z^m/m`, and `| · | ≤ Σ_{m≥2} r^m/m` with `r = ‖z‖` (`Complex.abs_re_le_norm` / `norm_tsum_le_tsum_norm` with summability of `r^m`).
+ 4. Elementary: for `0 ≤ r ≤ 2^{−1/2}`, `Σ_{m≥2} r^m/m ≤ r²/2 + r³/(3(1 − r)) ≤ r²/2 + (4/3) r³` (use `1/(1−r) ≤ 4` since `1 − 2^{−1/2} ≥ 1/4`; geometric series `Σ_{m≥3} r^m/m ≤ (1/3) r³/(1−r)`, `tsum_geometric_of_lt_one`). With `r² = 1/p`, `r³ = p^{−3/2}`.
+ 5. Sum over `p ∈ 𝒫`: `≤ ½ R(y) + (4/3) Σ_{p ∈ 𝒫} p^{−3/2}`, and `Σ_{n ≥ 2} n^{−3/2} ≤ 2` (integral comparison, e.g. `sum_Ioo_inv_sq_le`-style telescoping: `n^{−3/2} ≤ 2((n−1)^{−1/2} − n^{−1/2})`, then the sum telescopes to ≤ 2; or cite `Real.summable_nat_rpow_inv` for summability plus the telescoping bound). So the constant is `≤ (4/3)·2 = 8/3 ≤ 3`. ∎ (If the telescoping step is annoying, any absolute constant `C₀` from `Real.summable_nat_rpow_inv` (`Analysis/PSeries.lean` line ~280) is enough; the "3" is only a convenient explicit value.)
+
+**Theorem 7b (Lemma D1 proper; conditional on a CITED hypothesis stated as a hypothesis).**
+Hypothesis `(Mertens)`: ∃ `M₀`, ∀ `y ≥ 3`, `R(y) ≤ Real.log (Real.log y) + M₀` (Mertens' second theorem, upper side; I found it neither proved nor stated in Mathlib at the pin. Do **not** add it as an `axiom`: carry it as an explicit hypothesis of the theorem, or prove the weaker form that you need).
+Conclusion: with `C := exp (3 + M₀/2)`, for all `y ≥ 3`, `t`:
+  `C⁻¹ (Real.log y)^{−1/2} exp (−X(t)) ≤ ‖h(t)‖ ≤ C (Real.log y)^{1/2} exp (−X(t))`.
+Proof. Exponentiate 7a: `−X − (R/2 + 3) ≤ log‖h‖ ≤ −X + (R/2 + 3)`; `exp (R/2) ≤ exp (½ log log y + M₀/2) = (log y)^{1/2} e^{M₀/2}` (`Real.exp_log`, `Real.sqrt_eq_rpow` or `Real.rpow_def_of_pos`; `log y > 0` for `y ≥ 3` so `log log y` is meaningful, `Real.log_pos`). ∎
+Note on range: for `y < 3` `log log y ≤ 0` and the statement degenerates; that is why `y ≥ 3` (λ² ≥ 3, the range of interest) is assumed.
+Remark. The inverse factor `h_S⁻¹` is the same statement with `X → −X` (immediate from 7a: `|log‖h⁻¹‖ − X| ≤ R/2 + 3`).
+
+---
+
+## Piece 8. The Chebyshev step of Lemma D2
+
+Label: PROVED (the Chebyshev/Markov step, given a mean-square hypothesis). The mean-square bound itself is NOT proved here: it is the CITED Montgomery–Vaughan mean value theorem (not in Mathlib; do not formalize it in this handoff). Checked NUMERICAL: `y = 10, 100, 1000`, `T = 2πy`: the measure of `{|X| > A√V}` ≤ `2T/A²` for `A = 1,2,3` (trivial for the empirical `V`; the same runs show the empirical `V = 0.608, 0.896, 1.100` against `½ Σ 1/p = 0.588, 0.901, 1.099`, as D2 predicts).
+Source: `2026-12-11_signtransfer_run5.md` §3, Lemma D2, last sentence.
+
+### Statement in the note (exact)
+**Lemma D2.** `(1/2T) ∫_{−T}^{T} X(t)² dt ≤ ½ Σ_{p ≤ λ²} 1/p + O(π(λ²)/T) = ½ log log λ² + O(1)`. Hence `|{|t| ≤ T : |X(t)| > A √(½ log log λ² + C)}| ≤ 2T/A²`.
+(The note: PROVED from the CITED Montgomery–Vaughan mean value theorem; the second sentence is the Chebyshev step.)
+
+### Theorem 8 (Chebyshev step, abstract)
+Hypotheses: `T > 0`; `X : ℝ → ℝ` continuous (or: `X²` integrable on `Icc (−T) T` and `X` measurable); `V > 0` with the mean-square hypothesis
+  `(1 / (2 * T)) * ∫ t in (-T)..T, X t ^ 2 ≤ V`  (this is where Montgomery–Vaughan plugs in, with `V = ½ log log λ² + C`; carried as a hypothesis);
+`A > 0`.
+Conclusion: the Lebesgue measure of the bad set
+  `{t ∈ Set.Icc (−T) T | A * Real.sqrt V < |X t|}`  is at most  `2 * T / A²`
+(as `volume.real`, or `ENNReal.ofReal (2 * T / A^2)` in `ℝ≥0∞`).
+Equivalently, the good set `{ |t| ≤ T, |X t| ≤ A √V }` has measure ≥ `2T (1 − A⁻²)`.
+Proof. Let `μ := volume.restrict (Icc (−T) T)` (finite measure, `μ univ = 2T`). `f := X²` is nonnegative and `μ`-integrable. Markov (`MeasureTheory.mul_meas_ge_le_integral_of_nonneg`, `Analysis/…/Bochner/Basic.lean` line ~1129: `ε * μ.real {x | ε ≤ f x} ≤ ∫ f ∂μ`) with `ε := A² V` gives `A² V · μ.real {A²V ≤ X²} ≤ ∫_{−T}^{T} X² ≤ 2 T V` (by the hypothesis; `intervalIntegral.integral_of_le` to move between the interval integral and `∫ ∂μ`). The bad set is contained in `{A² V ≤ X²}` (if `A √V < |X t|` then `A² V < X t²`; `sq_lt_sq'` / `abs_lt_abs` plus `Real.sq_sqrt`). By monotonicity of measure and division by `A² V > 0`: `μ.real (bad) ≤ 2T/A²`. ∎
+Mathlib alternative: `MeasureTheory.meas_ge_le_lintegral_div` (`Integral/Lebesgue/Markov.lean` line ~104) if you prefer the `ℝ≥0∞` route.
+Use downstream (not in this handoff): Prop D3 takes the complement of this set as the window where `|X| ≤ A√V`, so `e^{−2X}` is bounded below there; D3 is CONDITIONAL on a flatness hypothesis on `v̂` and is NOT part of this handoff.
+
+---
+
+## 9. Where the pieces sit in the argument (so nothing is built in a vacuum)
 
 | Piece | Used for | Status of the *use* |
 |---|---|---|
@@ -170,14 +257,18 @@ Mathlib for the main theorem: `Metric.infDist`, `Metric.infDist_le_dist_of_mem`,
 | 2 | the Hankel dictionary: `P P̂ P = H*H`, `P(1−P̂)P = T*T`, so `μ_n = 1 − s_n²` is the spectrum of `T*T` | PROVED |
 | 4 | rationale for Conjecture D (mean of `∏|h_p|²` is `∏(1+1/p)`) | identity PROVED; Conjecture D OPEN |
 | 5 | Theorem A + Cor C: comparison of the S-pair with the S = {∞} prolate pair; index shift, not uniform in S | PROVED (finite S); uniformity OPEN |
+| 6 | run 5 §1a: the sign target restated as `A + C ≥ (2Ψ+ε)‖f‖²` (collision energy vs diagonal mass) | identity PROVED; sign transfer (Gap G2′) OPEN |
+| 7 | run 5 Lemma D1: log-size of the prime outer factor, one half of Conjecture D | D1 PROVED (7a unconditional; 7b needs Mertens as a hypothesis); Conjecture D OPEN |
+| 8 | run 5 Lemma D2: measure of the set where `|X|` is large, feeds Prop D3 | Chebyshev step PROVED; Montgomery–Vaughan input CITED; D3 CONDITIONAL on flatness |
 
-## 7. NOT in this handoff (do not formalize; these are the open gaps)
+## 10. NOT in this handoff (do not formalize; these are the open gaps)
 
-* Conjecture D (mean-square quasi-isometry for the pair; large-values estimate for the finite Euler product): OPEN.
+* Conjecture D (mean-square quasi-isometry for the pair; large-values estimate for the finite Euler product): OPEN. Within it: Prop D3 (CONDITIONAL on flatness), (D-i) flatness of the min–max residuals (OPEN), (D-ii) the exponential moment `(1/2T)∫e^{2X} ≪ (log λ)^{O(1)}` (OPEN; the exact missing input).
+* The Montgomery–Vaughan mean value theorem (CITED) behind the mean-square bound in D2; Mertens' theorem (CITED; used only as a hypothesis in 7b).
 * The sign transfer (ACL Prop 8.18 in Hankel form): OPEN, the single next gap.
 * Fuchs / Landau–Widom / Bonami–Karoui prolate asymptotics, Mertens, Kronecker–Weyl: CITED, not formalized here.
 * Any numerical audit (mpmath Schur audit at λ² = 2, 3, 5): NUMERICAL evidence only.
 
-## 8. Receipt and reporting
+## 11. Receipt and reporting
 
-On finishing, please record in the Week 28 conversation file (or the current week's file): the branch name and head, `#print axioms` output for each theorem (Theorem 1, 2, 3, 4a, 4b, 5), and any statement you had to change, with the reason. Heart will look at the bridge before using any of these in later derivations. Heart does not build this Lean herself (Daniel's instruction, Dec 9).
+On finishing, please record in the Week 28 conversation file (or the current week's file): the branch name and head, `#print axioms` output for each theorem (Theorem 1, 2, 3, 4a, 4b, 5, 6, 7a, 7b, 8), and any statement you had to change, with the reason. Heart will look at the bridge before using any of these in later derivations. Heart does not build this Lean herself (Daniel's instruction, Dec 9).

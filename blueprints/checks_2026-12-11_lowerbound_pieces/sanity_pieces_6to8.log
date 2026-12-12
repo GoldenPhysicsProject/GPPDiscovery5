@@ -1,0 +1,11 @@
+p6 bad 0 2Psi(3)= 2.248826344663675 2Psi(5)= 4.381498556330821
+y 3 max|log|h|+X| 0.8047 bound 0.5R+2 = 2.4167 0.5 loglog y= 0.047
+y 10 max|log|h|+X| 1.0471 bound 0.5R+2 = 2.5881 0.5 loglog y= 0.417
+y 100 max|log|h|+X| 1.4121 bound 0.5R+2 = 2.9014 0.5 loglog y= 0.7636
+y 1000 max|log|h|+X| 1.6184 bound 0.5R+2 = 3.099 0.5 loglog y= 0.9663
+y 10000 max|log|h|+X| 1.7628 bound 0.5R+2 = 3.2415 0.5 loglog y= 1.1102
+sum_p r^3/(3(1-r)) 0.7038002852860832
+y 10 V 0.6077 0.5*sum1/p 0.5881
+y 100 V 0.8955 0.5*sum1/p 0.9014
+y 1000 V 1.0999 0.5*sum1/p 1.099
+p8 ok
