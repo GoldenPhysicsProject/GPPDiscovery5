@@ -1,0 +1,6 @@
+lam^2=3: full lowest ev = 6.26829e-8;  ARCH-ONLY lowest ev = -0.0737931, next 0.47216
+   on full ground vector v: arch part <v,Q_arch v> = 0.017728192,  prime part <v,Q_primes v> = -0.017728129,  sum = 6.26829e-8
+   on arch-only ground vector w: <w,Q_primes w> = 0.12381748
+lam^2=5: full lowest ev = 1.42012e-17;  ARCH-ONLY lowest ev = -0.372338, next 0.279735
+   on full ground vector v: arch part <v,Q_arch v> = 0.039461441,  prime part <v,Q_primes v> = -0.039461441,  sum = 1.42012e-17
+   on arch-only ground vector w: <w,Q_primes w> = 0.41563658
