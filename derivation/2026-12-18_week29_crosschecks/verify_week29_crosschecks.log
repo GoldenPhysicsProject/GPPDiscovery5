@@ -1,0 +1,39 @@
+=== 1. Round 7(c): V_{-tau} conjugation of (U_0, Theta, Omega, T_p) ===
+max|V_-tau U0 V_+tau - U_tau| = 3.93e-17
+max|Th_tau^2 - I|             = 2.33e-16
+max|Th_tau U_tau Th_tau - U_tau(-a)| = 2.22e-16
+max|U_tau(a) Om_tau - Om_tau| = 2.88e-16
+max|Th_tau Om_tau - Om_tau|   = 0.00e+00
+
+=== 2. Klein-four orbit {I, Theta, C, C*Theta} on fixed U_tau ===
+max|Th U_tau(a) Th - e^(2i tau a) U_tau(-a)| = 2.48e-16 (breaks for tau != 0)
+max|C U_tau(a) C - U_-tau(a)|                = 0.00e+00 (breaks for tau != 0)
+max|(CTh) U_tau(a) (CTh) - U_tau(-a)|        = 0.00e+00 (tau-INVARIANT!)
+
+=== 3. Flip falsifier passes Theta T_p Theta = T_p^{-1} ===
+p=2, alpha_p=-1: max|Th T_p Th - T_p^-1| = 0.00e+00
+p=3, alpha_p=+1: max|Th T_p Th - T_p^-1| = 0.00e+00
+p=5, alpha_p=+1: max|Th T_p Th - T_p^-1| = 0.00e+00
+
+=== 4. JointEigenfunction falsifier: flip sequence a_n = (-1)^{v_2(n)} n^{-1/2} ===
+p= 2: D_p a_flip = (-1) * p^(-1/2) * a_flip, |alpha_p|=1, max err = 1.11e-16
+p= 3: D_p a_flip = (+1) * p^(-1/2) * a_flip, |alpha_p|=1, max err = 5.55e-17
+p= 5: D_p a_flip = (+1) * p^(-1/2) * a_flip, |alpha_p|=1, max err = 5.55e-17
+p= 7: D_p a_flip = (+1) * p^(-1/2) * a_flip, |alpha_p|=1, max err = 2.78e-17
+p=11: D_p a_flip = (+1) * p^(-1/2) * a_flip, |alpha_p|=1, max err = 2.78e-17
+
+=== 5. Decimation-adjoint algebra on N>=1 (checked on n <= 60) ===
+p=2: max|D_p D_p* - I| = 0.00e+00, max|D_p* D_p - P_(pN)| = 0.00e+00
+p=3: max|D_p D_p* - I| = 0.00e+00, max|D_p* D_p - P_(pN)| = 0.00e+00
+p=5: max|D_p D_p* - I| = 0.00e+00, max|D_p* D_p - P_(pN)| = 0.00e+00
+(p,q)=(2,3): max|D_p D_q* - D_q* D_p| = 0.00e+00
+(p,q)=(2,5): max|D_p D_q* - D_q* D_p| = 0.00e+00
+(p,q)=(3,5): max|D_p D_q* - D_q* D_p| = 0.00e+00
+Spectator delta_1 satisfies D_p delta_1 = 0 for all p (Fock vacuum).
+
+=== 6. Additive translation T_{+1} breaks V_{-tau} ===
+x=0.5: |(V_-tau T_+1 V_+tau - T_+1)g(x)| = 0.305020 > 0
+x=1.0: |(V_-tau T_+1 V_+tau - T_+1)g(x)| = 0.123741 > 0
+x=2.5: |(V_-tau T_+1 V_+tau - T_+1)g(x)| = 0.013797 > 0
+
+ALL CHECKS PASSED.
