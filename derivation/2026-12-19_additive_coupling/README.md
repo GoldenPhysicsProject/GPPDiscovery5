@@ -53,13 +53,14 @@ Thus the Schatten ideal ladder of `[U_alpha, S]` separates Item 2 and Item 3 can
 Neither half implies `alpha = 1` alone:
 1. **Drop (M), keep (U) + (A1):** `alpha(n) = exp(i / n)` satisfies `|alpha(n)| = 1` and `sum |alpha(n+1) - alpha(n)| < infty` (`O(1/n^2)`), yet `alpha(2) = e^{i/2} != 1`.
 2. **Drop (U), keep (M) + (A1):** `alpha(n) = 1 / n` (real `F_theta`) is completely multiplicative and telescopes with `sum (1/n - 1/(n+1)) = 1 < infty`, yet `alpha(2) = 1/2 != 1`.
-3. **Drop (A1) (even keeping `S_2`), keep (M) + (U):** `M_tau` (`n^{i tau}`, `tau != 0`) satisfies (M), (U), and `[U_alpha, S] in S_2`, yet `alpha(2) != 1`. Prime-2 flip `(-1)^{v_2(n)}` breaks even compactness.
+3. **Drop (A1) (even keeping `S_2`), keep (M) + (U):** `M_tau` (`n^{i tau}`, `tau != 0`) satisfies (M), (U), and `[U_alpha, S] in S_2`, yet `alpha` is not identically `1` (since `log 2 / log 3` is irrational, `alpha(2)` and `alpha(3)` cannot both equal `1`; specifically at `tau = 1`, `alpha(2) = e^{i log 2} != 1`). Prime-2 flip `(-1)^{v_2(n)}` breaks even compactness.
 
 ### Theorem 4 — Companion Exact Period-`q` Rigidity (PROVED)
-If `alpha` satisfies (M), `alpha(q) != 0` for some `q >= 1`, and projective `T_{+q}`-covariance `alpha(n + q) = lam * alpha(n)` for all `n >= 1`, then `lam = 1` and `alpha(n) = 1` for all `n >= 1`.
+If `alpha` satisfies (M), `alpha(q) != 0` for some `q >= 1`, `lam != 0`, and projective `T_{+q}`-covariance `alpha(n + q) = lam * alpha(n)` for all `n >= 1`, then `lam = 1` and `alpha(n) = 1` for all `n >= 1`.
 - **Controls:**
+  - Dropping `lam != 0` admits `q = 1, lam = 0, alpha = delta_1` (`alpha(1) = 1`, `alpha(n) = 0` for `n >= 2`).
   - Dropping `alpha(q) != 0` admits primitive Dirichlet characters `L(s, chi)` mod `q > 1` (`chi(p) = 0` for `p | q`).
-  - Dropping (M) admits **Davenport-Heilbronn** (`q = 5` periodic, breaks multiplicativity at `6 = 2 * 3`: `a_6 = 1 != a_2 a_3 = -tan^2(theta)`).
+  - Dropping only (M) (keeping `alpha(q) != 0`, `lam = 1`, period `q = 2`) admits `alpha(n) = 1` for `n` odd and `2` for `n` even (`alpha(2) = 2 != 0`, breaks (M) at `4 = 2 * 2`). **Davenport-Heilbronn** (`q = 5` periodic) drops *both* (M) at `6 = 2 * 3` (`a_6 = 1 != a_2 a_3 = -tan^2(theta)`) and `alpha(5) != 0` (`a_5 = 0`), so it is a multi-hypothesis control rather than a one-hypothesis control for Theorem 4.
 
 ---
 

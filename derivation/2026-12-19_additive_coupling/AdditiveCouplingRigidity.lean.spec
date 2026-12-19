@@ -47,10 +47,11 @@ Proof outline:
     (c) α(n) = exp(i log n) satisfies CompMult ∧ Unimodular ∧ HilbertSchmidtShiftComm ∧ ¬ TraceClassShiftComm. -/
 
 /-- Theorem 4 (Projective period-q rigidity):
-    CompMult α → (q ≥ 1) → α q ≠ 0 → (∀ n ≥ 1, α (n + q) = λ * α n) → λ = 1 ∧ ∀ m ≥ 1, α m = 1.
+    CompMult α → (q ≥ 1) → α q ≠ 0 → λ ≠ 0 → (∀ n ≥ 1, α (n + q) = λ * α n) → λ = 1 ∧ ∀ m ≥ 1, α m = 1.
 Proof outline:
   Induction: α (m * q) = λ^(m - 1) * α q, and CompMult gives α (m * q) = α m * α q.
-  Cancel α q ≠ 0 → α m = λ^(m - 1). At m = 4 = 2 * 2: λ^3 = λ^2, with λ ≠ 0 (else α 2 = 0 contradicts α (2*q) = ... wait: if λ = 0 then α(n+q)=0 so α(2q)=0, α(2)=0, still check λ ≠ 0 from α(q)≠0 and α(2q) = λ α(q) — note if λ = 0 then α(2)=0 is allowed unless α(2) ≠ 0; with Unimodular or λ ≠ 0, λ = 1 and α m = 1). -/
+  Cancel α q ≠ 0 → α m = λ^(m - 1). At m = 4 = 2 * 2: λ^3 = λ^2; cancelling λ ≠ 0 gives λ = 1 and α m = 1.
+  (Without λ ≠ 0, q = 1, λ = 0, α = δ_1 is a counterexample.) -/
 
 /-- No-Go (Conjugation phase-blindness):
     For any invertible scalar α : ℂˣ and operators U, T on a vector space,
