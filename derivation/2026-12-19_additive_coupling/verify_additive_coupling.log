@@ -1,0 +1,19 @@
+Model                              | Mult  | |a(p)|=1 | tail max|da| | S2 sum|da|^2 | S1 sum|da| 
+--------------------------------------------------------------------------------------------------
+zeta (alpha=1)                     | True  | True     | 0.0000e+00   | 0.00000      | 0.0000     
+prime-2 flip                       | True  | True     | 2.0000e+00   | 53332.00000  | 26666.0000 
+F_theta unimodular (alpha_2=e^i)   | True  | True     | 1.9950e+00   | 38866.68749  | 26463.9877 
+F_theta real (n^-1)                | True  | False    | 2.7699e-09   | 0.28987      | 1.0000     
+M_tau (tau=1.0)                    | True  | True     | 5.2630e-05   | 0.95497      | 9.8846     
+Dirichlet chi_4                    | True  | False    | 1.0000e+00   | 19999.00000  | 19999.0000 
+Davenport-Heilbronn                | False | False    | 1.0000e+00   | 13390.55697  | 15999.0000 
+Drop-(M) control exp(i/n)          | False | True     | 2.7699e-09   | 0.28463      | 0.9945     
+
+Davenport-Heilbronn at 6 = 2*3: a(6)=1.000000, a(2)*a(3)=-0.080701, diff=1.080701
+
+M_tau (tau=1.0) scaling:
+  N=  1000: S1=6.888908 (log N=6.907755), S2=0.954023 (< pi^2/6=1.644934)
+  N= 10000: S1=9.191493 (log N=9.210340), S2=0.954923 (< pi^2/6=1.644934)
+  N=100000: S1=11.494078 (log N=11.512925), S2=0.955013 (< pi^2/6=1.644934)
+
+Conjugation phase-blindness check: PASSED (scalar alpha_p cancels identically in Ad(T_p)).
