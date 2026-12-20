@@ -1,0 +1,22 @@
+=== 1. su(1,1) Conformal-Gravity Compatibility (D^+_k, k = 1/2, 1, 2) ===
+  k=0.5 | J_{u,v} su(1,1) defect = 4.00e-16 (recovered u err = 1.57e-16)
+  k=1.0 | J_{u,v} su(1,1) defect = 4.00e-16 (recovered u err = 1.57e-16)
+  k=2.0 | J_{u,v} su(1,1) defect = 4.00e-16 (recovered u err = 1.57e-16)
+
+=== 2. Non-local J_tau (omega(n) = n^{2i tau}) FAILS su(1,1) Compatibility ===
+  tau = 0 (true)                       | 3-mode defect = 0.000000 | full defect = 0.000000
+  tau = 0.37                           | 3-mode defect = 0.298920 | full defect = 0.476799
+  tau = pi / log 2 (prime-2 ladder)    | 3-mode defect = 1.929177 | full defect = 1.929177
+  tau = pi / log(4/3) (n=1,2 match!)   | 3-mode defect = 1.919569 | full defect = 1.919569
+
+=== 3. Boundary Fixed-Point Pinning: (u zbar)^p = u zbar^p <=> u^{p-1} = 1 ===
+  prime p=2: number of valid diameters u on S^1 = p - 1 = 1 (unique iff p = 2!)
+  prime p=3: number of valid diameters u on S^1 = p - 1 = 2 (unique iff p = 2!)
+  prime p=5: number of valid diameters u on S^1 = p - 1 = 4 (unique iff p = 2!)
+
+=== 4. Virasoro Pullback Identity: (1/p) L_{pm} D_p^* = D_p^* L_m ===
+  prime p=2: max error = 0.00e+00 | Schwarzian twist weight c/24*(p - 1/p) = c*0.062500
+  prime p=3: max error = 0.00e+00 | Schwarzian twist weight c/24*(p - 1/p) = c*0.111111
+  prime p=5: max error = 0.00e+00 | Schwarzian twist weight c/24*(p - 1/p) = c*0.200000
+
+ALL CHECKS PASSED.
