@@ -1,0 +1,21 @@
+=== 1. Diameter pinning at p=2 (z -> z^2): u=1 vs u!=1 ===
+  u = 1 (real axis)   : max ||[J_{u,v}, D_2^*] z^n|| = 0.000000
+  u = -1              : max ||[J_{u,v}, D_2^*] z^n|| = 2.000000
+  u = i               : max ||[J_{u,v}, D_2^*] z^n|| = 2.000000
+  u = e^{0.5i}        : max ||[J_{u,v}, D_2^*] z^n|| = 1.994990
+
+=== 2. Controls at u=1 (forced by p=2) across p=2 and p=3 ===
+  zeta (alpha=1)                : err(p=2)=0.000000, err(p=3)=0.000000
+  M_tau (tau=1)                 : err(p=2)=1.277923, err(p=3)=1.781154
+  M_tau ladder (tau=pi/log2)    : err(p=2)=0.000000, err(p=3)=1.929177
+  M_tau ladder (tau=2pi/log2)   : err(p=2)=0.000000, err(p=3)=1.017677
+  prime-2 flip (-1, +1)         : err(p=2)=0.000000, err(p=3)=0.000000
+  F_theta (e^{i}, 1)            : err(p=2)=1.682942, err(p=3)=0.000000
+
+=== 3. Non-local J_tau algebra-automorphism (locality) defect ===
+  tau=0                       : defect(1+1=2)=0.000000, defect(1+2=3)=0.000000
+  tau=1                       : defect(1+1=2)=1.277923, defect(1+2=3)=0.788892
+  tau=pi/log2 (p=2 ladder)    : defect(1+1=2)=0.000000, defect(1+2=3)=1.929177
+  tau=2pi/log2 (p=2 ladder)   : defect(1+1=2)=0.000000, defect(1+2=3)=1.017677
+
+All double-cover seam checks PASSED.
