@@ -1,0 +1,26 @@
+=== 1. Consistency Check: R o flow(log p) = D_p o R ===
+  p=2 | max |R(flow(log p) f)(n) - D_p(R f)(n)| = 3.93e-16
+  p=3 | max |R(flow(log p) f)(n) - D_p(R f)(n)| = 0.00e+00
+  p=5 | max |R(flow(log p) f)(n) - D_p(R f)(n)| = 1.76e-16
+
+=== 2. Consistency Check: R_pm o inversion = sigma o R_pm & sewingProjector ===
+  inversion <-> sheet-swap err = 0.00e+00
+  sewingProjector <-> (1+sigma)/2 err = 0.00e+00
+
+=== 3. Consistency Check: Dual R^* o C_p = flow(log p)^* o R^* (tested on f_test) ===
+  p=2 | |<R^*(C_p a), f> - <flow(log p)^*(R^* a), f>| = 0.00e+00
+  p=3 | |<R^*(C_p a), f> - <flow(log p)^*(R^* a), f>| = 0.00e+00
+  p=5 | |<R^*(C_p a), f> - <flow(log p)^*(R^* a), f>| = 1.11e-16
+
+=== 4. Discriminating Check: Twisted R_{pm,tau} = R_pm o V_tau vs inversion <-> sigma ===
+  tau = 0 (true)                   | defect(n=2) = 0.000000 | defect(n=3) = 0.000000
+  tau = 0.731                      | defect(n=2) = 0.970573 | defect(n=3) = 1.439005
+  tau = pi / log 2 (n=2 passes!)   | defect(n=2) = 0.000000 | defect(n=3) = 1.929177
+  tau = pi / log 3 (n=3 passes!)   | defect(n=2) = 1.833181 | defect(n=3) = 0.000000
+
+=== 5. Discriminating Check: Real Shift F_theta (e^{theta x}) Dies at n=2 Alone ===
+  theta =  0.00 | |2^theta - 2^(-theta)| = 0.000000
+  theta =  0.25 | |2^theta - 2^(-theta)| = 0.348311
+  theta = -0.50 | |2^theta - 2^(-theta)| = 0.707107
+
+ALL CHECKS PASSED.
