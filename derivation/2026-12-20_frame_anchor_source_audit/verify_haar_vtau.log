@@ -1,0 +1,7 @@
+=== Discriminating Check: (V_tau P - P V_tau)(e^{-x^2}) = i sin(tau x) e^{-x^2} ===
+  tau = 0 (anchored)   | max |(V_tau P - P V_tau) f| = 0.000000 | identity err = 0.00e+00
+  tau = 0.5            | max |(V_tau P - P V_tau) f| = 0.210087 | identity err = 1.67e-16
+  tau = 1.0            | max |(V_tau P - P V_tau) f| = 0.396646 | identity err = 2.78e-16
+  tau = pi/log 2       | max |(V_tau P - P V_tau) f| = 0.896129 | identity err = 1.23e-15
+
+ALL CHECKS PASSED.
