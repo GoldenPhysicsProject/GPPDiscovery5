@@ -1,0 +1,40 @@
+psi(1/2) = -1.96351002602142
+Supremum of d/dsigma log gamma_R(sigma) on (0,1) = -1.55411995593541 (< 0 strictly!)
+
+=== Theorem B: |S_inf(sigma)| on (0, 1) ===
+  sigma =  0.1  |S_inf(sigma)| = 0.06394806241107
+  sigma = 0.25  |S_inf(sigma)| = 0.236329834295965
+  sigma = 0.49  |S_inf(sigma)| = 0.947690578370809
+  sigma =  0.5  |S_inf(sigma)| = 1.0
+  sigma = 0.51  |S_inf(sigma)| = 1.05519673068726
+  sigma = 0.75  |S_inf(sigma)| = 4.23137435431728
+  sigma =  0.9  |S_inf(sigma)| = 15.6376903739759
+
+=== Honesty check: |S_inf(0.25 + i r)| vs r ===
+  r =  0.0  |S_inf(0.25 + i r)| = 0.236329834296
+  r =  2.0  |S_inf(0.25 + i r)| = 0.748602954859
+  r =  5.0  |S_inf(0.25 + i r)| = 0.944193278401
+  r =  6.2  |S_inf(0.25 + i r)| = 0.996470222141
+  r =  6.3  |S_inf(0.25 + i r)| = 1.00047062756
+  r = 10.0  |S_inf(0.25 + i r)| = 1.1231067835
+
+=== Theorem A: |S_p(sigma)| for p = 2, 3 ===
+  p=2, sigma=0.25  |S_p(sigma)| = 0.392464185836607
+  p=2, sigma=0.49  |S_p(sigma)| = 0.967080595799811
+  p=2, sigma= 0.5  |S_p(sigma)| = 1.0
+  p=2, sigma=0.51  |S_p(sigma)| = 1.03403998006284
+  p=2, sigma=0.75  |S_p(sigma)| = 2.54800319644026
+  p=3, sigma=0.25  |S_p(sigma)| = 0.427864970662096
+  p=3, sigma=0.49  |S_p(sigma)| = 0.970426145654576
+  p=3, sigma= 0.5  |S_p(sigma)| = 1.0
+  p=3, sigma=0.51  |S_p(sigma)| = 1.03047512113915
+  p=3, sigma=0.75  |S_p(sigma)| = 2.33718595484122
+
+=== Theorem A (F_theta): |S_{2,theta}(0)| ===
+  theta= -0.2  |S_{2,theta}(0)| = 0.488381971601619
+  theta=-0.01  |S_{2,theta}(0)| = 0.967080595799811
+  theta=  0.0  |S_{2,theta}(0)| = 1.0
+  theta= 0.01  |S_{2,theta}(0)| = 1.03403998006284
+  theta=  0.2  |S_{2,theta}(0)| = 2.04757763010899
+
+At sigma=1/2: max ||S_p(1/2+ir)| - 1| = 0.0, max ||S_inf(1/2+ir)| - 1| = 0.0
