@@ -1,0 +1,9 @@
+L = 2.5, floor(e^L) = 12, primes_L = [2, 3, 5, 7, 11] (matrix size = 10x10)
+1. 2x2 Matrix det log-derivative max error   = 1.005e-09
+2. PrimePart(Qlag(N=50, f))                 = 0.984039105664
+   (1/2pi) int |f_hat(t)|^2 * (-2 d/dt arg D_L) = 0.984039105447
+   Exact discrepancy                         = 2.171e-10
+3. M_tau (tau=1.2345) Qlag                    = 0.390196094080
+   M_tau via shifted D_L(t + tau)            = 0.390196094222
+   Exact discrepancy                         = 1.421e-10
+4. TFD correlator <[H,C_p]C_p^(m-1) x C_p^m> max error = 2.220e-16
