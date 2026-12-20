@@ -1,0 +1,17 @@
+=== 1. Countermodel T_tau = U_tau T_0 U_tau^* (tau = 0.731) ===
+  ||L0_tau - L0_0||                     = 1.79e-15 (L_0 invariant)
+  p=2 | ||U D_p^* U^* - p^{it} D_p^*|| = 4.48e-16 | Witt pullback err = 1.99e-15 | J_tau sewing err = 8.01e-16
+  p=3 | ||U D_p^* U^* - p^{it} D_p^*|| = 4.00e-16 | Witt pullback err = 1.99e-15 | J_tau sewing err = 6.21e-16
+  p=5 | ||U D_p^* U^* - p^{it} D_p^*|| = 3.51e-16 | Witt pullback err = 5.55e-16 | J_tau sewing err = 7.02e-16
+  *_tau algebra homomorphism err for T_p = 2.48e-16 (exact homomorphism!)
+
+=== 2. Cross-Channel Lock: Untwisted Circle Product (e_m . e_n = e_{m+n}) ===
+  true (alpha=1)         | |alpha(2) - alpha(2)^2| = 0.000000
+  M_tau (tau=0.731)      | |alpha(2) - alpha(2)^2| = 0.501288
+  F_theta (i)            | |alpha(2) - alpha(2)^2| = 1.414214
+  prime-2 flip (-1)      | |alpha(2) - alpha(2)^2| = 2.000000
+
+=== 3. Corrected Omega-Ratio Convention: J L_{-1} J^{-1} = u L_{-1} <=> omega(n+1) = u omega(n) ===
+  Aligned convention error (omega(n) = v u^n, J L_{-1} J^{-1} = u L_{-1}): 4.97e-16
+
+ALL CHECKS PASSED.
