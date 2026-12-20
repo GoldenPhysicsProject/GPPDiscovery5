@@ -1,0 +1,10 @@
+=== 1. Exact Finite Support & L^2 Bound on WindowCoreAt(L=2.0, floor(e^L)=7) ===
+  max |a_f(log n)| for n > 7      = 0.00e+00 (exact zero tail)
+  ||R_pm(a_f)||_(l2+l2)              = 1.285448 <= sqrt(2*7)*||f||_2^2 = 3.040839 (ratio 0.423)
+
+=== 2. Exact Qlag Prime-Part Identity & M_tau Reproduction ===
+  tau = 0 (true Qlag)  | |pairing - M_tau sum| = 1.11e-16 | asym(n=2) = 0.000000 | asym(n=3) = 0.000000
+  tau = 0.731          | |pairing - M_tau sum| = 1.11e-16 | asym(n=2) = 0.379263 | asym(n=3) = 0.160535
+  tau = pi / log 2     | |pairing - M_tau sum| = 5.55e-17 | asym(n=2) = 0.000000 | asym(n=3) = 0.215219
+
+ALL CHECKS PASSED.
