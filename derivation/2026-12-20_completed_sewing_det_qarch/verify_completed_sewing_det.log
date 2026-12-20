@@ -1,0 +1,12 @@
+=== Smooth C_c^infty PoleKilled Witness (L=2.5, primes_L=[2, 3, 5, 7, 11]) ===
+PoleKilled moments: +x/2 -> 8.327e-17, -x/2 -> -1.665e-16
+a_f(log 2) = -0.324696846048, a_f(log 3) = -0.237534980529
+=== Archimedean & Completed Determinant Identities ===
+1. Pointwise |2 d/dr arg D_infty(r) - rhoBar(r)| max err = 0.000e+00
+2. Unimodularity ||S_hat_L(r)| - 1| max err              = 0.000e+00
+3. Pointwise |i d/dr log S_hat_L(r) - w_L(r)| max err    = 2.132e-14
+4. Qarch(f)                                              = 1.055862641202
+   Signed PrimePart (-sum pc (a_f(+log n)+a_f(-log n)))  = 1.769741463324
+   Qlag(N=50, f) direct                                 = 2.825604104526
+   Qlag via (1/2pi) int |f_hat|^2 (i d/dr log S_hat_L)   = 2.825587002075
+   Exact discrepancy                                     = 1.710e-05
