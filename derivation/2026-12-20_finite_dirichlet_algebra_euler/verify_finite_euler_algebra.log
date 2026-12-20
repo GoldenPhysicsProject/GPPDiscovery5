@@ -1,0 +1,10 @@
+L=2.5 (M=floor(e^L)=12, |primes|=5):
+  ||1_{A_L} * prod(delta_1 - delta_p) - delta_1||_inf = 0.000e+00
+  ||prod(1_{p^N}) - 1_{A_L}||_inf                   = 0.000e+00
+  ||H(1_{A_L}) * 1_{A_L}^{-1} - Lambda_{A_L}||_inf    = 4.441e-16
+  ||H(1*1) - (H(1)*1 + 1*H(1))||_inf                  = 1.776e-15
+L=4.0 (M=floor(e^L)=54, |primes|=16):
+  ||1_{A_L} * prod(delta_1 - delta_p) - delta_1||_inf = 0.000e+00
+  ||prod(1_{p^N}) - 1_{A_L}||_inf                   = 0.000e+00
+  ||H(1_{A_L}) * 1_{A_L}^{-1} - Lambda_{A_L}||_inf    = 4.441e-16
+  ||H(1*1) - (H(1)*1 + 1*H(1))||_inf                  = 3.553e-15
