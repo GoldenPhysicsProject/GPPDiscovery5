@@ -214,7 +214,13 @@ def main():
                 found_neg_Q3 = True
             print(f"  L={L:4.2f} (2L/log p={2*L/np.log(p_next):.3f}): Q_lag={Q_fft:+10.4f}, Z_mom={Z_mom:+10.4f}, -<Rf,URf>={R_mom:+10.4f}, -2<f,URf>={ov_mom:+10.4f} (err_Q={err_Q:.1e})")
     assert found_neg_Q2 and found_neg_Z2 and found_neg_Q3
-    print("[PASS] Part 1: Q_lag^{(M)} turns negative BEFORE Z_mom once 2L exceeds log(p_{M+1}) sufficiently.")
+    # Full-prime compensation check at L = 1.50 (all primes p <= 19 < e^{3.0})
+    fhat150 = f6_hat(r_grid, 1.50)
+    H_arch_150 = float((1.0 / (2.0 * np.pi)) * np.sum(rb * (np.abs(fhat150)**2)) * dr)
+    Q_full_150 = float((1.0 / (2.0 * np.pi)) * np.sum((rb - P_lag_symbol(r_grid, primes_up_to(19))) * (np.abs(fhat150)**2)) * dr)
+    assert H_arch_150 < -13.5 and Q_full_150 > 0.0 and Q_full_150 < 1e-3
+    print(f"  Full-prime check at L=1.50 (p<=19): H_arch={H_arch_150:+.6f}, Q_lag^(19)={Q_full_150:+.6f} > 0")
+    print("[PASS] Part 1: Q_lag^{(M)} turns negative before Z_mom at sampled L past L_crit; restoring primes p<=19 restores positivity.")
 
     # --- PART 2: Support-separated Beurling falsifier ---
     print("\n=== PART 2: SUPPORT-SEPARATED BEURLING FALSIFIER (B={3x6} + R_3, L=0.75) ===")
@@ -315,7 +321,39 @@ def main():
     assert saw_pos_Delta and saw_neg_Delta
     assert saw_pos_Tc_ge and saw_neg_Tc_ge
     assert all_Tc_pos
-    print("[PASS] Part 3: Complement-lock verified; T_self, Delta_M, and T_cross|_{u>=-a} change sign; total T_cross > 0 on all 20 pairs.")
+    # Direct u-space rough-sum verification of complement-lock R_3(J_3 f) = -J_3 f on true primes (non-tautological)
+    fhat50 = f6_hat(r_grid, 0.5)
+    S3 = S_arch(r_grid) * S_fin(r_grid, [2, 3])
+    J3_u = compute_JM_u(fhat50, S3, r_grid, L_u, dr, N)
+    u_lock = np.array([-3.0, -2.0, -1.0, -0.6, 0.65, 0.85, 1.05]) # u < -0.5 and dead zone (0.5, log 5 - 0.5 = 1.1094)
+    R3_J3_dir = np.zeros_like(u_lock)
+    def _interp4(v_arr):
+        idx = (v_arr + L_u) / du
+        i0 = np.floor(idx).astype(int)
+        t = idx - i0
+        ok = (i0 >= 1) & (i0 + 2 < N)
+        res = np.zeros_like(v_arr, dtype=float)
+        io = i0[ok]; to = t[ok]
+        res[ok] = (
+            (-to * (to - 1) * (to - 2) / 6.0) * J3_u[io - 1]
+            + ((to + 1) * (to - 1) * (to - 2) / 2.0) * J3_u[io]
+            + (-(to + 1) * to * (to - 2) / 2.0) * J3_u[io + 1]
+            + ((to + 1) * to * (to - 1) / 6.0) * J3_u[io + 2]
+        )
+        return res
+    is_r3_lock = np.ones(15001, dtype=bool)
+    is_r3_lock[0] = False
+    is_r3_lock[2::2] = False
+    is_r3_lock[3::3] = False
+    for n in np.nonzero(is_r3_lock)[0]:
+        if n == 1:
+            continue
+        R3_J3_dir += (n ** -0.5) * _interp4(u_lock + np.log(n))
+    J3_at_lock = _interp4(u_lock)
+    lock_err = float(np.max(np.abs(R3_J3_dir + J3_at_lock)))
+    assert lock_err < 1e-6
+    print(f"  Direct u-space true-prime complement-lock check (M=3, a=0.5, u<-0.5 & dead zone): max |R_3(J_3 f) + J_3 f| = {lock_err:.2e}")
+    print("[PASS] Part 3: Complement-lock verified (algebraic + direct u-space); T_self, Delta_M, and T_cross|_{u>=-a} change sign; total T_cross > 0 on these 20 pairs (19 in-regime).")
     print("\nALL CHECKS PASSED.")
 
 
