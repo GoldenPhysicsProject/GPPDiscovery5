@@ -20,14 +20,14 @@ Starting solely from the Jacobi theta kernel `K(u,v) = \frac{1}{2}e^{(u+v)/2}(\t
 1. **(Exact Joint 1 Identification):** For every `f \in \mathrm{WindowCore}` and every lag `a \in \mathbb{R}`,
    $$\mathcal{L}_{\mathrm{sew}}(f; a) \;=\; \pi\Bigl(\bigl\langle f,\, H_{\mathrm{arch}} T_a f\bigr\rangle + \bigl\langle f,\, H_{\mathrm{arch}} T_{-a} f\bigr\rangle\Bigr) \;=\; \mathrm{concretePacket}\, f\, a\, \bar{\rho}.$$
 2. **(Unconditional Selection — Turbo Correction 1 per-weight integrability explicit):** Let `f \in \mathrm{WindowCore}` be nonzero (`\exists r_0, \mathrm{hline}\,f.1\,r_0 \ne 0`), and let `w : \mathbb{R} \to \mathbb{R}` be any even continuous weight such that `r \mapsto w(r)\|\mathrm{hline}\,f.1\,r\|^2 \in L^1(\mathbb{R})` and `\mathrm{concretePacket}\, f\, a\, w = \mathcal{L}_{\mathrm{sew}}(f; a)` for all `a \in \mathbb{R}`. Then **`w(r) = \bar{\rho}(r)` for every `r \in \mathbb{R}`**, and **`ECorrWeight w`** holds unconditionally (no `SelectorData`, no `htriv`).
-3. **(Joint 3 — `M_\tau` Twisted Control Kills Every `\tau \ne 0`):** Because `\bar{\rho}'(r) = \sum_{n=0}^{\infty} \frac{r}{(n+1/4)^2 + (r/2)^2} > 0` for all `r > 0`, `\bar{\rho}` is strictly increasing on `(0, \infty)`. Therefore for every `\tau \ne 0`:
+3. **(Joint 3 — `M_\tau` Twisted Control Kills Every `\tau \ne 0`):** Because `\bar{\rho}'(r) = \sum_{n=0}^{\infty} \frac{(n+1/4)\,r}{2((n+1/4)^2 + (r/2)^2)^2} > 0` for all `r > 0`, `\bar{\rho}` is strictly increasing on `(0, \infty)`. Therefore for every `\tau \ne 0`:
    - the untwisted shift `w_\tau(r) := \bar{\rho}(r - \tau)` fails **evenness** (`w_\tau(\tau) = \bar{\rho}(0) < \bar{\rho}(2\tau) = w_\tau(-\tau)`), and
    - the even-symmetrized average `w_\tau^{\mathrm{even}}(r) := \frac{1}{2}(\bar{\rho}(r - \tau) + \bar{\rho}(r + \tau))` fails **full-lag agreement** `\mathrm{concretePacket}\,f\,a\,w_\tau^{\mathrm{even}} = \mathcal{L}_{\mathrm{sew}}(f; a)` (since `w_\tau^{\mathrm{even}}(0) = \bar{\rho}(\tau) > \bar{\rho}(0)` strictly, contradicting (2)).
 
 **Proof.**
 (1) By `251cb0c` Theorem 2, `S_{\mathrm{arch}}^* U S_{\mathrm{arch}} - U = H_{\mathrm{arch}}` on `\mathcal{D} \supset \mathrm{WindowCore}`, giving `\mathcal{L}_{\mathrm{sew}}(f; a) = \pi(\langle f, H_{\mathrm{arch}} T_a f\rangle + \langle f, H_{\mathrm{arch}} T_{-a} f\rangle)`; Plancherel turns `\frac{1}{2\pi}\int \bar{\rho}(r)\|\mathrm{hline}\,f.1\,r\|^2(e^{iar} + e^{-iar})\,dr` into `\frac{1}{\pi}\mathrm{concretePacket}\,f\,a\,\bar{\rho}`.
 (2) Since `integrable_sq_rhoBar` gives `\bar{\rho}\|\mathrm{hline}\,f.1\|^2 \in L^1(\mathbb{R})` and `w\|\mathrm{hline}\,f.1\|^2 \in L^1(\mathbb{R})` by hypothesis, both packet integrals are genuine `L^1` integrals and subtract to `\int (w - \bar{\rho})\|\mathrm{hline}\,f.1\|^2 \cos(ar)\,dr = 0` (`\forall a \in \mathbb{R}`); `36fbc96` Theorem 2 forces `w = \bar{\rho}` everywhere and `eCorrWeight_rhoBar` gives `ECorrWeight w`.
-(3) Immediate from `\bar{\rho}'(r) = \frac{1}{2}\mathrm{Im}\,\psi'(1/4 + ir/2) = \sum_{n=0}^{\infty}\frac{r}{(n+1/4)^2 + (r/2)^2} > 0` (`r > 0`) and (2). `\square`
+(3) Immediate from `\bar{\rho}'(r) = \frac{1}{2}\mathrm{Im}\,\psi'(1/4 + ir/2) = \sum_{n=0}^{\infty}\frac{(n+1/4)\,r}{2((n+1/4)^2 + (r/2)^2)^2} > 0` (`r > 0`) and (2). `\square`
 
 ---
 
