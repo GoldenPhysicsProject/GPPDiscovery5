@@ -8,10 +8,10 @@ Verification of:
      and a genuine C^3 non-even witness f_{asym} in V_0(1.0) (with <f, U f> != 0).
   2. Theorem 2 (Exact Z-Poisson Rough-Integer Intertwining & Unconditional Rough-Sieved Positivity):
      For Z_M := E_M^{-1} Z = sum_{gcd(n, P_M) = 1} T_{n, 1/2} on C^3 pole-neutral f in V_0(1.0) (2L = 1.0 < log 3):
-       (a) Exact intertwining Z_M(J_M f)(u) == (Z_M f)(-u) verified directly in u-space for M = 2, 3, 5;
+       (a) Exact intertwining Z_M(J_M f)(u) == (Z_M f)(-u) verified via the algebraic reduction (E_M^*)^{-1} Z J_infty for M = 2, 3, 5;
        (b) Exact left half-line vanishing: Z_M(J_M f)(u) == 0 for u < -L;
        (c) Exact unconditional rough-sieved positivity:
-           <f, U f> + <Z_M(J_M f), U Z_M(J_M f)> == int_{-inf}^{L - log p_{M+1}} (-u) |R_M f(u)|^2 du > 0.
+           <f, U f> + <Z_M(J_M f), U Z_M(J_M f)> == int_{-inf}^{L - log p_{M+1}} (-u) |R_M f(u)|^2 du > 0 (integral truncated at u = -6).
   3. Beurling {3 x 6} Falsifier Contrast on genuine C^3 witness f_{pn,6} in V_0(1.5):
      - Theorem 1 holds: <J_B f_{pn,6}, U J_B f_{pn,6}> == Q_lag^B(f_{pn,6}) = -19.220339 < 0 (ratio 1.018539 > 1).
      - Theorem 2 fails: the {3 x 6} Beurling monoid fails J_infty-intertwining by O(1).
@@ -93,12 +93,12 @@ def verify_theorem1():
     r_grid = 2.0 * np.pi * np.fft.fftfreq(N, d=du)
     dr = r_grid[1] - r_grid[0]
 
-    a = 0.5
     cases = [
-        ("C^3 even f_{pn,6} (a=0.5)", lambda u: f6(u, a), f6_hat(r_grid, a)),
-        ("C^3 non-even f_asym (a=0.5)", lambda u: f_asym(u, a), f_asym_hat(r_grid, a)),
+        ("C^3 even f_{pn,6} (a=0.5)", lambda u: f6(u, 0.5), f6_hat(r_grid, 0.5), 0.5),
+        ("C^3 even f_{pn,6} (a=0.75)", lambda u: f6(u, 0.75), f6_hat(r_grid, 0.75), 0.75),
+        ("C^3 non-even f_asym (a=0.5)", lambda u: f_asym(u, 0.5), f_asym_hat(r_grid, 0.5), 0.5),
     ]
-    for clabel, f_fn, fhat in cases:
+    for clabel, f_fn, fhat, aw in cases:
         f_u = f_fn(u_grid)
         u_f = np.sum(u_grid * (f_u ** 2)) * du
         H_arch_f = (1.0 / (2.0 * np.pi)) * np.sum(rho_bar(r_grid) * (np.abs(fhat) ** 2)) * dr
@@ -111,8 +111,8 @@ def verify_theorem1():
             for p in primes:
                 lp = np.log(p)
                 m = 1
-                while m * lp < 2 * a:
-                    lag, _ = integrate.quad(lambda u: float(f_fn(u)) * float(f_fn(u + m * lp)), -a, a - m * lp)
+                while m * lp < 2 * aw:
+                    lag, _ = integrate.quad(lambda u: float(f_fn(u)) * float(f_fn(u + m * lp)), -aw, aw - m * lp)
                     P_lag += 2.0 * lp * (p ** (-0.5 * m)) * lag
                     m += 1
             Q_M = H_arch_f - P_lag
