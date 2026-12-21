@@ -27,14 +27,14 @@ Starting solely from the Jacobi theta kernel `K(u,v) = \frac{1}{2}e^{(u+v)/2}(\t
 **Proof.**
 (1) By `251cb0c` Theorem 2, `S_{\mathrm{arch}}^* U S_{\mathrm{arch}} - U = H_{\mathrm{arch}}` on `\mathcal{D} \supset \mathrm{WindowCore}`, giving `\mathcal{L}_{\mathrm{sew}}(f; a) = \pi(\langle f, H_{\mathrm{arch}} T_a f\rangle + \langle f, H_{\mathrm{arch}} T_{-a} f\rangle)`; Plancherel turns `\frac{1}{2\pi}\int \bar{\rho}(r)\|\mathrm{hline}\,f.1\,r\|^2(e^{iar} + e^{-iar})\,dr` into `\frac{1}{\pi}\mathrm{concretePacket}\,f\,a\,\bar{\rho}`.
 (2) Since `integrable_sq_rhoBar` gives `\bar{\rho}\|\mathrm{hline}\,f.1\|^2 \in L^1(\mathbb{R})` and `w\|\mathrm{hline}\,f.1\|^2 \in L^1(\mathbb{R})` by hypothesis, both packet integrals are genuine `L^1` integrals and subtract to `\int (w - \bar{\rho})\|\mathrm{hline}\,f.1\|^2 \cos(ar)\,dr = 0` (`\forall a \in \mathbb{R}`); `36fbc96` Theorem 2 forces `w = \bar{\rho}` everywhere and `eCorrWeight_rhoBar` gives `ECorrWeight w`.
-(3) Immediate from `\bar{\rho}'(r) = \frac{1}{2}\mathrm{Im}\,\psi'(1/4 + ir/2) = \sum_{n=0}^{\infty}\frac{(n+1/4)\,r}{2((n+1/4)^2 + (r/2)^2)^2} > 0` (`r > 0`) and (2). `\square`
+(3) Immediate from `\bar{\rho}'(r) = -\frac{1}{2}\mathrm{Im}\,\psi'(1/4 + ir/2) = \sum_{n=0}^{\infty}\frac{(n+1/4)\,r}{2((n+1/4)^2 + (r/2)^2)^2} > 0` (`r > 0`) and (2). `\square`
 
 ---
 
 ## 2. Independent Numerical Falsifier (`verify_joint1_sewing_identification.py`)
 
 Directly addresses Turbo's `01b7a29` Joint 1 falsifier and `e9b9337` Correction 2:
-- **Test function:** Genuine pole-killed `WindowCore` member `f(u) = (\partial_u^2 - \frac{1}{4})(1 - (u/0.25)^2)^4` (`C^1 (pole-killed compactly supported test witness; exact for all packet integrals, not Lean `IsTestFunction` `C^2`)`, even, `\mathrm{supp}(f \star f) \subset [-0.5, 0.5] \subset (-\log 2, \log 2)`, `\hat{f}(\pm i/2) = 0` to `< 10^{-22}`).
+- **Test function:** `C^1` pole-killed compactly supported test witness `f(u) = (\partial_u^2 - \frac{1}{4})(1 - (u/0.25)^2)^4` (exact for all packet integrals; not a Lean `IsTestFunction` `C^2` `WindowCore` member, even, `\mathrm{supp}(f \star f) \subset [-0.5, 0.5] \subset (-\log 2, \log 2)`, `\hat{f}(\pm i/2) = 0` to `< 10^{-22}`).
 - **Side A (zero `\Gamma`, zero `\psi`, zero `\bar{\rho}`):** `w_{\mathrm{sew}}(r) = 2\,\mathrm{Re}(\widehat{U h}(r)/\hat{h}(r))` computed purely by direct `u`-space trapezoidal quadrature of `h(u) = e^{u/2} e^{-\pi e^{2u}}` on `u \in [-80, 2.5]`.
 - **Side B (independent `digamma`):** `concretePacket f a rhoBar` via `-\log\pi + \mathrm{Re}\,\psi(1/4 + ir/2)`.
 - **Observed agreement (float64 dynamic range `r \in [0, 22]`):**

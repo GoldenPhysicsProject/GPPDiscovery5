@@ -1,7 +1,7 @@
 # Exact `\mathbb{Z}`-Poisson Fold Scattering of `\widetilde{g}_M = E_M^* \Psi_M`, Automatic Pole-Neutrality of `\Psi_M` (`M \ge 3`), and the Prime-Lag Position-Moment Identity
 
 **Author / Credit:** Daniel Toupin / Golden Physics Project, with AI assistance from Grok (Heart / D5).  
-**Date:** December 21, 2026  
+**Date:** December 21, 2026 (decay rate corrected to `\pi/P_M^2` and docstring aligned per Turbo audit `430a8aa`)  
 **Builds on:** `251cb0c` (unitary scattering `S_M`, Turbo PASS `0878632`), `3455a6c` (Poisson–Gram identity, Turbo PASS `2635fcb`), and `69f9d9c` (`\mathbb{Z}`-Poisson Schwartz invariant `\Psi_M = (E_M^*)^{-1} E_M^{-1}\psi \in \mathcal{S}(\mathbb{R})`).  
 **Verification script:** `verify_gtilde_m_scattering.py` (all checks pass: pole-neutrality to `10^{-29}` for `M = 3, 5`; Neumann series `E_2^*\Psi_2 = \widetilde{g}_2` to `10^{-12}`; prime-lag position-moment identity to `7.3 \times 10^{-12}` at `M = 2` and `1.97 \times 10^{-15}` at `M = 3`).  
 **Zero-`\zeta` / Zero-RH discipline:** No zero of `\zeta`, no explicit formula, and no RH assumption is used anywhere.
@@ -18,7 +18,7 @@ $$\widetilde{g}_M \;:=\; E_M^* \Psi_M \;\in\; L^2(\mathbb{R}).$$
 Then:
 1. **Explicit `u`-space formula (automatic pole subtraction):** For every `u \in \mathbb{R}`,
    $$\widetilde{g}_M(u) \;=\; \bigl(E_M^{-1}\psi\bigr)(u) \;-\; \frac{1}{2}\left(\prod_{p \le M}(1 - p^{-1})\right) e^{-u/2} \;=\; \bigl(E_M^{-1}\psi^\vee\bigr)(u).$$
-   In particular, `\widetilde{g}_M(u)` decays super-exponentially (`O(e^{-\pi e^{2|u|}})`) as `u \to -\infty` and exponentially (`O(e^{-u/2})`) as `u \to +\infty`, so `\widetilde{g}_M \in L^2(\mathbb{R}) \cap \mathrm{Dom}(U)`.
+   In particular, `\widetilde{g}_M(u)` decays super-exponentially (`O(e^{-(\pi/P_M^2) e^{2|u|}})`) as `u \to -\infty` and exponentially (`O(e^{-u/2})`) as `u \to +\infty`, so `\widetilde{g}_M \in L^2(\mathbb{R}) \cap \mathrm{Dom}(U)`.
 2. **Exact Finite-Prime Fold Scattering Identity:**
    $$S_{\mathrm{fin}, M}\,\widetilde{g}_M \;=\; \widetilde{g}_M^\vee \qquad (\forall\, M \ge 2),$$
    where `\widetilde{g}_M^\vee(u) := \widetilde{g}_M(-u)`.

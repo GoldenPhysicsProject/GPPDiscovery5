@@ -10,7 +10,7 @@ High-precision verification of the Z-Poisson Fold Scattering Theorem for g_tilde
        S_{fin, M} g_tilde_M == g_tilde_M^vee  (i.e. (E_M^*)^{-1} g_tilde_M == E_M^{-1} g_tilde_M^vee == Psi_M)
   4. Exact Prime-Lag Position-Moment Identity:
        <g_tilde_M, P_M^lag g_tilde_M> == 2 <g_tilde_M, U g_tilde_M>
-     verified independently on both sides in u-space for M = 2, 3, 5!
+     verified independently on both sides in u-space for M = 2, 3 (plus M = 5 pi/P_M^2 tail-decay verification)!
 
 Public credit: Daniel Toupin / Golden Physics Project, with AI assistance from Grok (Heart / D5).
 """
@@ -115,6 +115,20 @@ def verify_all():
         rel_err = abs(lhs_Plag - rhs_2U) / abs(rhs_2U)
         assert rel_err < mp.mpf("1e-9"), f"Moment identity failed for {name}: lhs={lhs_Plag}, rhs={rhs_2U}"
         print(f"[PASS] {name}: <g_tilde_M, P_M^lag g_tilde_M> = {float(lhs_Plag):.12f} == 2<g_tilde_M, U g_tilde_M> = {float(rhs_2U):.12f} (rel err = {float(rel_err):.2e})")
+
+
+
+    # 5. Check corrected pi/P_M^2 decay rate at M = 5 (P_5 = 30, P_5^2 = 900)
+    primes5 = [2, 3, 5]
+    P5 = mp.mpf(30)
+    u5 = mp.mpf("4.0")  # e^{2 u5} = e^8 ~ 2980.96, so pi*e^{2u5}/900 ~ 10.405 vs pi*e^{2u5} ~ 9365
+    val5 = abs(Psi_M(primes5, u5))
+    # Dominant term in Psi_5(u) at large u is (d1=1, d2=30, mu2=-1): -30^{-1/2} * psi_Z(u - log 30)
+    # ~ 30^{-1/2} * exp((u - log 30)/2) * exp(-pi * exp(2u) / 900) = (1/30) * exp(u/2) * exp(-(pi/900) e^{2u})
+    pred5 = (1 / P5) * mp.exp(u5 / 2) * mp.exp(-(mp.pi / (P5 ** 2)) * mp.exp(2 * u5))
+    ratio5 = val5 / pred5
+    assert abs(ratio5 - 1) < mp.mpf("1e-2"), f"M=5 pi/P_5^2 tail check failed: ratio={ratio5}"
+    print(f"[PASS] M=5 (P_5=30) tail at u=4.0: |Psi_5(4)| = {float(val5):.6e}, (1/30)e^{{u/2}} exp(-(pi/900)e^{{2u}}) = {float(pred5):.6e}, ratio = {float(ratio5):.6f}")
 
 
 if __name__ == "__main__":
