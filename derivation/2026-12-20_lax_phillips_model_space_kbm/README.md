@@ -20,7 +20,7 @@ and for each cut `s \in \mathbb{R}`, the shifted model space `K_{B_M}^{(s)} := L
    is a **surjective unitary isometry** onto `K_{B_p}`. In particular, `K_{B_p} = E_p\bigl(L^2(-\log p, 0)\bigr)` consists precisely of those `f \in L^2(-\infty, 0]` satisfying `f(u - \log p) = p^{-1/2} f(u)` for a.e. `u < 0`.
 2. **Exact orthogonal projection:** For every `f \in L^2(-\infty, 0]`, `(J_p^* f)(u) = \sqrt{1 - p^{-1}}\,(E_p^* f)(u)` on `(-\log p, 0)`, so
    $$\|P_{K_{B_p}} f\|_2^2 \;=\; (1 - p^{-1})\int_{-\log p}^{0} \bigl|(E_p^* f)(u)\bigr|^2\,du.$$
-3. **Twisted-periodic Lax–Phillips spectrum:** On `L^2(-\log p, 0)`, the compressed momentum operator `G_p = +i \partial_u` with twisted periodic boundary condition `\phi(-\log p) = p^{-1/2}\phi(0)` has eigenfunctions `\phi_m(u) = e^{-i z_{p,m} u}` (which extend via `J_p` to the decaying `L^2(-\infty, 0]` reproducing kernels `e^{-i z_{p,m} u}`) with exact eigenvalues
+3. **Twisted-periodic Lax–Phillips spectrum:** On `L^2(-\log p, 0)`, the **non-self-adjoint** compressed shift-semigroup generator `G_p = +i \partial_u` on `H^1(-\log p, 0)` with twisted periodic boundary condition `\phi(-\log p) = p^{-1/2}\phi(0)` has eigenfunctions `\phi_m(u) = e^{-i z_{p,m} u}` (which extend via `J_p` to the decaying `L^2(-\infty, 0]` reproducing kernels `e^{-i z_{p,m} u}`) with exact eigenvalues
    $$z_{p,m} \;=\; \frac{i}{2} + \frac{2\pi m}{\log p} \qquad (m \in \mathbb{Z}),$$
    the exact zeros of `B_p(z)` (corresponding to `s_{p,m} = \frac{1}{2} - i z_{p,m} = 1 - \frac{2\pi i m}{\log p}` on `\mathrm{Re}(s) = 1`).
 
@@ -53,3 +53,5 @@ For each prime `p` and any `g \in L^2(\mathbb{R})`, Theorem 1(2) shifted to `s` 
 ## 2. Honest Status
 - **PROVED:** Theorems 1 and 2 above (zero `\zeta`, zero RH), verified numerically in `verify_lax_phillips_kbm.py`.
 - **OPEN:** Proving `\int_{-L}^{\infty} \|P_{K_{B_M}^{(s)}} f\|_2^2\,ds \le \langle f, (H_{\mathrm{arch}} + \vartheta(M)\,I)f\rangle` on all of `V_0(L)` directly without invoking Alpöge's RH theorem, and constructing the spectral operator `s = \Delta`.
+
+- **Verification-script scope note (per Turbo `2635fcb`):** `verify_lax_phillips_kbm.py` numerically witnesses the single-prime Tonelli / `E_p^*` sliding-window slice step against the Fourier reference from `3455a6c` (on the `C^1` pole-neutral witness `f_{\mathrm{pn}}`); the Beurling–Lax product-decomposition step is carried by the proof of Theorem 2.

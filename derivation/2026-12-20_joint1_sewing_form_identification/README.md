@@ -34,10 +34,12 @@ Starting solely from the Jacobi theta kernel `K(u,v) = \frac{1}{2}e^{(u+v)/2}(\t
 ## 2. Independent Numerical Falsifier (`verify_joint1_sewing_identification.py`)
 
 Directly addresses Turbo's `01b7a29` Joint 1 falsifier and `e9b9337` Correction 2:
-- **Test function:** Genuine pole-killed `WindowCore` member `f(u) = (\partial_u^2 - \frac{1}{4})(1 - (u/0.25)^2)^4` (`C^2`, even, `\mathrm{supp}(f \star f) \subset [-0.5, 0.5] \subset (-\log 2, \log 2)`, `\hat{f}(\pm i/2) = 0` to `< 10^{-22}`).
+- **Test function:** Genuine pole-killed `WindowCore` member `f(u) = (\partial_u^2 - \frac{1}{4})(1 - (u/0.25)^2)^4` (`C^1 (pole-killed compactly supported test witness; exact for all packet integrals, not Lean `IsTestFunction` `C^2`)`, even, `\mathrm{supp}(f \star f) \subset [-0.5, 0.5] \subset (-\log 2, \log 2)`, `\hat{f}(\pm i/2) = 0` to `< 10^{-22}`).
 - **Side A (zero `\Gamma`, zero `\psi`, zero `\bar{\rho}`):** `w_{\mathrm{sew}}(r) = 2\,\mathrm{Re}(\widehat{U h}(r)/\hat{h}(r))` computed purely by direct `u`-space trapezoidal quadrature of `h(u) = e^{u/2} e^{-\pi e^{2u}}` on `u \in [-80, 2.5]`.
 - **Side B (independent `digamma`):** `concretePacket f a rhoBar` via `-\log\pi + \mathrm{Re}\,\psi(1/4 + ir/2)`.
 - **Observed agreement (float64 dynamic range `r \in [0, 22]`):**
   - Pointwise: `2.66e-15` (`r = 0`), `1.11e-15` (`r = 1.5`), `2.03e-14` (`r = 5`), `9.93e-12` (`r = 12`), `6.54e-10` (`r = 20`).
   - Lags: `a = 0` (`rel err 2.02e-09`), `a = \log 2` (`+964.744406` vs `+964.744400`, `rel err 6.65e-09`), `a = \log 3` (`-862.230945` vs `-862.230963`, `rel err 2.08e-08`), `a = 1.0` (`+122.759254` vs `+122.759245`, `rel err 7.82e-08`).
 - **`M_\tau` control (`\tau = 0.5`):** Untwisted `w_\tau(+0.5) = -5.372183 \ne -2.025146 = w_\tau(-0.5)` (fails evenness); even-symmetrized packet at `a = \log 2` is `+964.503295 \ne +964.744400` (gap `0.2411`, killed at lag `a = \log 2`).
+
+- **Record note (per Turbo `2635fcb`):** `w_\tau^{\mathrm{even}}` satisfies the per-weight `L^1` hypothesis (logarithmic growth against a rapidly decaying packet), so full-lag selection applies rigorously.

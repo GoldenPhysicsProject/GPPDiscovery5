@@ -5,7 +5,7 @@ High-precision verification of the Lax-Phillips Model Space K_{B_M} for the M-Sm
        (J_p phi)(v) = sqrt(1 - p^{-1}) * (E_p phi)(v) = sqrt(1 - p^{-1}) * p^{-k/2} * phi(v + k log p)
      - Verified: ||J_p phi||_{L^2(-inf, 0]} == ||phi||_{L^2(-log p, 0)} (exact)
      - Verified: (B_p^* (J_p phi))(u) == 0 identically for all u < 0 (exact orthogonality to B_p L^2(-inf, 0]!)
-  2. Twisted periodic boundary condition for the compressed Lax-Phillips generator G_p = -i d/du on L^2(-log p, 0):
+  2. Twisted periodic boundary condition for the compressed Lax-Phillips generator G_p = +i d/du on L^2(-log p, 0):
        phi(-log p) = p^{-1/2} phi(0)  <==>  eigenvalues z_{p,m} = i/2 + 2*pi*m / log p == exact zeros of B_p(z).
   3. Exact Slice-Integral Identity:
        int_{-inf}^{inf} ||P_{K_{B_M}^{(s)}} f||_2^2 ds == ||C_M f||^2 == sum_{p <= M} (log p)(1 - p^{-1}) ||E_p f||_2^2
@@ -61,7 +61,7 @@ def verify_single_prime_isometry_and_orthogonality():
             w = p ** (1j * z_pm)
             Bp_val = (w - p ** mp.mpf("-0.5")) / (1 - p ** mp.mpf("-0.5") * w)
             assert abs(Bp_val) < mp.mpf("1e-23"), f"B_{p}(z_{m}) != 0: {Bp_val}"
-            # Eigenfunction phi_m(u) = exp(i z_pm u) satisfies phi_m(-lp) == p^{-1/2} phi_m(0)
+            # Eigenfunction phi_m(u) = exp(-i z_pm u) satisfies phi_m(-lp) == p^{-1/2} phi_m(0)
             bc_err = abs(mp.exp(1j * z_pm * lp) - p ** mp.mpf("-0.5"))
             assert bc_err < mp.mpf("1e-23")
 
