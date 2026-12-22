@@ -1,0 +1,23 @@
+=== SECTION 1: THEOREM 1 — GLOBAL SELF-ADJOINT VON MANGOLDT LAW & ZERO e^{v/2} MOMENT OF g ===
+  M=0 pn6      | |int e^(v/2)g|=7.19e-13 | max_rel_id1=4.00e-06 | pred_res=+0.001010-0.000000j, max_rel_res=1.16e-07
+  M=2 pn6      | |int e^(v/2)g|=9.44e-13 | max_rel_id1=5.54e-10 | pred_res=+0.002335-0.000000j, max_rel_res=2.61e-08
+  M=3 pn6      | |int e^(v/2)g|=1.39e-12 | max_rel_id1=2.51e-10 | pred_res=+0.005239-0.000000j, max_rel_res=2.79e-09
+  M=3 mixed_C  | |int e^(v/2)g|=1.39e-12 | max_rel_id1=2.72e-10 | pred_res=+0.005251+0.000009j, max_rel_res=3.21e-09
+  M=5 pn6      | |int e^(v/2)g|=4.47e-13 | max_rel_id1=8.14e-10 | pred_res=+0.007227-0.000000j, max_rel_res=2.18e-09
+
+=== SECTION 2: THEOREM 2 — EXACT |zeta_M(1/2+ir)|^2-WEIGHTED WEIL POSITIVITY & CROSS-TERM COROLLARY ===
+  M=0 pn6      | LHS_spec=+0.29291614 RHS=+0.29291614 (rel=1.16e-10) | split_rel=4.93e-15 | cor_err=7.28e-16 | >=2L1||R||^2=+0.110894
+  M=0 mixed_C  | LHS_spec=+0.29419246 RHS=+0.29419246 (rel=1.22e-10) | split_rel=5.09e-15 | cor_err=7.22e-16 | >=2L1||R||^2=+0.111332
+  M=2 pn6      | LHS_spec=+0.28058369 RHS=+0.28058369 (rel=3.08e-13) | split_rel=1.58e-14 | cor_err=2.22e-15 | >=2L1||R||^2=+0.130139
+  M=3 pn6      | LHS_spec=+0.17574495 RHS=+0.17574495 (rel=8.02e-14) | split_rel=8.26e-14 | cor_err=7.26e-15 | >=2L1||R||^2=+0.080163
+  M=3 herm_C   | LHS_spec=+0.17647962 RHS=+0.17647962 (rel=7.99e-14) | split_rel=8.23e-14 | cor_err=7.26e-15 | >=2L1||R||^2=+0.080470
+  M=3 mixed_C  | LHS_spec=+0.17659441 RHS=+0.17659441 (rel=8.02e-14) | split_rel=8.22e-14 | cor_err=7.27e-15 | >=2L1||R||^2=+0.080518
+  M=5 pn6      | LHS_spec=+0.15504802 RHS=+0.15504802 (rel=4.28e-14) | split_rel=4.22e-14 | cor_err=3.28e-15 | >=2L1||R||^2=+0.068623
+  M=5 mixed_C  | LHS_spec=+0.15588426 RHS=+0.15588426 (rel=4.17e-14) | split_rel=4.10e-14 | cor_err=3.21e-15 | >=2L1||R||^2=+0.069004
+
+=== SECTION 3: FALSIFIERS (TWISTED REFLECTION & M=0 ONE-SIDED RESIDUE) ===
+  Twisted B_0.7 S_3: LHS_tw=+0.16559873 vs RHS_phys=+0.17574495 | rel_break=0.058 (O(1) failure!)
+  One-sided M=0: LHS_spec=+89.90539117, RHS_phys=+90.07305004, RHS-LHS=+0.16765887, pred_res=+0.16765887 (err=4.34e-09)
+  One-sided M=3: LHS_spec=+12.79506041, RHS_phys=+12.79506041, RHS-LHS=+0.00000000, pred_res=-0.00000000 (err=4.88e-13)
+
+ALL THEOREM 1, THEOREM 2, COROLLARY, AND FALSIFIER CHECKS PASSED.
