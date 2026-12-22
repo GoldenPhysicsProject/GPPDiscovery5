@@ -1,0 +1,19 @@
+=== 1. FINITE-N NUMBER-WAVEFUNCTION GRAM & DOUBLE-COMMUTATOR CHECKS ===
+FINITE-N GRAM M=2 pn6      (K=29) | min_eig=+4.01e-06 | rel_norm=1.51e-16 rel_U=3.00e-16 | odd=+3.46e-16 | E_ac=+758.3791 E_psd=+758.4574 comm_def=-0.0783
+FINITE-N GRAM M=2 mixed    (K=29) | min_eig=+4.27e-06 | rel_norm=2.98e-16 rel_U=2.98e-16 | odd=+5.87e+00 | E_ac=+767.6338 E_psd=+767.6988 comm_def=-0.0650
+FINITE-N GRAM M=3 pn6      (K=19) | min_eig=+2.27e-06 | rel_norm=2.53e-16 rel_U=1.68e-16 | odd=+0.00e+00 | E_ac=+168.7426 E_psd=+169.1433 comm_def=-0.4007
+FINITE-N GRAM M=3 cos w=30 (K=19) | min_eig=+6.63e-02 | rel_norm=1.19e-16 rel_U=3.92e-16 | odd=+3.07e-13 | E_ac=+297142.7565 E_psd=+297065.1873 comm_def=+77.5693
+  [PASS] Finite-N Gram PSD, exact anticommutator U-moment (<1e-12), and indefinite double-commutator sign verified.
+
+=== 2. EXACT CAYLEY-LOG DECOMPOSITION (7 REAL-PRIME WITNESSES + BEURLING FALSIFIER) ===
+CAYLEY M=2 pn6        | rel_U=1.68e-16 odd=-8.98e-13 | Q= +215.8943 rec=1.35e-06 | T-=-126.8234 Tmid= -0.0184 TK=  +2.3196 Tcay= +340.4581 | T-+Tcay=+213.6347
+CAYLEY M=2 cos w=60   | rel_U=1.97e-16 odd=+8.79e-12 | Q=+3837453.3960 rec=5.57e-06 | T-=-56617.4115 Tmid=-11641.8503 TK=+1090263.5590 Tcay=+2815420.0849 | T-+Tcay=+2758802.6735
+CAYLEY M=2 mixed      | rel_U=3.35e-16 odd=+4.67e+00 | Q= +221.2723 rec=1.69e-06 | T-=-129.7131 Tmid= -2.6295 TK=  +2.0173 Tcay= +346.9716 | T-+Tcay=+217.2585
+CAYLEY M=3 pn6        | rel_U=1.56e-16 odd=-1.22e-14 | Q=   +0.0498 rec=5.62e-05 | T-= -44.4764 Tmid= +0.0132 TK=  +0.2300 Tcay=  +44.3108 | T-+Tcay=  -0.1655
+CAYLEY M=3 cos w=30   | rel_U=3.92e-16 odd=-7.37e-13 | Q=+270320.7404 rec=1.95e-06 | T-=-12473.5615 Tmid=+10656.4649 TK=+32475.0948 Tcay=+239664.7400 | T-+Tcay=+227191.1785
+CAYLEY M=3 mixed      | rel_U=3.09e-16 odd=+9.56e-01 | Q=   +0.2167 rec=5.68e-05 | T-= -46.4455 Tmid= -0.1183 TK=  +0.1745 Tcay=  +45.6792 | T-+Tcay=  -0.7663
+CAYLEY M=5 pn6        | rel_U=2.00e-16 odd=-7.01e-14 | Q=   +0.2088 rec=4.17e-04 | T-= -15.5268 Tmid= +0.0163 TK=  +0.2095 Tcay=  +15.5542 | T-+Tcay=  +0.0273
+CAYLEY BEURLING 3x6   | rel_U=1.56e-16 odd=-3.12e-13 | Q=  -19.2203 rec=9.82e-01 | T-= -95.6916 Tmid= +0.6420 TK= +34.1994 Tcay=  +21.5368 | T-+Tcay= -74.1548
+
+  [PASS] Negative structural finding verified on M=3 pn6: T_- + T_cay = -0.1655 < 0, rescued to Q_lag = +0.0498 > 0 by T_K + T_mid = +0.2432.
+ALL CHECKS AND FALSIFIERS PASSED.
