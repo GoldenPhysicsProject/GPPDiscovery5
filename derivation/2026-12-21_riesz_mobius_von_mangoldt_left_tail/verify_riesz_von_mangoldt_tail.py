@@ -61,26 +61,35 @@ def sieve_arith(Nmax):
 
 
 def test_ctilde1_algebraic_laws(Nmax=400):
-    """Verify exact c~_M^(1)(N; X) = sum_{d|N, d<X} mu(d)(log X - log d) laws."""
+    """Verify exact c~_M^(1)(N; X) = sum_{d|N, d<X} mu(d)(log X - log d) laws for N > 1,
+    including the exact endpoint X = rad(N) under both strict (d < X) and non-strict (d <= X)
+    conventions plus contrast X = rad(N) - 0.5 failure (per Turbo addendum 06f6ae52)."""
     mu, lam, rad = sieve_arith(Nmax)
-    max_err_rad = 0.0
+    max_err_rad_strict = 0.0
+    max_err_rad_nonstrict = 0.0
+    max_err_rad_plus = 0.0
     max_err_int = 0.0
+    below_rad_fail_count = 0
     for N in range(2, Nmax + 1):
+        # Exact endpoint X = rad(N) under both d < X and d <= X (N > 1)
+        Xr = float(rad[N])
+        s_strict = sum(mu[d] * (math.log(Xr) - math.log(d)) for d in range(1, N + 1) if N % d == 0 and d < Xr and mu[d] != 0)
+        s_nonstrict = sum(mu[d] * (math.log(Xr) - math.log(d)) for d in range(1, N + 1) if N % d == 0 and d <= Xr and mu[d] != 0)
+        max_err_rad_strict = max(max_err_rad_strict, abs(s_strict - lam[N]))
+        max_err_rad_nonstrict = max(max_err_rad_nonstrict, abs(s_nonstrict - lam[N]))
+        # Contrast: X = rad(N) - 0.5 fails to collapse
+        Xb = max(1.0 + 1e-9, Xr - 0.5)
+        s_below = sum(mu[d] * (math.log(Xb) - math.log(d)) for d in range(1, N + 1) if N % d == 0 and d < Xb and mu[d] != 0)
+        if abs(s_below - lam[N]) > 1e-3:
+            below_rad_fail_count += 1
         # Exact value at X = rad(N) + 0.5 must equal Lambda(N)
         X = rad[N] + 0.5
-        s = 0.0
-        for d in range(1, N + 1):
-            if N % d == 0 and d < X and mu[d] != 0:
-                s += mu[d] * (math.log(X) - math.log(d))
-        max_err_rad = max(max_err_rad, abs(s - lam[N]))
+        s = sum(mu[d] * (math.log(X) - math.log(d)) for d in range(1, N + 1) if N % d == 0 and d < X and mu[d] != 0)
+        max_err_rad_plus = max(max_err_rad_plus, abs(s - lam[N]))
         # Exact integral int_1^X c_M(N; t) dt/t at X = sqrt(N) + 0.3
         X2 = math.sqrt(N) + 0.3
-        s2 = 0.0
         divs = [d for d in range(1, N + 1) if N % d == 0 and d < X2]
-        for d in divs:
-            if mu[d] != 0:
-                s2 += mu[d] * (math.log(X2) - math.log(d))
-        # Also compute piecewise integral of c_M(N; t) dt/t directly from jump points
+        s2 = sum(mu[d] * (math.log(X2) - math.log(d)) for d in divs if mu[d] != 0)
         pts = sorted(set(divs + [X2]))
         integ = 0.0
         cur_c = 0
@@ -89,9 +98,15 @@ def test_ctilde1_algebraic_laws(Nmax=400):
                 cur_c += int(mu[int(pts[i])])
             integ += cur_c * (math.log(pts[i + 1]) - math.log(pts[i]))
         max_err_int = max(max_err_int, abs(s2 - integ))
-    assert max_err_rad < 1e-12, f"rad collapse failed: {max_err_rad}"
+    assert max_err_rad_strict < 1e-12, f"rad strict endpoint failed: {max_err_rad_strict}"
+    assert max_err_rad_nonstrict < 1e-12, f"rad non-strict endpoint failed: {max_err_rad_nonstrict}"
+    assert max_err_rad_plus < 1e-12, f"rad+0.5 collapse failed: {max_err_rad_plus}"
     assert max_err_int < 1e-12, f"integral identity failed: {max_err_int}"
-    print(f"ALGEBRAIC LAWS (N<=400) | max|c~^(1)(N; rad(N)+0.5) - Lambda(N)| = {max_err_rad:.2e} | max|sum - int c_M dt/t| = {max_err_int:.2e} [PASS]")
+    assert below_rad_fail_count > 390, f"expected contrast failure below rad(N), got {below_rad_fail_count}"
+    print(
+        f"ALGEBRAIC LAWS (2<=N<={Nmax}) | rad(N) strict={max_err_rad_strict:.2e} non-strict={max_err_rad_nonstrict:.2e} "
+        f"| rad(N)+0.5={max_err_rad_plus:.2e} | int={max_err_int:.2e} | rad(N)-0.5 fails={below_rad_fail_count}/{Nmax-1} [PASS]"
+    )
 
 
 def eval_riesz1_terms_at_u(u_pts, L, L1, u_grid, f_vals, psi, ns_rough, mu, lam, v_max):

@@ -1,4 +1,4 @@
-ALGEBRAIC LAWS (N<=400) | max|c~^(1)(N; rad(N)+0.5) - Lambda(N)| = 1.78e-15 | max|sum - int c_M dt/t| = 2.22e-16 [PASS]
+ALGEBRAIC LAWS (2<=N<=400) | rad(N) strict=1.78e-15 non-strict=1.78e-15 | rad(N)+0.5=1.78e-15 | int=2.22e-16 | rad(N)-0.5 fails=399/399 [PASS]
 
 === RIESZ-1 MOBIUS-VON MANGOLDT LEFT-TAIL IDENTITY & BLOWUP COMPARISON ===
 M=2 pn6        | rel_id=5.24e-06 rel_pair=3.69e-11 | sharp_A/psi=  2.53x -> riesz_A1/main=  0.72x (lam/main=0.73) | P_main=+153.901 P_lam= -99.647 | P_A1= +60.496 P_B1=  -6.242

@@ -1,0 +1,28 @@
+=== THEOREM 1: EXACT POINTWISE FINITE-SUM FACTORIZATION (ZERO INTERPOLATION) ===
+M=2 a=0.50 | rel_err((J R_M^log f) - Lam_M^*(Jf + J R_M f)) = 1.149e-14 [PASS]
+M=3 a=0.75 | rel_err((J R_M^log f) - Lam_M^*(Jf + J R_M f)) = 6.001e-15 [PASS]
+M=5 a=0.90 | rel_err((J R_M^log f) - Lam_M^*(Jf + J R_M f)) = 4.218e-15 [PASS]
+
+=== THEOREM 2: MIDDLE-SEAM DECOMPOSITION & FULL-WINDOW CONVERGENCE (u_min -> -9.0) ===
+M=2 pn6      u_min=-3.5 | rel_mid=1.17e-05 rel_dec=7.04e-06 | T_cay= +340.4572 P_Lam=  -99.2017 sum= +241.2555 rem=-18.6553 | seam= +24.6505 midR=+248.6219 gt=  -1.3398 mm=-30.6802
+M=2 pn6      u_min=-5.0 | rel_mid=1.17e-05 rel_dec=6.81e-06 | T_cay= +340.4572 P_Lam= -113.9754 sum= +226.4817 rem= -5.2334 | seam= +18.0496 midR=+248.6219 gt=  -1.3398 mm=-38.8530
+M=2 pn6      u_min=-7.0 | rel_mid=1.17e-05 rel_dec=6.75e-06 | T_cay= +340.4572 P_Lam= -118.1264 sum= +222.3308 rem= -0.8530 | seam= +17.3056 midR=+248.6219 gt=  -1.3398 mm=-42.2599
+M=2 pn6      u_min=-9.0 | rel_mid=1.17e-05 rel_dec=6.74e-06 | T_cay= +340.4572 P_Lam= -118.7220 sum= +221.7351 rem= -0.0706 | seam= +17.4362 midR=+248.6219 gt=  -1.3398 mm=-42.9862
+M=2 mixed    u_min=-9.0 | rel_mid=1.09e-05 rel_dec=7.19e-06 | T_cay= +346.9707 P_Lam= -119.8023 sum= +227.1684 rem= -0.0749 | seam= +20.4970 midR=+252.2030 gt=  -1.5505 mm=-43.9844
+M=2 odd      u_min=-9.0 | rel_mid=1.85e-04 rel_dec=1.41e-05 | T_cay=   +0.0050 P_Lam=   -0.0007 sum=   +0.0043 rem= -0.0000 | seam=  +0.0008 midR=  +0.0039 gt=  -0.0002 mm= -0.0003
+M=3 pn6      u_min=-3.5 | rel_mid=3.30e-04 rel_dec=2.12e-07 | T_cay=  +44.3090 P_Lam=  -36.3039 sum=   +8.0051 rem= -7.9324 | seam=  +2.6110 midR=  +7.3781 gt=  +0.5978 mm= -2.5818
+M=3 pn6      u_min=-5.0 | rel_mid=3.30e-04 rel_dec=2.00e-07 | T_cay=  +44.3090 P_Lam=  -41.3443 sum=   +2.9647 rem= -2.9992 | seam=  +0.1989 midR=  +7.3781 gt=  +0.5978 mm= -5.2101
+M=3 pn6      u_min=-7.0 | rel_mid=3.30e-04 rel_dec=1.95e-07 | T_cay=  +44.3090 P_Lam=  -43.3456 sum=   +0.9634 rem= -0.4668 | seam=  -0.3862 midR=  +7.3781 gt=  +0.5978 mm= -6.6263
+M=3 pn6      u_min=-9.0 | rel_mid=3.30e-04 rel_dec=1.96e-07 | T_cay=  +44.3090 P_Lam=  -43.1642 sum=   +1.1447 rem= -0.0248 | seam=  -0.1557 midR=  +7.3781 gt=  +0.5978 mm= -6.6754
+M=3 cos30    u_min=-3.5 | rel_mid=3.18e-03 rel_dec=4.68e-05 | T_cay=+239665.8256 P_Lam= -377.8278 sum=+239287.9978 rem=-1944.0100 | seam=+32985.9177 midR=+177018.9243 gt=+28479.8895 mm=+792.0294
+M=3 cos30    u_min=-5.0 | rel_mid=3.18e-03 rel_dec=4.66e-05 | T_cay=+239665.8256 P_Lam=-1506.3261 sum=+238159.4995 rem=-709.9136 | seam=+32198.6976 midR=+177018.9243 gt=+28479.8895 mm=+450.7512
+M=3 cos30    u_min=-7.0 | rel_mid=3.18e-03 rel_dec=4.64e-05 | T_cay=+239665.8256 P_Lam=-2315.5582 sum=+237350.2674 rem=-53.6955 | seam=+31793.0777 midR=+177018.9243 gt=+28479.8895 mm=+47.1391
+M=3 cos30    u_min=-9.0 | rel_mid=3.18e-03 rel_dec=4.64e-05 | T_cay=+239665.8256 P_Lam=-2308.3177 sum=+237357.5079 rem= -8.7046 | seam=+31812.7824 midR=+177018.9243 gt=+28479.8895 mm=+34.6749
+M=3 pn6 a=.8 u_min=-9.0 | rel_mid=6.41e-05 rel_dec=7.35e-07 | T_cay=  +37.5932 P_Lam=  -36.1039 sum=   +1.4893 rem= -0.0221 | seam=  +0.1793 midR=  +6.6892 gt=  +0.1885 mm= -5.5678
+M=5 pn6      u_min=-3.5 | rel_mid=3.01e-05 rel_dec=1.38e-06 | T_cay=  +15.5451 P_Lam=  -11.2835 sum=   +4.2617 rem= -3.8418 | seam=  +0.9906 midR=  +1.3897 gt=  +1.1238 mm= +0.7576
+M=5 pn6      u_min=-5.0 | rel_mid=3.01e-05 rel_dec=1.27e-06 | T_cay=  +15.5451 P_Lam=  -13.5624 sum=   +1.9827 rem= -1.2057 | seam=  -0.6753 midR=  +1.3897 gt=  +1.1238 mm= +0.1446
+M=5 pn6      u_min=-7.0 | rel_mid=3.01e-05 rel_dec=1.23e-06 | T_cay=  +15.5451 P_Lam=  -14.5666 sum=   +0.9785 rem= -0.1804 | seam=  -1.2262 midR=  +1.3897 gt=  +1.1238 mm= -0.3087
+M=5 pn6      u_min=-9.0 | rel_mid=3.01e-05 rel_dec=1.21e-06 | T_cay=  +15.5451 P_Lam=  -15.1501 sum=   +0.3950 rem= -0.0024 | seam=  -2.5517 midR=  +1.3897 gt=  +1.1238 mm= +0.4332
+M=5 odd      u_min=-9.0 | rel_mid=7.64e-05 rel_dec=1.81e-06 | T_cay=   +0.0020 P_Lam=   -0.0018 sum=   +0.0002 rem= -0.0000 | seam=  -0.0002 midR=  +0.0002 gt=  +0.0002 mm= -0.0001
+BEURLING 3x6 u_min=-9.0 | rel_mid=7.70e-01 rel_dec=8.47e-01 | T_cay=  +21.5369 P_Lam=   -4.6366 sum=  +16.9003 rem= -2.9698 | seam=  +7.9746 midR=  +1.8130 gt= +32.7467 mm= -3.4758
+ALL VON MANGOLDT FACTORIZATION, SEAM DECOMPOSITION, CONVERGENCE, AND BEURLING CHECKS PASSED.
