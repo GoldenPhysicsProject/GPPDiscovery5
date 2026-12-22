@@ -1,0 +1,16 @@
+=== PART 1: JUMP-FREE O(h^2) PINNING OF M=3 pn6 RAZOR T_cay + P_Lam^{ren} ===
+  T_cay (M=3 pn6, v_max=11.0) = +44.3089903694
+  P_Lam^{ren} [-10.5, -L]: n=1001 -> -44.29993843, n=2001 -> -44.29929456, n=4001 -> -44.29913958 (O(h^2) ratio=4.15, Rich=-44.29908792)
+  P_Lam^{ren} [-14.0, -10.5]: n=351 -> -0.02375520, n=701 -> -0.02280487 (Rich=-0.02248809)
+  T_cay + P_Lam^{ren}(-10.5) = +0.00990245  (still > 0 at -10.5)
+  T_cay + P_Lam^{ren}(-14.0) = -0.01258564  (CROSSES ZERO -> STRICTLY NEGATIVE!)
+  Exact T_- tail (-infty, -10.5) = -2.535607e-02
+  Exact T_- tail (-infty, -12.5) = -4.069442e-03
+  Exact T_- tail (-infty, -14.0) = -1.041169e-03
+
+=== PART 2: CAYLEY-SIDE PNT MAIN-TERM VANISHING & T_cay = T_cay^{PNT} + T_cay^E ===
+  M=2 pn6  | C_h=-1.111967, -2*C_L1=-1.111967 (rel=1.78e-10) | <Jf, Lam^PNT h>=-0.00e+00 | T_cay=+340.45718 = PNT(-0.38525) + E_M(+340.84243, 100.11%)
+  M=3 pn6  | C_h=+0.312551, -2*C_L1=+0.312551 (rel=5.19e-11) | <Jf, Lam^PNT h>=+1.39e-16 | T_cay= +44.30899 = PNT(-0.45279) + E_M( +44.76178, 101.02%)
+  M=5 pn6  | C_h=-0.219285, -2*C_L1=-0.219285 (rel=4.07e-10) | <Jf, Lam^PNT h>=-1.95e-16 | T_cay= +15.54511 = PNT(-0.16055) + E_M( +15.70567, 101.03%)
+
+ALL CHECKS PASSED.
