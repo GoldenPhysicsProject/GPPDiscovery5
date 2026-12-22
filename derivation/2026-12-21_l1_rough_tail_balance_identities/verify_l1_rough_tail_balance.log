@@ -7,6 +7,21 @@ M=3 cos w=30 a=0.684     | ID1_rel=2.17e-06 | ID2_rel=4.94e-14 | core_rel=5.88e-
 M=3 mixed a=0.650        | ID1_rel=8.04e-05 | ID2_rel=1.54e-05 | core_rel=1.22e-04 | dz_rel=3.77e-03 | ||psi_-||^2/||R_Mf||^2=0.7736 | Q_lag=11.0132
 M=5 pn6 a=0.850          | ID1_rel=3.34e-04 | ID2_rel=5.20e-04 | core_rel=1.25e-03 | dz_rel=3.24e-02 | ||psi_-||^2/||R_Mf||^2=0.8866 | Q_lag=0.4334
 
+=== DIRECT THEOREM 3 EVALUATION (explicit c_M(N; X) = sum_{d|N, d<X} mu(d)) ===
+  M=2 pn6 a=0.467  u= -0.80 X=   4.19 | psi(u)=-5.595394e+00 rhs=-5.595398e+00 (core=-1.3561e+01, tail=-7.9657e+00) | rel=6.757e-07
+  M=2 pn6 a=0.467  u= -1.60 X=   9.31 | psi(u)=+2.783820e+00 rhs=+2.783833e+00 (core=+2.0223e+01, tail=+1.7439e+01) | rel=4.605e-06
+  M=2 pn6 a=0.467  u= -2.50 X=  22.91 | psi(u)=+4.122407e+00 rhs=+4.122420e+00 (core=+2.1043e+01, tail=+1.6921e+01) | rel=2.946e-06
+  M=2 pn6 a=0.467  u= -3.40 X=  56.35 | psi(u)=-2.719572e+00 rhs=-2.719568e+00 (core=+7.4029e+00, tail=+1.0122e+01) | rel=1.274e-06
+  [PASS] M=2 pn6 a=0.467: max_rel=4.605e-06, non-1 c_M values exercised=[-3, -2, -1, 0, 2]
+  M=3 pn6 a=0.684  u= -1.00 X=   6.86 | psi(u)=+5.600098e-01 rhs=+5.600113e-01 (core=-1.6014e-01, tail=-7.2015e-01) | rel=2.816e-06
+  M=3 pn6 a=0.684  u= -1.90 X=  16.87 | psi(u)=+1.664414e+00 rhs=+1.664416e+00 (core=+2.2539e+00, tail=+5.8949e-01) | rel=1.002e-06
+  M=3 pn6 a=0.684  u= -2.90 X=  45.85 | psi(u)=+7.407800e-01 rhs=+7.407811e-01 (core=+2.2310e+00, tail=+1.4902e+00) | rel=1.523e-06
+  [PASS] M=3 pn6 a=0.684: max_rel=2.816e-06, non-1 c_M values exercised=[-3, -2, -1, 0]
+  M=5 pn6 a=0.850  u= -1.20 X=   9.93 | psi(u)=-1.678407e-01 rhs=-1.678318e-01 (core=-1.3105e-01, tail=+3.6782e-02) | rel=5.302e-05
+  M=5 pn6 a=0.850  u= -2.20 X=  27.00 | psi(u)=-1.600209e+00 rhs=-1.600200e+00 (core=-1.1654e+00, tail=+4.3482e-01) | rel=5.364e-06
+  M=5 pn6 a=0.850  u= -3.10 X=  66.41 | psi(u)=-1.177140e+00 rhs=-1.177132e+00 (core=-5.9134e-01, tail=+5.8579e-01) | rel=7.110e-06
+  [PASS] M=5 pn6 a=0.850: max_rel=5.302e-05, non-1 c_M values exercised=[-3, -2, -1, 0]
+
 === FALSIFIERS ===
 BEURLING B={3x6} a=0.75 | Q_lag^B=-19.220339 (spec=-19.220339, diff=3.42e-07) | dead-zone |psi_B+R_3 psi_B|=2.3414 (O(1) fail) | ||psi_B,-||^2=44.4902 > ||R_3 f||^2=25.7376 (COROLLARY 1 VIOLATED: ratio=1.729)
 OUT-OF-REGIME M=2 a=1.50 | Q_lag=-3.0631 (<0) | 2<f, J R_2 f>=-5.1480 (!=0) | ||psi_-||^2=0.3684, ||R_2 f||^2=2.4271

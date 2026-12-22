@@ -52,9 +52,13 @@ Expanding `\langle J R_M f, U J R_M f\rangle = \langle \psi^{(>)}, U\psi^{(>)}\r
 ---
 
 ## Theorem 3 (Extended `L_1`-Möbius Decomposition on `(-\infty, L_1)`) — **PROVED**
-Splitting `(I + R_M)\psi = Jf + J R_M f` at `u = L_1 = \log p_{M+1} - L` gives `(I + P_1 R_M P_1)\psi^{(<)} = Jf - P_1 R_M \psi^{(>)}` on `(-\infty, L_1)` (`P_1 := \mathbf{1}_{(-\infty, L_1)}`). Because `P_1 R_M P_1` is locally nilpotent on `(-\infty, L_1)`, inverting pointwise gives, for every `u < L_1`:
-$$\psi(u) \;=\; \sum_{\substack{d \ge 1 \\ \gcd(d, P_M) = 1}} \mu(d)\, d^{-1/2}\, f(-u - \log d) \;-\; \sum_{\substack{N \ge p_{M+1} e^{-L - u} \\ \gcd(N, P_M) = 1}} c_M\!\big(N;\; p_{M+1} e^{-L - u}\big)\, N^{-1/2}\, \psi(u + \log N),$$
-where the first sum is finite at every `u < L_1` and reduces identically to `f(-u)` on `[-L, L]` and to `0` on the dead zone `(L, L_1)`.
+Splitting `(I + R_M)\psi = Jf + J R_M f` at `u = L_1 = \log p_{M+1} - L` gives `(I + P_1 R_M P_1)\psi^{(<)} = Jf - P_1 R_M \psi^{(>)}` on `(-\infty, L_1)` (`P_1 := \mathbf{1}_{(-\infty, L_1)}`). Because `P_1 R_M P_1` is locally nilpotent on `(-\infty, L_1)`, inverting pointwise gives, for every `u < L_1` (setting `X := e^{L_1 - u} = p_{M+1} e^{-L - u} > 1`):
+$\psi(u) \;=\; \sum_{\substack{d \ge 1 \\ \gcd(d, P_M) = 1}} \mu(d)\, d^{-1/2}\, f(-u - \log d) \;-\; \sum_{\substack{N \ge X \\ \gcd(N, P_M) = 1}} c_M(N; X)\, N^{-1/2}\, \psi(u + \log N),$
+where the **truncated Möbius coefficient** is explicitly
+$c_M(N; X) \;:=\; \sum_{\substack{d \mid N \\ d < X}} \mu(d) \;=\; -\sum_{\substack{d \mid N \\ d \ge X}} \mu(d) \qquad (N \ge X > 1,\; \gcd(N, P_M) = 1),$
+and the first sum is finite at every `u < L_1` and reduces identically to `f(-u)` on `[-L, L]` and to `0` on the dead zone `(L, L_1)`.
+
+*Proof of the `c_M(N; X)` formula (amended 2026-12-21 per Turbo audit `e809636`):* Expanding `(I + P_1 R_M P_1)^{-1} = \sum_{k=0}^\infty (-1)^k (P_1 R_M P_1)^k` pointwise at `u < L_1`, a `k`-step path `n_1, \dots, n_k > 1` (`\gcd(n_j, P_M) = 1`) stays in `(-\infty, L_1)` iff `d := n_1 \cdots n_k < e^{L_1 - u} = X`, since every intermediate product satisfies `n_1 \cdots n_j \le d < X` automatically. For each fixed `M`-rough `d < X`, the signed count `\sum (-1)^k` over all ordered factorizations `d = n_1 \cdots n_k` (`n_j > 1`) is the Dirichlet coefficient of `d^{-s}` in `(1 + (\zeta_M(s) - 1))^{-1} = \zeta_M(s)^{-1}`, namely `\mu(d)`. Applying `P_1 R_M \psi^{(>)}` adds one final `M`-rough factor `m > 1` with `N = d m \ge X`. Since `N \ge X`, every divisor `d \mid N` with `d < X` automatically satisfies `m = N/d > 1` and `\gcd(d, P_M) = \gcd(m, P_M) = 1`, giving `c_M(N; X) = \sum_{d \mid N,\, d < X} \mu(d)` (and `= -\sum_{d \mid N,\, d \ge X} \mu(d)` since `N > 1 \implies \sum_{d \mid N} \mu(d) = 0`). `\square`
 
 ---
 
@@ -63,6 +67,7 @@ where the first sum is finite at every `u < L_1` and reduces identically to `f(-
   - Theorem 1 (`ID1_rel`): `7.21e-07` to `3.34e-04`; Corollary 1 ratio `\|\psi_-\|_2^2 / \|R_M f\|_2^2 \in [0.0186, 0.8866] < 1`.
   - Theorem 2 (`ID2_rel`): `8.04e-16` (`M=2, \omega=60`) and `4.94e-14` (`M=3, \omega=30`) up to `5.20e-04` (`M=5`, `v_{\max} = 10.5` tail truncation).
   - Direct non-tautological `u`-space core & dead-zone locks: `core_rel \in [4.39e-06, 1.25e-03]`, `dz_rel \in [1.10e-05, 3.24e-02]`.
+  - Direct pointwise Theorem 3 evaluation with explicit `c_M(N; X) = \sum_{d \mid N,\, d < X} \mu(d)` at 10 `u < -L` points (`U_{\mathrm{grid}} = 24, N = 2^{18}, v_{\mathrm{cut}} = 8.0`, exercising `c_M \in \{-3, -2, -1, 0, +1, +2\}`): `M=2` (`u \in \{-0.8, -1.6, -2.5, -3.4\}`) `rel \in [6.76e-07, 4.61e-06]`, `M=3` (`u \in \{-1.0, -1.9, -2.9\}`) `rel \in [1.00e-06, 2.82e-06]`, `M=5` (`u \in \{-1.2, -2.2, -3.1\}`) `rel \in [5.36e-06, 5.30e-05]`.
 - **Support-separated Beurling falsifier (`\mathcal{B} = \{3 \times 6\}` with `R_3`, `a = 0.75 < \tfrac{1}{2}\log 5`):** `Q_{\mathrm{lag}}^{\mathcal{B}} = -19.220339` (`spec diff = 3.42e-07`), dead-zone lock breaks by `2.3414`, and **Corollary 1 is directly violated** (`\|\psi_{\mathcal{B},-}\|_2^2 = 44.4902 > \|R_3 f\|_2^2 = 25.7376`, ratio `1.729 > 1`).
 - **Out-of-regime real-prime falsifier (`M = 2, a = 1.50 > \tfrac{1}{2}\log 3`):** `Q_{\mathrm{lag}}^{(2)} = -3.0631 < 0`, overlap `2\langle f, J R_2 f\rangle = -5.1480 \neq 0`.
 

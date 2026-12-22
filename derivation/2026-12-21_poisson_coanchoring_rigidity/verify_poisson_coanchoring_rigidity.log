@@ -25,4 +25,8 @@
   [PASS] M=3: unique smooth*rough factorization err = 0.000e+00, max ||beta|-1| = 0
   [PASS] M=5: unique smooth*rough factorization err = 0.000e+00, max ||beta|-1| = 0
 
+=== 4. Theorem 2 Remark: Non-Uniqueness of (lambda, beta) Without Normalization (Turbo 8505aa5e) ===
+  [PASS] alpha=1, lambda=2, beta(m)=2*1_{2|m}: max |defect| = 1.914588e-06
+  [PASS] alpha=1, lambda=3, beta(m)=3*1_{3|m}: max |defect| = 1.914588e-06
+
 ALL CHECKS PASSED.

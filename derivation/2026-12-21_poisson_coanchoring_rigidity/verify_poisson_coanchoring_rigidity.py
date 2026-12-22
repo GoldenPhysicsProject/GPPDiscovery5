@@ -243,6 +243,23 @@ def main():
         print(f"  [PASS] M={M}: unique smooth*rough factorization err = {err_conv:.3e}, max ||beta|-1| = 0")
         assert err_conv < 1e-14
 
+    print("\n=== 4. Theorem 2 Remark: Non-Uniqueness of (lambda, beta) Without Normalization (Turbo 8505aa5e) ===")
+    # Verify that alpha == 1, lambda = q, beta(m) = q * 1_{q|m} satisfies Z^(1) J_inf = T_{q,1/2} J Z^(beta)
+    chi_1 = np.ones(Nmax, dtype=complex)
+    for q in [2, 3]:
+        beta_q = np.array([q if (m % q == 0) else 0.0 for m in ns], dtype=complex)
+        diffs_q = []
+        for u in u_test:
+            x = math.exp(u)
+            lhs = (x**0.5) * np.sum(chi_1 * Fcos_g(ns * x))
+            # (T_{q,1/2} J Z^(beta) f)(u) = q^{-1/2} (Z^(beta) f)(-u - log q)
+            # In x = exp(u): x^{-1/2} * (1/q) * sum_m beta(m) * g(m / (q*x))
+            rhs = (x ** (-0.5)) * (1.0 / q) * np.sum(beta_q * g_from_f(ns / (q * x), a_w))
+            diffs_q.append(abs(lhs - rhs))
+        md_q = max(diffs_q)
+        print(f"  [PASS] alpha=1, lambda={q}, beta(m)={q}*1_{{{q}|m}}: max |defect| = {md_q:.6e}")
+        assert md_q < 1e-5
+
     print("\nALL CHECKS PASSED.")
 
 

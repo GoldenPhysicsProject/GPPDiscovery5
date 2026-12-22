@@ -12,12 +12,17 @@ Date: December 21, 2026
 """
 
 import math
+import os
 import sys
 import numpy as np
 
 sys.path.insert(
     0,
-    "/workspace/GPPDiscovery5/derivation/2026-12-21_mobius_left_tail_transfer_and_tcross_falsifier",
+    os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "..",
+        "2026-12-21_mobius_left_tail_transfer_and_tcross_falsifier",
+    ),
 )
 import verify_mobius_transfer_and_tcross as V
 
@@ -231,6 +236,102 @@ def run_out_of_regime_falsifier():
     assert abs(overlap) > 1e-2
 
 
+
+def mobius_sieve(nmax):
+    mu = np.ones(nmax + 1, dtype=np.int64)
+    is_prime = np.ones(nmax + 1, dtype=bool)
+    is_prime[:2] = False
+    for p in range(2, nmax + 1):
+        if is_prime[p]:
+            mu[p::p] *= -1
+            p2 = p * p
+            if p2 <= nmax:
+                is_prime[p2::p] = False
+                mu[p2::p2] = 0
+    return mu
+
+
+def c_M_coeff(N, X, mu):
+    """Exact truncated Mobius coefficient c_M(N; X) = sum_{d | N, d < X} mu(d)."""
+    s = 0
+    # Enumerate divisors of N
+    r = int(math.isqrt(N))
+    for d in range(1, r + 1):
+        if N % d == 0:
+            if d < X:
+                s += int(mu[d])
+            q = N // d
+            if q != d and q < X:
+                s += int(mu[q])
+    return s
+
+
+def verify_theorem3_explicit_cM():
+    """Direct pointwise evaluation of Theorem 3's explicit c_M(N; X) formula at u < -L."""
+    print("\n=== DIRECT THEOREM 3 EVALUATION (explicit c_M(N; X) = sum_{d|N, d<X} mu(d)) ===")
+    N_grid = 1 << 18
+    U_grid = 24.0
+    du = 2.0 * U_grid / N_grid
+    u = np.linspace(-U_grid, U_grid, N_grid, endpoint=False)
+    r_grid = 2.0 * np.pi * np.fft.fftfreq(N_grid, d=du)
+
+    test_cases = [
+        ("M=2 pn6 a=0.467", 2, 3, 0.467, V.f_pn6, [-0.80, -1.60, -2.50, -3.40]),
+        ("M=3 pn6 a=0.684", 3, 5, 0.684, V.f_pn6, [-1.00, -1.90, -2.90]),
+        ("M=5 pn6 a=0.850", 5, 7, 0.850, V.f_pn6, [-1.20, -2.20, -3.10]),
+    ]
+    v_cut = 8.0
+    N_lim = int(math.exp(v_cut + 3.5)) + 10
+    mu = mobius_sieve(N_lim)
+
+    for label, M, p_next, a, func, u_pts in test_cases:
+        L = a
+        L1 = math.log(p_next) - L
+        f = func(u, a)
+        psi, _ = V.compute_JM(f, M, r_grid, du)
+        ns = rough_ints(M, N_lim)
+
+        max_rel = 0.0
+        nontriv_counts = set()
+        for u0 in u_pts:
+            assert u0 < -L
+            X = p_next * math.exp(-L - u0)
+            # First sum: sum_{d >= 1, gcd(d, P_M) = 1} mu(d) d^{-1/2} f(-u0 - log d)
+            # Nonzero only when -L <= -u0 - log d <= L <=> exp(-u0 - L) <= d <= exp(-u0 + L)
+            d_lo = max(1, int(math.floor(math.exp(-u0 - L))))
+            d_hi = int(math.ceil(math.exp(-u0 + L)))
+            d_slice = ns[(ns >= d_lo) & (ns <= d_hi)]
+            first_sum = 0.0
+            for d in d_slice:
+                if mu[d] != 0:
+                    first_sum += int(mu[d]) * (float(d) ** -0.5) * float(func(np.array([-u0 - math.log(d)]), a)[0])
+
+            # Second sum: sum_{N >= X, gcd(N, P_M) = 1} c_M(N; X) N^{-1/2} psi(u0 + log N)
+            N_max_u = int(math.exp(v_cut - u0))
+            N_slice = ns[(ns >= X) & (ns <= N_max_u)]
+            second_sum = 0.0
+            for Nval in N_slice:
+                c = c_M_coeff(int(Nval), X, mu)
+                if c != 0:
+                    if c < 0 or abs(c) > 1:
+                        nontriv_counts.add(c)
+                    val_psi = float(np.interp(u0 + math.log(Nval), u, psi))
+                    second_sum += c * (float(Nval) ** -0.5) * val_psi
+                else:
+                    nontriv_counts.add(0)
+
+            lhs = float(np.interp(u0, u, psi))
+            rhs = first_sum - second_sum
+            rel = abs(lhs - rhs) / max(abs(lhs), 1e-12)
+            max_rel = max(max_rel, rel)
+            print(
+                f"  {label:16s} u={u0:6.2f} X={X:7.2f} | "
+                f"psi(u)={lhs:+.6e} rhs={rhs:+.6e} (core={first_sum:+.4e}, tail={second_sum:+.4e}) | rel={rel:.3e}"
+            )
+            assert rel < 1e-3, f"Theorem 3 mismatch at {label} u={u0}: rel={rel}"
+        print(f"  [PASS] {label}: max_rel={max_rel:.3e}, non-1 c_M values exercised={sorted(nontriv_counts)}")
+
+
 def main():
     print("=== IN-REGIME VERIFICATION (Theorems 1, 2, 3) ===")
     cases = [
@@ -244,6 +345,8 @@ def main():
     ]
     for c in cases:
         run_in_regime_case(*c)
+
+    verify_theorem3_explicit_cM()
 
     print("\n=== FALSIFIERS ===")
     run_beurling_falsifier()
