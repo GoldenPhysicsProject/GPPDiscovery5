@@ -1,0 +1,30 @@
+=== 1. POINTWISE SPECTRAL IDENTITY & r = 0 ASYMPTOTIC SIGNS ===
+M=0: max|lhs-rhs|=2.93e-08 | r=0: zeta_M(1/2)=-1.460355, zeta_M'(1/2)=-3.922646, W_ov(0)=+7.845292 (>0), W_diag(0)=-19.302200 (<0), W_tot(0)=-11.456908 (<0)
+M=2: max|lhs-rhs|=4.13e-08 | r=0: zeta_M(1/2)=-0.427728, zeta_M'(1/2)=-1.864679, W_ov(0)=+3.729357 (>0), W_diag(0)=-5.324508 (<0), W_tot(0)=-1.595150 (<0)
+M=3: max|lhs-rhs|=7.62e-08 | r=0: zeta_M(1/2)=-0.180779, zeta_M'(1/2)=-1.059407, W_ov(0)=+2.118814 (>0), W_diag(0)=-2.501851 (<0), W_tot(0)=-0.383037 (<0)
+M=5: max|lhs-rhs|=6.75e-08 | r=0: zeta_M(1/2)=-0.099932, zeta_M'(1/2)=-0.715744, W_ov(0)=+1.431488 (>0), W_diag(0)=-1.574539 (<0), W_tot(0)=-0.143052 (<0)
+
+=== 2. REGIME II (0.5 log q_M < L <= log q_M): EXACT POSITION-SPACE WITNESSES WITH diag > 0 AND W_M < 0 ===
+M=3, L=0.70*log(5) (L1=+0.4828 > 0): ov_pos=-0.311032 (spec=-0.311032, diff=1.47e-12) | diag_pos=+0.453582 (spec=+0.453582, diff=9.67e-10) | W_pos=+0.142550 | Q_min=-0.331028
+M=3, L=0.80*log(5) (L1=+0.3219 > 0): ov_pos=-0.517184 (spec=-0.517184, diff=1.20e-11) | diag_pos=+0.535267 (spec=+0.535267, diff=1.81e-10) | W_pos=+0.018083 | Q_min=-0.548608
+M=5, L=0.70*log(7) (L1=+0.5838 > 0): ov_pos=-0.414653 (spec=-0.414653, diff=7.82e-12) | diag_pos=+0.346082 (spec=+0.346082, diff=1.86e-10) | W_pos=-0.068571 | Q_min=-0.514908
+M=5, L=0.80*log(7) (L1=+0.3892 > 0): ov_pos=-0.524847 (spec=-0.524847, diff=1.74e-11) | diag_pos=+0.405009 (spec=+0.405009, diff=1.10e-10) | W_pos=-0.119838 | Q_min=-0.813169
+
+=== 3. REGIME III (L > log q_M): EXPLICIT PACKET f_L = (-d^2/dt^2 + 1/4)(1-(t/L)^2)^6 WITH diag < 0 AND W_M < 0 ===
+M=0, L=4.0 (L1=-3.31): ov_pos=-0.607876, diag_pos=-0.857695, W_pos=-1.465571
+M=0, L=6.0 (L1=-5.31): ov_pos=+0.294651, diag_pos=-3.793633, W_pos=-3.498981
+M=2, L=6.0 (L1=-4.90): ov_pos=-0.046059, diag_pos=-0.771148, W_pos=-0.817208
+M=3, L=6.0 (L1=-4.39): ov_pos=-0.389870, diag_pos=-0.008770, W_pos=-0.398640
+M=5, L=6.0 (L1=-4.05): ov_pos=-0.720780, diag_pos=+0.409682, W_pos=-0.311098
+
+=== 4. TRUNCATED MOBIUS-INVERTED f_X DIAGNOSTIC (M=3, q_3=5, 2L=0.90 log 5) ===
+Target unweighted Q_lag^(3)(f) = +0.07546093
+X=  1 (terms= 1): ov=+0.00000000, diag=+0.66971515, W_M(f_X)=+0.66971515
+X=  5 (terms= 2): ov=-0.30073798, diag=+0.80262882, W_M(f_X)=+0.50189083
+X=  7 (terms= 3): ov=-0.34054930, diag=+0.77218073, W_M(f_X)=+0.43163144
+X= 11 (terms= 4): ov=-0.54722140, diag=+0.82169445, W_M(f_X)=+0.27447305
+X= 25 (terms= 9): ov=-0.74235900, diag=+0.88544145, W_M(f_X)=+0.14308245
+X= 50 (terms=17): ov=-0.83326226, diag=+0.99549514, W_M(f_X)=+0.16223288
+X=100 (terms=33): ov=-0.77064793, diag=+0.99165318, W_M(f_X)=+0.22100525
+
+ALL SPECTRAL DECOMPOSITION, SUPER-THRESHOLD FALSIFIER, AND MOBIUS-INVERSION CHECKS PASSED.

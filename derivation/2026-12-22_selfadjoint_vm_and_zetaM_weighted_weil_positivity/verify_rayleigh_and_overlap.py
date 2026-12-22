@@ -70,7 +70,7 @@ def tau_M(r, M):
     return out
 
 
-print("=== 1. RAYLEIGH-MINIMIZER DIAGNOSTIC ON D \cap C_c^4([-L, L]), 2L = 0.90 log q_M ===")
+print(r"=== 1. RAYLEIGH-MINIMIZER DIAGNOSTIC ON D \cap C_c^4([-L, L]), 2L = 0.90 log q_M ===")
 rs = np.linspace(-80.0, 80.0, 12001)
 for M in [0, 2, 3, 5]:
     q_M = int(PRIMES[PRIMES > M][0])
@@ -88,12 +88,24 @@ for M in [0, 2, 3, 5]:
     evals_G, evecs_G = eigh(G)
     B_orth = (evecs_G * (evals_G ** -0.5)[None, :]).T @ B
 
-    Fhat = TRAPZ(B_orth[:, None, :] * np.exp(1j * np.outer(rs, ts))[None, :, :], ts, axis=2)
+    dt = ts[1] - ts[0]
+    tw = np.full(len(ts), dt)
+    tw[0] *= 0.5
+    tw[-1] *= 0.5
+    Fhat = np.zeros((B_orth.shape[0], len(rs)), dtype=np.complex128)
+    for i0 in range(0, len(rs), 1000):
+        i1 = min(i0 + 1000, len(rs))
+        Fhat[:, i0:i1] = (B_orth * tw[None, :]) @ np.exp(1j * np.outer(rs[i0:i1], ts)).T
     tm = tau_M(rs, M)
     zm2 = np.abs(zeta_M_crit(rs, M)) ** 2
-    Q_mat = np.real(TRAPZ((Fhat.conj()[:, None, :] * Fhat[None, :, :]) * tm[None, None, :], rs, axis=2) / (2.0 * np.pi))
-    W_mat = np.real(TRAPZ((Fhat.conj()[:, None, :] * Fhat[None, :, :]) * (zm2 * tm)[None, None, :], rs, axis=2) / (2.0 * np.pi))
-    Z_mat = np.real(TRAPZ((Fhat.conj()[:, None, :] * Fhat[None, :, :]) * zm2[None, None, :], rs, axis=2) / (2.0 * np.pi))
+    dr = rs[1] - rs[0]
+    rw = np.full(len(rs), dr)
+    rw[0] *= 0.5
+    rw[-1] *= 0.5
+    wc = rw / (2.0 * np.pi)
+    Q_mat = np.real((Fhat.conj() * (tm * wc)[None, :]) @ Fhat.T)
+    W_mat = np.real((Fhat.conj() * (zm2 * tm * wc)[None, :]) @ Fhat.T)
+    Z_mat = np.real((Fhat.conj() * (zm2 * wc)[None, :]) @ Fhat.T)
 
     q_vals, q_vecs = eigh(Q_mat)
     w_vals, _ = eigh(W_mat)
