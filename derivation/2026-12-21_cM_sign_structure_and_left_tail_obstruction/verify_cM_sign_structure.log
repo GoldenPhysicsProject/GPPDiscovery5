@@ -1,0 +1,33 @@
+=== 1. Theorem 1: Radical Collapse, Vanishing Zone, Palindromic Symmetry & Mellin/Von Mangoldt Moments ===
+  Radical collapse (1910 cases): max_err=0, vanishing_on_(rad,N]_max_err=0
+  Squarefree palindromic symmetry (1092 cases): max_err=0
+  Mellin transform (N<=300, 3 complex s): max_err=1.100e-14
+  Log-moments 0..w-1 (578 cases): max_err=2.531e-14, von_Mangoldt_j0_max_err=1.776e-15
+
+=== 2. Theorem 2: Left-Dead-Zone Formula & Fixed-Cutoff Mobius Operator Identity ===
+  Left-dead-zone c_M = 1 - #{p|N: p<X} (13076 cases): max_err=0
+  Fixed-cutoff M_M^(Y)(I+R_M)=I+E_M^(Y) (3073 cases): max_err=0
+  Divisor-truncation c_M(N; N e^{-y}) (3000 cases): max_err=0
+
+=== 3. Theorem 3: Separate-Term Blowup vs Joint Cancellation on In-Regime Witnesses ===
+  M2_pn6   (M=2, L=0.500, L1=0.599): max|A|_ldz=0.0e+00 | ||psi_-||^2=    81.478, ||A||^2=   1183.405, ||B||^2=   1039.810 (ratio=0.03665) | U(psi_-)=   -126.688, U(A)=    -5195.712, U(B)=    -4946.054 (ratio=0.01249)
+    [M2_pn6 v-scaling of separate-term divergence vs convergent psi_-]:
+      v=2.0: ||psi_-||^2=  60.833, ||A||^2=  276.165, ||B||^2=  179.207 | U(psi_-)=  -66.392, U(A)=  -344.101, U(B)=  -231.250
+      v=4.0: ||psi_-||^2=  78.844, ||A||^2=  575.731, ||B||^2=  432.860 | U(psi_-)= -113.655, U(A)= -1230.633, U(B)=  -991.816
+      v=6.0: ||psi_-||^2=  81.147, ||A||^2=  811.873, ||B||^2=  671.675 | U(psi_-)= -124.424, U(A)= -2414.063, U(B)= -2186.749
+      v=8.0: ||psi_-||^2=  81.448, ||A||^2= 1060.799, ||B||^2=  917.616 | U(psi_-)= -126.435, U(A)= -4152.212, U(B)= -3906.571
+      v=9.0: ||psi_-||^2=  81.478, ||A||^2= 1183.405, ||B||^2= 1039.810 | U(psi_-)= -126.688, U(A)= -5195.712, U(B)= -4946.054
+  M2_cos60 (M=2, L=0.467, L1=0.632): max|A|_ldz=0.0e+00 | ||psi_-||^2= 39164.168, ||A||^2=5833037.278, ||B||^2=5859623.206 (ratio=0.00335) | U(psi_-)= -54467.497, U(A)=-29264027.503, U(B)=-29257536.271 (ratio=0.00093)
+  M3_pn6   (M=3, L=0.750, L1=0.859): max|A|_ldz=0.0e+00 | ||psi_-||^2=    21.240, ||A||^2=     30.591, ||B||^2=      1.205 (ratio=0.66800) | U(psi_-)=    -44.424, U(A)=      -64.649, U(B)=       -3.013 (ratio=0.65655)
+  M3_cos30 (M=3, L=0.684, L1=0.925): max|A|_ldz=0.0e+00 | ||psi_-||^2=  7325.194, ||A||^2= 302142.715, ||B||^2= 304359.799 (ratio=0.01208) | U(psi_-)= -11658.939, U(A)= -1466049.646, U(B)= -1469510.624 (ratio=0.00397)
+  M3_mixed (M=3, L=0.750, L1=0.859): max|A|_ldz=0.0e+00 | ||psi_-||^2=    21.909, ||A||^2=     31.537, ||B||^2=      1.556 (ratio=0.66205) | U(psi_-)=    -46.388, U(A)=      -68.604, U(B)=       -4.657 (ratio=0.63318)
+  M5_pn6   (M=5, L=0.850, L1=1.096): max|A|_ldz=0.0e+00 | ||psi_-||^2=     8.119, ||A||^2=      9.156, ||B||^2=      0.866 (ratio=0.81010) | U(psi_-)=    -18.971, U(A)=      -24.277, U(B)=       -4.076 (ratio=0.66908)
+
+=== 4. Prime-Power (omega=1) vs Composite (omega>=2) Split of B_M psi^(>) (M=2, pn6) ===
+  rec_err=1.338e-06, ||B_tot||=78.86084, ||B_pp||=43.37740, ||B_comp||=46.99942, comp/pp=1.0835
+
+=== 5. Support-Separated Beurling Falsifier on Left Dead Zone (-L1, -L) ===
+  Real primes (M=3, a=0.75) left-dead-zone lock psi_- == -B_3 psi^(>): rel_err=9.462e-07
+  Beurling B={3x6} with R_3 left-dead-zone lock:                      rel_err=9.180e-01 (FAILS O(1))
+
+ALL CHECKS PASSED.
