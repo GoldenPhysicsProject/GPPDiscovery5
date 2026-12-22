@@ -1,0 +1,6 @@
+[PASS] Theorem 1 (M_tau (tau=0.73)): sewing+CPT exact (<1e-13); untwisted product defect |err(1,1)|=0.969360, |err(1,2)|=0.583373
+[PASS] Theorem 1 (F_theta (non-real)): sewing+CPT exact (<1e-13); untwisted product defect |err(1,1)|=0.778837, |err(1,2)|=0.723231
+[PASS] Theorem 1 (M_tau at prime-2 lattice (tau=pi/log 2)): sewing+CPT exact (<1e-13); untwisted product defect |err(1,1)|=0.000000, |err(1,2)|=1.929177
+[PASS] Theorem 2: untwisted product, concrete shift S, concrete su(1,1) L_{-1}, and J_{u_bar,v} all match (<1e-13)
+[PASS] Theorem 3: J_{-1,v} commutes with ALL 10 odd primes tested; p=2 breaks u=-1 (|diff|=2.000); p=2 allows tau=pi/log 2 where |3^(2i*tau)-1|=1.929177
+ALL CHECKS PASSED.
