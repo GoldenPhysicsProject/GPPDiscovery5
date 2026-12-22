@@ -29,6 +29,8 @@ import os
 import sys
 import numpy as np
 
+_trapz = getattr(np, "trapezoid", None) or getattr(np, "trapz")
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 RIESZ_DIR = os.path.normpath(
     os.path.join(SCRIPT_DIR, "..", "2026-12-21_riesz_mobius_von_mangoldt_left_tail")
@@ -43,6 +45,17 @@ import verify_full_window_renormalized_balance as fw
 
 vlb = rv.vlb
 V = rv.V
+
+
+def exact_integral_interval(arr, u_grid, a_lo, b_hi):
+    du_g = u_grid[1] - u_grid[0]
+    i_lo = int(math.ceil((a_lo - u_grid[0]) / du_g))
+    i_hi = int(math.floor((b_hi - u_grid[0]) / du_g))
+    pts_x = np.concatenate(([a_lo], u_grid[i_lo : i_hi + 1], [b_hi]))
+    f_lo = float(np.interp(a_lo, u_grid, arr))
+    f_hi = float(np.interp(b_hi, u_grid, arr))
+    pts_y = np.concatenate(([f_lo], arr[i_lo : i_hi + 1], [f_hi]))
+    return float(_trapz(pts_y, pts_x))
 
 
 def sieve_von_mangoldt(Nmax, ps):
@@ -74,7 +87,7 @@ def exact_P_Lam_ren_segment(psi, interp, C_L1, L1, log_qs, wts, u_min, b_u, n_gr
     ug = np.linspace(u_min, b_u, n_grid)
     h = ug[1] - ug[0]
     pg = interp(psi, ug)
-    ct_val = -C_L1 * float(np.trapezoid(pg * np.exp(-0.5 * ug), ug))
+    ct_val = -C_L1 * float(_trapz(pg * np.exp(-0.5 * ug), ug))
 
     tw = np.full(n_grid, h)
     tw[0] = 0.5 * h
@@ -143,8 +156,7 @@ def main():
     ps = V.primes_up_to(M)
     f_vals = V.f_pn6(u, a)
     psi = vlb.compute_JM_beurling(f_vals, ps, r_grid, du)
-    m_c = (u >= L1) & (u <= 24.0)
-    C_L1 = -float(np.sum(np.exp(0.5 * u[m_c]) * psi[m_c]) * du)
+    C_L1 = -exact_integral_interval(np.exp(0.5 * u) * psi, u, L1, 24.0)
 
     vm = 11.0
     mg = (u >= L1) & (u <= vm)
@@ -201,8 +213,7 @@ def main():
         psm = V.primes_up_to(Mm)
         fm = V.f_pn6(u, aa)
         psim = vlb.compute_JM_beurling(fm, psm, r_grid, du)
-        mc = (u >= L1m) & (u <= 24.0)
-        C_L1m = -float(np.sum(np.exp(0.5 * u[mc]) * psim[mc]) * du)
+        C_L1m = -exact_integral_interval(np.exp(0.5 * u) * psim, u, L1m, 24.0)
 
         mg = (u >= L1m) & (u <= vm)
         ug = u[mg]
@@ -222,7 +233,7 @@ def main():
         h_m = 2.0 * psim[mg] - JRf_m
         tcay_m = float(np.sum(JRlog_m * h_m) * du)
 
-        C_h = float(np.sum(np.exp(0.5 * ug) * h_m) * du)
+        C_h = exact_integral_interval(np.exp(0.5 * u) * (2.0 * psim - np.interp(u, ug, JRf_m, left=0.0, right=0.0)), u, L1m, vm)
         err_Ch = abs(C_h + 2.0 * C_L1m) / max(abs(2.0 * C_L1m), 1e-12)
         m_jf = (u >= -Lm) & (u <= Lm)
         jf_pnt = C_h * float(np.sum(fm[m_jf] * np.exp(0.5 * u[m_jf])) * du)

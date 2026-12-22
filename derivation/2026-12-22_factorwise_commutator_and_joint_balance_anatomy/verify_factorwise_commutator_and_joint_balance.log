@@ -1,0 +1,20 @@
+=== THEOREM 1: AXIOM IIIb COMMUTATOR IDENTITY Q_lag^(hi) - Q_lag^(lo) = -W_p(f) ===
+  pn6 L=0.30 (2L<log2)       | Q0=+2346.5786 Q2=+2346.5786 Q3=+2346.5786 Q5=+2346.5786 | rel_err: p=2:2.70e-10, p=3:8.82e-11, p=5:2.28e-09
+  pn6 L=0.50 (log2<2L<log3)  | Q0= +241.3146 Q2= +215.8942 Q3= +215.8942 Q5= +215.8942 | rel_err: p=2:1.26e-05, p=3:3.90e-11, p=5:3.67e-09
+  pn6 L=0.75 (log3<2L<log5)  | Q0=   +8.2884 Q2=   +4.6345 Q3=   +0.0498 Q5=   +0.0498 | rel_err: p=2:5.62e-05, p=3:1.45e-06, p=5:7.69e-09
+
+=== THEOREM 2A: FACTORWISE TWISTS ON M=3 pn6 (L=0.75, u_min=-13.0) ===
+  Untwisted (B=1)              | Q_lag=  +0.0498 | T_K= +0.2296 | T_cay+P_Lam^r=  -0.0120 | JOINT=  +0.2176 | rest=  -0.1679
+  Compensating (B_2^-1, B_2)   | Q_lag=  +0.0498 | T_K= +0.2296 | T_cay+P_Lam^r=  -0.0120 | JOINT=  +0.2176 | rest=  -0.1679
+  p-adic twist B_2 (+0.3)      | Q_lag=+109.7498 | T_K=+182.7173 | T_cay+P_Lam^r=-109.1369 | JOINT= +73.5803 | rest= +36.1695
+  p-adic twist B_2^-1          | Q_lag=-109.6503 | T_K=+97.2292 | T_cay+P_Lam^r=-112.4650 | JOINT= -15.2359 | rest= -94.4145
+  Archimedean twist B_+0.7     | Q_lag=  -6.2855 | T_K= +2.2830 | T_cay+P_Lam^r=  -1.9388 | JOINT=  +0.3442 | rest=  -6.6297
+  Archimedean twist B_-0.7     | Q_lag=  +6.3850 | T_K= +2.8415 | T_cay+P_Lam^r=  -2.8643 | JOINT=  -0.0228 | rest=  +6.4078
+  |JOINT(untwisted) - JOINT(compensating)| = 5.15e-11
+
+=== THEOREM 2B: STEPPING M=2 -> 3 -> 5 ON SAME f (L=0.50, 2L<log3 => W_3=W_5=0) ===
+  M=2 pn6 (L=0.50)             | Q_lag=+215.8942 | T_K= +2.3198 | T_cay+P_Lam^r=+223.0260 | JOINT=+225.3458 | rest=  -9.4515
+  M=3 pn6 (L=0.50)             | Q_lag=+215.8942 | T_K= +2.2324 | T_cay+P_Lam^r=+217.2901 | JOINT=+219.5225 | rest=  -3.6283
+  M=5 pn6 (L=0.50)             | Q_lag=+215.8942 | T_K=+11.5607 | T_cay+P_Lam^r=+225.2697 | JOINT=+236.8304 | rest= -20.9361
+
+ALL CHECKS PASSED in 3.23s.

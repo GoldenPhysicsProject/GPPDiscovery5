@@ -35,6 +35,8 @@ import sys
 import time
 import numpy as np
 
+_trapz = getattr(np, "trapezoid", None) or getattr(np, "trapz")
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, ".."))
 sys.path.insert(0, os.path.join(BASE_DIR, "2026-12-21_riesz_mobius_von_mangoldt_left_tail"))
@@ -58,7 +60,7 @@ def exact_integral_interval(arr, u_grid, a_lo, b_hi):
     f_lo = float(np.interp(a_lo, u_grid, arr))
     f_hi = float(np.interp(b_hi, u_grid, arr))
     pts_y = np.concatenate(([f_lo], arr[i_lo : i_hi + 1], [f_hi]))
-    return float(np.trapezoid(pts_y, pts_x))
+    return float(_trapz(pts_y, pts_x))
 
 
 def pin_razor_case(label, M, a, u, r_grid, du, u_min_list):
@@ -106,11 +108,15 @@ def pin_razor_case(label, M, a, u, r_grid, du, u_min_list):
     lq_arr = lq_arr[order]
     w_arr = w_arr[order]
 
-    idx_near = np.nonzero((u >= -4.0) & (u < -L))[0]
-    idx_far = np.nonzero((u >= u_deepest) & (u < -4.0))[0][::4]
-    idx_all = np.concatenate((idx_far, idx_near))
-    u_sub = u[idx_all]
-    psi_sub = psi[idx_all]
+    # Jump-free O(h^2) quadrature on a uniform grid [u_deepest, -L] with exact fractional-bin
+    # endpoint corrections at the right jump u = L1 - log q (S_cross) and left/right jump u = -L - log q (S_cross / S_mm).
+    h = du * 4.0  # uniform step ~ 0.00390625
+    n_grid = int(round((-L - u_deepest) / h)) + 1
+    u_sub = np.linspace(u_deepest, -L, n_grid)
+    h = u_sub[1] - u_sub[0]
+    psi_sub = np.interp(u_sub, u, psi)
+    psi_L1 = float(np.interp(L1, u, psi))
+    psi_mL = float(np.interp(-L, u, psi))
 
     icross = np.empty_like(u_sub)
     imm = np.empty_like(u_sub)
@@ -118,7 +124,7 @@ def pin_razor_case(label, M, a, u, r_grid, du, u_min_list):
     inv_du = 1.0 / du
     for k, uv in enumerate(u_sub):
         j_a = int(np.searchsorted(lq_arr, -L - uv, side="left"))
-        j_b = int(np.searchsorted(lq_arr, L1 - uv, side="left"))
+        j_b = int(np.searchsorted(lq_arr, L1 - uv, side="right"))
         if j_b > j_a:
             pos = (uv + lq_arr[j_a:j_b] - u0) * inv_du
             i0 = pos.astype(np.int64)
@@ -139,18 +145,55 @@ def pin_razor_case(label, M, a, u, r_grid, du, u_min_list):
             lam_m = 0.0
         imm[k] = psi_sub[k] * (lam_m - C_mL * math.exp(-0.5 * uv))
 
+    # Precompute exact fractional-bin jump corrections per interval [u_sub[k], u_sub[k+1]]
+    corr_cross_bin = np.zeros(n_grid - 1, dtype=np.float64)
+    corr_mm_bin = np.zeros(n_grid - 1, dtype=np.float64)
+
+    # 1) Right jumps of S_cross at u_j = L1 - lq in (u_deepest, -L)
+    uj_R = L1 - lq_arr
+    mR = (uj_R > u_deepest) & (uj_R < -L)
+    if np.any(mR):
+        uj = uj_R[mR]
+        lq_j = lq_arr[mR]
+        wt_j = w_arr[mR]
+        k_idx = np.clip(np.floor((uj - u_deepest) / h).astype(np.int64), 0, n_grid - 2)
+        delta = uj - u_sub[k_idx]
+        g_uk = psi_sub[k_idx] * np.interp(u_sub[k_idx] + lq_j, u, psi)
+        g_uj = np.interp(uj, u, psi) * psi_L1
+        c_val = wt_j * ((0.5 * delta - 0.5 * h) * g_uk + 0.5 * delta * g_uj)
+        np.add.at(corr_cross_bin, k_idx, c_val)
+
+    # 2) Jump at u_j = -L - lq in (u_deepest, -L): right jump of S_mm, left jump of S_cross
+    uj_M = -L - lq_arr
+    mM = (uj_M > u_deepest) & (uj_M < -L)
+    if np.any(mM):
+        uj = uj_M[mM]
+        lq_j = lq_arr[mM]
+        wt_j = w_arr[mM]
+        k_idx = np.clip(np.floor((uj - u_deepest) / h).astype(np.int64), 0, n_grid - 2)
+        delta = uj - u_sub[k_idx]
+        g_uk = psi_sub[k_idx] * np.interp(u_sub[k_idx] + lq_j, u, psi)
+        g_uk1 = psi_sub[k_idx + 1] * np.interp(u_sub[k_idx + 1] + lq_j, u, psi)
+        g_uj = np.interp(uj, u, psi) * psi_mL
+        # S_mm is active on [u_k, u_j] (right jump -> included at u_k, excluded at u_{k+1})
+        c_mm = wt_j * ((0.5 * delta - 0.5 * h) * g_uk + 0.5 * delta * g_uj)
+        # S_cross is active on [u_j, u_{k+1}] (left jump -> excluded at u_k, included at u_{k+1})
+        c_cr = wt_j * ((-0.5 * delta) * g_uk1 + 0.5 * (h - delta) * g_uj)
+        np.add.at(corr_mm_bin, k_idx, c_mm)
+        np.add.at(corr_cross_bin, k_idx, c_cr)
+
     print(f"\n=== THEOREM 1: {label} (M={M}, L={L}, L1={L1:.6f}) ===")
     print(f"  C_mid={C_mid:+.8f}, C_-L={C_mL:+.8f}, |C_mid+C_-L+C_>|={sum_err:.2e}")
-    print(f"  IBP tail constants: K_cross={K_cross:.4f}, K_--={K_mm:.4f}, C_psi={env_ratio:.4f}")
+    print(f"  IBP tail constants (quadrature/empirical): K_cross={K_cross:.4f}, K_--={K_mm:.4f}, C_psi={env_ratio:.4f}")
     print(f"  u_min-indep: T_cay={T_cay:+.6f}, S_mid_gt={S_mid_gt:+.6f}, S_mid_R={S_mid_R:+.6f}, S_>={S_gt:+.6f}")
     print("  u_min  | S_cross_ren | S_seam_ren  | S_mm_ren    | T_cay+P_Lam^r | d(S_cross) | d(S_mm)")
 
     rows = []
     pc, pm = None, None
     for umin in u_min_list:
-        msk = u_sub >= umin
-        sc = float(np.trapezoid(icross[msk], u_sub[msk]))
-        sm = float(np.trapezoid(imm[msk], u_sub[msk]))
+        k0 = int(round((umin - u_deepest) / h))
+        sc = float(_trapz(icross[k0:], u_sub[k0:])) + float(np.sum(corr_cross_bin[k0:]))
+        sm = float(_trapz(imm[k0:], u_sub[k0:])) + float(np.sum(corr_mm_bin[k0:]))
         ss = S_mid_gt + sc
         tot = T_cay + sc + sm
         dc = (sc - pc) if pc is not None else 0.0
@@ -159,7 +202,7 @@ def pin_razor_case(label, M, a, u, r_grid, du, u_min_list):
         rows.append((umin, sc, ss, sm, tot, dc, dm))
         pc, pm = sc, sm
 
-    assert sum_err < 1e-5
+        assert sum_err < 1e-5
     return rows, {"T_cay": T_cay, "S_mid_gt": S_mid_gt, "S_mid_R": S_mid_R, "S_gt": S_gt}
 
 
@@ -254,6 +297,7 @@ def verify_axiomatic_separation(u, r_grid, du):
         ("Untwisted (B_inf=1, B_p=1)", ones, ones, ones),
         ("p-adic twist B_2 (alpha=0.3)", ones, B2_twist, ones),
         ("Archimedean twist B_0.7", Binf_twist, ones, ones),
+        ("Compensating (B_2^-1, B_2)", np.conj(B2_twist), B2_twist, ones),
     ]
 
     for name, bi, b2, b3 in models:
@@ -280,6 +324,8 @@ def verify_axiomatic_separation(u, r_grid, du):
             assert err_IIIa < 1e-3 and err_IIIb_2 > 0.1 and err_IIIb_3 < 1e-3 and err_glob > 0.1
         elif "Archimedean" in name:
             assert err_IIIa > 0.1 and err_IIIb_2 < 1e-3 and err_IIIb_3 < 1e-3 and err_glob > 0.1
+        elif "Compensating" in name:
+            assert err_IIIa > 0.1 and err_IIIb_2 > 0.1 and err_IIIb_3 < 1e-3 and err_glob < 1e-3
 
     # Also verify Turbo correction (c): exact moment vanishing order for B_pole on M=3 (pi(3)=2)
     print("\n--- Verification of Correction (c): Moment vanishing order for B_pole on M=3 (pi(3)=2) ---")
@@ -290,8 +336,8 @@ def verify_axiomatic_separation(u, r_grid, du):
         gt = np.exp(0.5 * u[m_all]) * g[m_all]
         out = []
         for m in range(4):
-            num = abs(float(np.trapezoid((u[m_all] ** m) * gt, u[m_all])))
-            den = float(np.trapezoid(np.abs((u[m_all] ** m) * gt), u[m_all]))
+            num = abs(float(_trapz((u[m_all] ** m) * gt, u[m_all])))
+            den = float(_trapz(np.abs((u[m_all] ** m) * gt), u[m_all]))
             out.append(num / den)
         return out
 
