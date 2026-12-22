@@ -1,0 +1,14 @@
+Identity check (even, a=0.5, R=5): max_err(K_a)=1.020e-15, max_err(S_prime)=6.523e-16, max_err(S_prime^2)=7.216e-16
+Identity check (odd , a=0.5, R=5): max_err(K_a)=9.081e-16, max_err(S_prime)=8.882e-16, max_err(S_prime^2)=8.882e-16
+CERTIFY 2L=5/4 (odd ) N=80 R=100 c0=7.5e-4: PASS=True | mu_tail>=3.262601 | min_chol_pivot_lower=5.929e-02 | time=0.68s
+CERTIFY 2L=5/4 (even) N=100 R=150 c0=6e-6: PASS=True | mu_tail>=3.663078 | min_chol_pivot_lower=1.098e-02 | time=1.75s
+
+Falsifier controls at 2L = 5/4 = 1.25 (D_even, R=80 exact Neumann subspace):
+  W_inf (no primes)                   : lam_min = -5.372996e-02, exact D_even Rayleigh = -4.933272e-02
+  W_inf - W_2 (p=2 only)              : lam_min = -7.505569e-03, exact D_even Rayleigh = -7.503280e-03
+  W_inf - W_3 (p=3 only)              : lam_min = -2.758226e-01, exact D_even Rayleigh = -2.749847e-01
+  W_inf + W_2 - W_3 (p=2 sign flip)   : lam_min = -6.813648e-01, exact D_even Rayleigh = -6.799802e-01
+  W_inf - W_2 + W_3 (p=3 sign flip)   : lam_min = -3.205025e-02, exact D_even Rayleigh = -3.201107e-02
+  W_inf - W_2 - W_3 (true Q_lag^(3))  : lam_min = +1.253106e-05, exact D_even Rayleigh = +1.253106e-05
+
+ALL CHECKS PASSED in 2.51s
