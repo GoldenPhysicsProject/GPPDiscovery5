@@ -1,0 +1,41 @@
+=== 1. FRACTIONAL-ENDPOINT FFT CONVERGENCE CHECK (M=3 pn6, u_min=-10.5, N=2^18 vs 2^19) ===
+  N=2^18 (du=4.88e-04): C_L1=-0.1564404927, P_raw=-42.80726648, P_ren=-44.30072952
+  N=2^19 (du=2.44e-04): C_L1=-0.1564397469, P_raw=-42.80729245, P_ren=-44.30074844
+  |Delta P_raw| = 2.60e-05, |Delta P_ren| = 1.89e-05
+FFT CONVERGENCE PASSED.
+
+=== 2. DEEP-WINDOW PINNING (u_min = -9.5 -> -15.0, N=2^18, U_grid=64.0) ===
+  M=3 pn6 (a=0.75): Q_cay=+0.049774, T_K=+0.229784, T_mid=+0.012707, T_cay=+44.308991, C_L1=-0.15644049 (|L-R|=1.1e-06)
+    u_min=  -9.5 | T_tail=-0.053083 | P_Lam_ren=  -44.276216 | T_cay+P_Lam_ren=  +0.032775 | P_Lam_raw=  -43.499039
+    u_min= -10.5 | T_tail=-0.025346 | P_Lam_ren=  -44.300730 | T_cay+P_Lam_ren=  +0.008262 | P_Lam_raw=  -42.807266
+    u_min= -11.5 | T_tail=-0.007415 | P_Lam_ren=  -44.319193 | T_cay+P_Lam_ren=  -0.010202 | P_Lam_raw=  -42.366180
+    u_min= -12.5 | T_tail=-0.004059 | P_Lam_ren=  -44.322565 | T_cay+P_Lam_ren=  -0.013573 | P_Lam_raw=  -41.592683
+    u_min= -13.5 | T_tail=-0.001234 | P_Lam_ren=  -44.325431 | T_cay+P_Lam_ren=  -0.016440 | P_Lam_raw=  -40.866733
+    u_min= -14.5 | T_tail=-0.000616 | P_Lam_ren=  -44.325303 | T_cay+P_Lam_ren=  -0.016312 | P_Lam_raw=  -40.189557
+    u_min= -15.0 | T_tail=-0.000492 | P_Lam_ren=  -44.325826 | T_cay+P_Lam_ren=  -0.016834 | P_Lam_raw=  -40.256075
+  M=3 pn6 (a=0.72): Q_cay=+0.274870, T_K=+0.299479, T_mid=+0.058882, T_cay=+49.461151, C_L1=-0.12504210 (|L-R|=1.7e-07)
+    u_min=  -9.5 | T_tail=-0.057472 | P_Lam_ren=  -49.242396 | T_cay+P_Lam_ren=  +0.218755 | P_Lam_raw=  -48.664634
+    u_min= -10.5 | T_tail=-0.028128 | P_Lam_ren=  -49.267015 | T_cay+P_Lam_ren=  +0.194135 | P_Lam_raw=  -48.114043
+    u_min= -11.5 | T_tail=-0.007680 | P_Lam_ren=  -49.289740 | T_cay+P_Lam_ren=  +0.171410 | P_Lam_raw=  -47.809538
+    u_min= -12.5 | T_tail=-0.004474 | P_Lam_ren=  -49.292543 | T_cay+P_Lam_ren=  +0.168607 | P_Lam_raw=  -47.199277
+    u_min= -13.5 | T_tail=-0.001352 | P_Lam_ren=  -49.295815 | T_cay+P_Lam_ren=  +0.165336 | P_Lam_raw=  -46.637651
+    u_min= -14.5 | T_tail=-0.000664 | P_Lam_ren=  -49.295308 | T_cay+P_Lam_ren=  +0.165842 | P_Lam_raw=  -46.111347
+    u_min= -15.0 | T_tail=-0.000539 | P_Lam_ren=  -49.296075 | T_cay+P_Lam_ren=  +0.165076 | P_Lam_raw=  -46.190601
+  M=3 pn6 (a=0.78): Q_cay=+0.229942, T_K=+0.166050, T_mid=-0.010291, T_cay=+40.114348, C_L1=-0.15638014 (|L-R|=4.1e-07)
+    u_min=  -9.5 | T_tail=-0.049383 | P_Lam_ren=  -39.859495 | T_cay+P_Lam_ren=  +0.254853 | P_Lam_raw=  -39.025760
+    u_min= -10.5 | T_tail=-0.023028 | P_Lam_ren=  -39.882980 | T_cay+P_Lam_ren=  +0.231367 | P_Lam_raw=  -38.336928
+    u_min= -11.5 | T_tail=-0.007218 | P_Lam_ren=  -39.898435 | T_cay+P_Lam_ren=  +0.215912 | P_Lam_raw=  -37.845174
+    u_min= -12.5 | T_tail=-0.003738 | P_Lam_ren=  -39.901969 | T_cay+P_Lam_ren=  +0.212379 | P_Lam_raw=  -37.062495
+    u_min= -13.5 | T_tail=-0.001169 | P_Lam_ren=  -39.904546 | T_cay+P_Lam_ren=  +0.209802 | P_Lam_raw=  -36.314667
+    u_min= -14.5 | T_tail=-0.000601 | P_Lam_ren=  -39.904646 | T_cay+P_Lam_ren=  +0.209702 | P_Lam_raw=  -35.616760
+    u_min= -15.0 | T_tail=-0.000481 | P_Lam_ren=  -39.904977 | T_cay+P_Lam_ren=  +0.209370 | P_Lam_raw=  -35.649852
+  M=5 pn6 (a=0.90): Q_cay=+0.208300, T_K=+0.210365, T_mid=+0.016972, T_cay=+15.545115, C_L1=+0.10970200 (|L-R|=4.5e-07)
+    u_min=  -9.5 | T_tail=-0.072509 | P_Lam_ren=  -14.660888 | T_cay+P_Lam_ren=  +0.884227 | P_Lam_raw=  -15.224682
+    u_min= -10.5 | T_tail=-0.037309 | P_Lam_ren=  -14.688622 | T_cay+P_Lam_ren=  +0.856493 | P_Lam_raw=  -15.923225
+    u_min= -11.5 | T_tail=-0.015896 | P_Lam_ren=  -14.705333 | T_cay+P_Lam_ren=  +0.839782 | P_Lam_raw=  -16.954012
+    u_min= -12.5 | T_tail=-0.011200 | P_Lam_ren=  -14.708332 | T_cay+P_Lam_ren=  +0.836783 | P_Lam_raw=  -17.712863
+    u_min= -13.5 | T_tail=-0.005666 | P_Lam_ren=  -14.712405 | T_cay+P_Lam_ren=  +0.832710 | P_Lam_raw=  -19.190693
+    u_min= -14.5 | T_tail=-0.003135 | P_Lam_ren=  -14.714316 | T_cay+P_Lam_ren=  +0.830799 | P_Lam_raw=  -20.798568
+    u_min= -15.0 | T_tail=-0.002336 | P_Lam_ren=  -14.714909 | T_cay+P_Lam_ren=  +0.830206 | P_Lam_raw=  -21.587518
+
+ALL DEEP-WINDOW PINNING & STANDALONE-FALSIFIER CHECKS PASSED.

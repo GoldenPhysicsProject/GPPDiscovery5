@@ -1,6 +1,6 @@
 ALGEBRAIC LAWS (2<=N<=400) | rad(N) strict=1.78e-15 non-strict=1.78e-15 | rad(N)+0.5=1.78e-15 | int=2.22e-16 | rad(N)-0.5 fails=399/399 [PASS]
 
-=== RIESZ-1 MOBIUS-VON MANGOLDT LEFT-TAIL IDENTITY & BLOWUP COMPARISON ===
+=== RIESZ-1 MOBIUS-VON MANGOLDT LEFT-TAIL IDENTITY & BOUNDED-WEIGHT COMPARISON ===
 M=2 pn6        | rel_id=5.24e-06 rel_pair=3.69e-11 | sharp_A/psi=  2.53x -> riesz_A1/main=  0.72x (lam/main=0.73) | P_main=+153.901 P_lam= -99.647 | P_A1= +60.496 P_B1=  -6.242
 M=2 cos w=60   | rel_id=9.85e-05 rel_pair=1.94e-06 | sharp_A/psi=  6.83x -> riesz_A1/main=  2.01x (lam/main=1.31) | P_main=+70737.786 P_lam=+4061.723 | P_A1=+1243.713 P_B1=+73555.941
 M=2 mixed      | rel_id=5.04e-06 rel_pair=4.21e-09 | sharp_A/psi=  2.51x -> riesz_A1/main=  0.74x (lam/main=0.72) | P_main=+157.082 P_lam=-100.073 | P_A1= +61.912 P_B1=  -4.903

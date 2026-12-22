@@ -268,7 +268,7 @@ def run_case(label, M, a, func, beurling_primes=None, N=1 << 16, U_grid=18.0, v_
 
 def main():
     test_ctilde1_algebraic_laws(400)
-    print("\n=== RIESZ-1 MOBIUS-VON MANGOLDT LEFT-TAIL IDENTITY & BLOWUP COMPARISON ===")
+    print("\n=== RIESZ-1 MOBIUS-VON MANGOLDT LEFT-TAIL IDENTITY & BOUNDED-WEIGHT COMPARISON ===")
     cases = [
         ("M=2 pn6", 2, 0.50, V.f_pn6, None, 1 << 18, 48.0, 10.5, -3.5),
         ("M=2 cos w=60", 2, 0.50, lambda u, a: V.f_cos_pn(u, a, 60.0), None, 1 << 18, 48.0, 10.5, -3.5),
