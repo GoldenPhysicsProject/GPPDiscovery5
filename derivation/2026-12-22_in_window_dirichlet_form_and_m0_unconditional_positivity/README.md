@@ -97,3 +97,12 @@ Command: `python3 verify_in_window_dirichlet_and_m0.py` (full log in `verify_in_
   - $M = 2, 2L = \log 3$: `W0(De) = +0.0894`, `Qe0 = -2.1473`, `Qe1 = +1.05e-03`, `Q(De) = +1.05e-03`, `Qo0 = +1.60e-02`, `Q(D+) = +1.70e-05`, `Qtw(D) = -0.0621 < 0`.
   - $M = 3, 2L = 0.95\log 5$: `W0(De) = -0.2463 < 0`, `Qe0 = -3.1204`, `Q(De) = +1.78e-10`, `Qo0 = +2.34e-08`, `Qtw(D) = -0.5807 < 0`; at $2L = 1.05\log 5$: `Q(De) = -4.34e-05`, `Qo0 = -1.16e-01`, `Q(D+) = -1.47e-01`.
   - $M = 5, 2L = 0.95\log 7$: `W0(De) = -0.4392 < 0`, `Q(De) = +1.33e-11`, `Qo0 = +1.84e-11`, `Qtw(D) = -0.8986 < 0`; at $2L = 1.05\log 7$: `Q(De) = -1.09e-03`, `Qo0 = -1.58e-01`.
+
+---
+
+## 4. Scope Clarifications (Applying Turbo `4eee81d1` / PR #11 `7940737355`)
+
+1. **Proposition 1 is conditional:** The algebraic parity split of $Q_{\mathrm{Weil}}^{(M)}$ is unconditional (`PROVED`), while conclusions (i)–(iii) hold conditionally on $Q_{\mathrm{Weil}}^{(M)} \ge 0$ on $\operatorname{Dom} \cap L^2([-L, L])$ (open for $M \ge 2$ without Alpöge; the $M = 0$ odd-sector conclusion is unconditional by Theorem 2, and $M = 2$ is now unconditional by the follow-up `2026-12-22_m2_unconditional_full_window_positivity`).
+2. **Theorem 2 precision label:** The 50-digit `mpmath` numbers in Theorem 2 are high-precision evaluations of an exact finite formula (not interval arithmetic), secure given margins $0.05$–$0.51$ vs residuals $< 10^{-40}$.
+3. **Explicit parity split for Theorem 2:** Since $\tau_0(-r) = \tau_0(r)$ is even in $r$, $\operatorname{Re}(\widehat{f_+}(r)\overline{\widehat{f_-}(r)})$ is odd in $r$ and integrates to $0$ against $\tau_0(r)$, giving $Q_{\mathrm{lag}}^{(0)}(f_+ + f_-) = Q_{\mathrm{lag}}^{(0)}(f_+) + Q_{\mathrm{lag}}^{(0)}(f_-)$.
+4. **Structural reading & subspace diagnostics:** The Beurling–Deny even/nonnegative ground-state remark is a structural reading (minimizer existence/evenness not proved here), and the $M = 3$ positive subspace minimum ($+1.78\times 10^{-10}$ at $0.95\log 5$) is an upper bound on the true infimum (diagnostic only, not a proof of $\ge 0$; the negative values past the window and $W_\infty|_{\mathcal{D}_{\mathrm{even}}} = -0.2463$ are genuine falsifiers).

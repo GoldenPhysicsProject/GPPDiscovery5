@@ -1,0 +1,9 @@
+=== M=2 Full-Window Unconditional Positivity (2L <= log 3) — 50-digit flint.arb Certification ===
+[IDENTITY CHECK] split-GL vs closed-form K_{0.5}: max_err_even=4.044e-15, max_err_odd=7.891e-16
+[IDENTITY CHECK] S_2 exact diagonalization on side modes: max_err=4.284e-15
+[ARB BALL CERTIFIED: ODD] N=100, R=(50,35), dim=85, c0=0.0125, mu_tail=2.848571 (lower), min_chol_pivot_lower=1.527914e-02, lam_min(M_P)=+0.014017, twisted_falsifier_lam_min=-0.853033, time=0.34s
+[ARB BALL CERTIFIED: EVEN] N=150, R=(80,55), dim=135, c0=0.00018, mu_tail=3.267799 (lower), min_chol_pivot_lower=3.450216e-02, lam_min(M_P)=+0.000565, twisted_falsifier_lam_min=-0.097017, time=1.18s
+    cosh tail norm ||Q_R c||_2 <= 5.765256e-06, gamma=20.0
+[ARB BALL CERTIFIED: EVEN] N=200, R=(100,70), dim=170, c0=0.00040, mu_tail=3.542717 (lower), min_chol_pivot_lower=3.467633e-02, lam_min(M_P)=+0.000729, twisted_falsifier_lam_min=-0.096193, time=2.51s
+    cosh tail norm ||Q_R c||_2 <= 4.120377e-06, gamma=20.0
+ALL CHECKS AND 50-DIGIT ARB BALL CHOLESKY CERTIFICATES PASSED (4.06s).
