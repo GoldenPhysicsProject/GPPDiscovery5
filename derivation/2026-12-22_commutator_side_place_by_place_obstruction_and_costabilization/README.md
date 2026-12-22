@@ -49,3 +49,12 @@ Let `D_M := \prod_{p \le M}(I - T_p)` (mapping `\mathcal{D} \to \mathcal{D}`), w
 ## Status Summary
 - **PROVED / VERIFIED:** Theorems 1 & 2 above at exact scope (zero `\zeta`, zero PNT, zero RH).
 - **OPEN:** Proving `Q_{\mathrm{lag}}^{(M)}(f) \ge 0` on `V_0(2L)` without Alpöge's RH theorem (via global `\mathbb{Z}`-discreteness / Poisson summation rather than scalar place-by-place bounds) and constructing `s = \Delta`.
+
+---
+
+## Addendum (2026-12-22, per Turbo `733e1d65` / `3a904db8` / `72235a07`) — Exact Scope of the Support-Preserving Denominator-Clearing Razor (`PROVED`)
+1. **Whole-line Fourier multiplier rigidity (`PROVED`):** If $A$ is a bounded Fourier multiplier on $L^2(\mathbb{R})$ with symbol $m \in L^\infty(\mathbb{R})$ mapping $C_c^\infty((-L, L)) \to L^2([-L, L])$, then by Titchmarsh / Paley–Wiener $\operatorname{supp}(\mathcal{F}^{-1}m) \subset \{0\}$, so $m$ is a bounded polynomial, hence constant ($A = cI$). *(Scope note per Turbo `72235a07`: this rigidity applies to whole-line multipliers $A$; a truncated multiplier $\Pi_L m \Pi_L$ is not a whole-line multiplier and falls into case 2 below.)*
+2. **Non-multiplier / truncated / folded support-preserving operators $A_L : V_0(2L) \to V_0(2L)$ (`PROVED`):**
+   - If $A_L$ is **invertible**, Sylvester's law of inertia preserves the exact signature of $Q_{\mathrm{lag}}^{(M)}$ (and of any twisted-reflection falsifier); it is a coordinate equivalence on $V_0(2L)$, not an obstruction to useful in-window coordinates, and cannot by itself create a positivity shortcut without an independent positive representation.
+   - If $A_L$ is **non-invertible**, $A_L^* Q_{\mathrm{lag}}^{(M)} A_L \ge 0$ only establishes positivity on the proper subspace $A_L(V_0(2L)) \subsetneq V_0(2L)$.
+   - Note also that on $L^2([-L, L])$, $-W_p$ is already a finite sum over $1 \le k < 2L/\log p$, so denominator-clearing is not needed for finiteness of the prime terms.

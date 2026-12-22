@@ -1,0 +1,43 @@
+=== 1. THEOREM 1: FINITE-INTERVAL DIRICHLET FORM & POLE-NEUTRAL MOMENT IDENTITY ===
+tau_inf(0) = -5.372183419226, r_* (tau_inf(r_*)=0) = 6.289835988837
+c_inf(L_0) = 0 at L_0 = 0.04281408 (2L_0 = 0.08562817)
+K_inf^(L)(2L) = 0 at L_ptw = 0.12058351 (2L_ptw = 0.24116702)
+  L=0.100000 (2L=0.200000): W_spec=+2.07392799, W_dir=+2.07392672, W_cf=+2.07392672, |dir-spec|=1.27e-06, |cf-dir|=1.88e-10, |mom|=0.00e+00
+  L=0.346574 (2L=0.693147): W_spec=+0.82987598, W_dir=+0.82987471, W_cf=+0.82987471, |dir-spec|=1.27e-06, |cf-dir|=5.95e-09, |mom|=3.47e-18
+  L=0.549306 (2L=1.098612): W_spec=+0.36739626, W_dir=+0.36739499, W_cf=+0.36739497, |dir-spec|=1.27e-06, |cf-dir|=1.89e-08, |mom|=1.04e-17
+  L=0.804719 (2L=1.609438): W_spec=-0.01834780, W_dir=-0.01834907, W_cf=-0.01834912, |dir-spec|=1.27e-06, |cf-dir|=4.81e-08, |mom|=1.39e-17
+
+=== 2. THEOREM 2: UNCONDITIONAL ZERO-RH LOWER BOUND ON V_0(2L) (40-DIGIT MPMATH) ===
+  2L = log 2 (full M=0 window), R=15.5:
+    tau_inf(R) = 0.902789400454885
+    J_even     = 0.441043090370511
+    J_odd      = 0.174350136039099
+    LOWER BND  = 0.461746310084374  (> 0 UNCONDITIONALLY)
+  2L = 1.00  (beyond log 2), R=10.5:
+    tau_inf(R) = 0.513119659020445
+    J_even     = 0.420955588875086
+    J_odd      = 0.160458602977723
+    LOWER BND  = 0.0921640701453599  (> 0 UNCONDITIONALLY)
+
+=== 3. W_inf CROSSOVER 2L_inf^crit & JOINT ARCHIMEDEAN-PRIME HANDOFF (M=2, 3, 5) ===
+W_inf zero-crossing on V_0(2L): 2L_inf^crit = 1.19640 (inside M=3 window (log 3, log 5) = (1.0986, 1.6094))
+  M=2, 2L=1.05: W_inf neg eigs on V_0 = 0
+    W_inf eig #0: W_inf=+0.132377, -W_p={2: -0.075971}, Q=+0.056406, even_frac=1.000
+    W_inf eig #1: W_inf=+0.430555, -W_p={2: -0.263623}, Q=+0.166932, even_frac=0.000
+  M=3, 2L=1.50: W_inf neg eigs on V_0 = 1
+    W_inf eig #0: W_inf=-0.231140, -W_p={2: 0.498185, 3: -0.239279}, Q=+0.027765, even_frac=1.000
+    W_inf eig #1: W_inf=+0.071917, -W_p={2: 0.094608, 3: -0.107723}, Q=+0.058801, even_frac=0.000
+  M=3, 2L=1.60: W_inf neg eigs on V_0 = 1
+    W_inf eig #0: W_inf=-0.297686, -W_p={2: 0.50076, 3: -0.159251}, Q=+0.043823, even_frac=1.000
+    W_inf eig #1: W_inf=+0.006839, -W_p={2: 0.279089, 3: -0.262075}, Q=+0.023853, even_frac=0.000
+  M=5, 2L=1.90: W_inf neg eigs on V_0 = 2
+    W_inf eig #0: W_inf=-0.476847, -W_p={2: 0.480859, 3: 0.234484, 5: -0.222271}, Q=+0.016225, even_frac=1.000
+    W_inf eig #1: W_inf=-0.166873, -W_p={2: 0.498996, 3: -0.425775, 5: 0.133434}, Q=+0.039782, even_frac=0.000
+
+=== 4. FALSIFIER CONTROLS: TWISTED REFLECTION, ONE-SIDED RESIDUE, UNPROJECTED L^2 ===
+  M=0, 2L=0.69: min(Q+Tw_a=-1 on V_0)=+0.534114 | min(W_inf one-sided)=+0.081726 | min(Q full L^2)=-1.274194
+  M=2, 2L=1.05: min(Q+Tw_a=-1 on V_0)=-0.041792 | min(W_inf one-sided)=-0.361328 | min(Q full L^2)=-2.071900
+  M=3, 2L=1.50: min(Q+Tw_a=-1 on V_0)=-0.090427 | min(W_inf one-sided)=-0.763835 | min(Q full L^2)=-3.079319
+  Unprojected moment identity check: LHS=+0.0830291967, 0.5*fhat(+i/2)*fhat(-i/2)=+0.0830291967, err=1.53e-16
+
+ALL ARCHIMEDEAN DIRICHLET, M=0 POSITIVITY, HANDOFF, AND FALSIFIER CHECKS PASSED.
