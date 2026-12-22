@@ -10,6 +10,8 @@ Zero zeta zeros, zero explicit formula, zero RH, zero PNT.
 Uses elementary order-4 Euler-Maclaurin summation for zeta(s) on Re(s) = 1/2.
 """
 import numpy as np
+
+TRAPZ = getattr(np, "trapezoid", getattr(np, "trapz", None))
 from scipy.special import loggamma, digamma
 from scipy.linalg import eigh
 from scipy.interpolate import CubicSpline
@@ -107,7 +109,7 @@ def make_even_pn(a, power=6):
     b0 = (1.0 - u**2) ** power
     b1 = b0 * (u**2)
     w = np.cosh(0.5 * ts)
-    c = np.trapezoid(b0 * w, ts) / np.trapezoid(b1 * w, ts)
+    c = TRAPZ(b0 * w, ts) / TRAPZ(b1 * w, ts)
 
     def f(t):
         t = np.asarray(t, dtype=np.float64)
@@ -126,7 +128,7 @@ def make_odd_pn(a, power=6):
     b0 = ((1.0 - u**2) ** power) * u
     b1 = b0 * (u**2)
     w = np.sinh(0.5 * ts)
-    c = np.trapezoid(b0 * w, ts) / np.trapezoid(b1 * w, ts)
+    c = TRAPZ(b0 * w, ts) / TRAPZ(b1 * w, ts)
 
     def f(t):
         t = np.asarray(t, dtype=np.float64)
@@ -158,7 +160,7 @@ def make_one_sided_plus(a, power=6):
     u = ts / a
     b0 = (1.0 - u**2) ** power
     b1 = b0 * u
-    c = np.trapezoid(b0 * np.exp(0.5 * ts), ts) / np.trapezoid(b1 * np.exp(0.5 * ts), ts)
+    c = TRAPZ(b0 * np.exp(0.5 * ts), ts) / TRAPZ(b1 * np.exp(0.5 * ts), ts)
 
     def f(t):
         t = np.asarray(t, dtype=np.float64)
@@ -210,7 +212,7 @@ for label, M, a, f in thm1_cases:
     # Zero e^{v/2} moment of g
     vs_m = np.linspace(-a, V_safe, 16001)
     g_m = eval_JIR(f, vs_m, a, log_ns, inv_sqrt_ns)
-    mom_g = np.trapezoid(np.exp(0.5 * vs_m) * g_m, vs_m)
+    mom_g = TRAPZ(np.exp(0.5 * vs_m) * g_m, vs_m)
 
     # FFT for psi and J_M(Uf)
     f_u = f(u_grid)
@@ -223,7 +225,7 @@ for label, M, a, f in thm1_cases:
 
     delta_M = float(np.prod([1.0 - 1.0 / p for p in PRIMES if p <= M])) if M >= 2 else 1.0
     ts_q = np.linspace(-a, a, 16001)
-    Uf_hat_p = np.trapezoid(ts_q * f(ts_q) * np.exp(0.5 * ts_q), ts_q)
+    Uf_hat_p = TRAPZ(ts_q * f(ts_q) * np.exp(0.5 * ts_q), ts_q)
     pred_res = -delta_M * Uf_hat_p
 
     cs_upsi_r = CubicSpline(u_grid, np.real(u_grid * psi_u))
@@ -291,17 +293,17 @@ for label, M, a, f in thm2_cases:
     JRfp = eval_JIR(fp, vs, a, log_ns, inv_sqrt_ns)
     JRfm = eval_JIR(fm, vs, a, log_ns, inv_sqrt_ns)
 
-    phys_U = float(np.trapezoid(vs * (np.abs(JRf) ** 2), vs))
-    phys_cross = float(np.real(np.trapezoid(np.conj(JRf) * JRUf, vs)))
+    phys_U = float(TRAPZ(vs * (np.abs(JRf) ** 2), vs))
+    phys_cross = float(np.real(TRAPZ(np.conj(JRf) * JRUf, vs)))
     rhs_total = 2.0 * phys_U + 2.0 * phys_cross
 
-    phys_U_p = float(np.trapezoid(vs * (np.abs(JRfp) ** 2), vs))
-    phys_U_m = float(np.trapezoid(vs * (np.abs(JRfm) ** 2), vs))
+    phys_U_p = float(TRAPZ(vs * (np.abs(JRfp) ** 2), vs))
+    phys_U_m = float(TRAPZ(vs * (np.abs(JRfm) ** 2), vs))
     rhs_split = 2.0 * (phys_U_p + phys_U_m)
-    lower_bnd = 2.0 * L1 * float(np.trapezoid(np.abs(JRfp) ** 2 + np.abs(JRfm) ** 2, vs))
+    lower_bnd = 2.0 * L1 * float(TRAPZ(np.abs(JRfp) ** 2 + np.abs(JRfm) ** 2, vs))
 
     # Corollary check: Re<R_M f, R_M(Uf)> == -2 Re<J R_M f_+, U J R_M f_->
-    cor_rhs = -2.0 * float(np.real(np.trapezoid(vs * np.conj(JRfp) * JRfm, vs)))
+    cor_rhs = -2.0 * float(np.real(TRAPZ(vs * np.conj(JRfp) * JRfm, vs)))
     cor_err = abs(phys_cross - cor_rhs)
 
     # Spectral LHS via elementary Euler-Maclaurin zeta_M
@@ -310,10 +312,10 @@ for label, M, a, f in thm2_cases:
     ft = f(ts)
     # f_hat(-r) = int f(t) e^{+irt} dt
     exp_irt = np.exp(1j * np.outer(rs, ts))
-    fhat_neg = np.trapezoid(exp_irt * ft[None, :], ts, axis=1)
+    fhat_neg = TRAPZ(exp_irt * ft[None, :], ts, axis=1)
     zm = zeta_M_crit(rs, M)
     tm = tau_M(rs, M)
-    lhs_spec = float(np.trapezoid((np.abs(zm) ** 2) * tm * (np.abs(fhat_neg) ** 2), rs) / (2.0 * np.pi))
+    lhs_spec = float(TRAPZ((np.abs(zm) ** 2) * tm * (np.abs(fhat_neg) ** 2), rs) / (2.0 * np.pi))
 
     rel_spec = abs(lhs_spec - rhs_total) / abs(rhs_total)
     rel_split = abs(rhs_total - rhs_split) / abs(rhs_total)
@@ -334,16 +336,16 @@ f = make_even_pn(a)
 rs = np.linspace(-140.0, 140.0, 5601)
 ts = np.linspace(-a, a, 2001)
 ft = f(ts)
-fhat_neg = np.trapezoid(np.exp(1j * np.outer(rs, ts)) * ft[None, :], ts, axis=1)
+fhat_neg = TRAPZ(np.exp(1j * np.outer(rs, ts)) * ft[None, :], ts, axis=1)
 zm = zeta_M_crit(rs, M)
 b_tw = 0.7
 # +i B_b'(r)/B_b(r) = -2b / (r^2 + b^2)
 tau_tw = tau_M(rs, M) - 2.0 * b_tw / (rs**2 + b_tw**2)
-lhs_tw = float(np.trapezoid((np.abs(zm) ** 2) * tau_tw * (np.abs(fhat_neg) ** 2), rs) / (2.0 * np.pi))
+lhs_tw = float(TRAPZ((np.abs(zm) ** 2) * tau_tw * (np.abs(fhat_neg) ** 2), rs) / (2.0 * np.pi))
 ns_3 = get_rough(3, N_MAX)[1:]
 vs3 = np.linspace(np.log(5.0) - a, np.log(N_MAX) - a - 0.15, 6001)
 JRf3 = eval_JIR(f, vs3, a, np.log(ns_3), ns_3 ** (-0.5))
-rhs_3 = 2.0 * float(np.trapezoid(vs3 * (np.abs(JRf3) ** 2), vs3))
+rhs_3 = 2.0 * float(TRAPZ(vs3 * (np.abs(JRf3) ** 2), vs3))
 print(f"  Twisted B_0.7 S_3: LHS_tw={lhs_tw:+.8f} vs RHS_phys={rhs_3:+.8f} | rel_break={abs(lhs_tw-rhs_3)/abs(rhs_3):.3f} (O(1) failure!)")
 assert abs(lhs_tw - rhs_3) / abs(rhs_3) > 0.05
 
@@ -356,14 +358,14 @@ for M_test, a_test in [(0, 0.30), (3, 0.75)]:
     vs_t = np.linspace(L1_t, np.log(N_MAX) - a_test - 0.15, 8001)
     JRf_t = eval_JIR(f1, vs_t, a_test, np.log(ns_t), ns_t ** (-0.5))
     JRUf_t = eval_JIR(lambda t: t * f1(t), vs_t, a_test, np.log(ns_t), ns_t ** (-0.5))
-    rhs_t = 2.0 * float(np.trapezoid(vs_t * (np.abs(JRf_t) ** 2), vs_t) + np.real(np.trapezoid(np.conj(JRf_t) * JRUf_t, vs_t)))
+    rhs_t = 2.0 * float(TRAPZ(vs_t * (np.abs(JRf_t) ** 2), vs_t) + np.real(TRAPZ(np.conj(JRf_t) * JRUf_t, vs_t)))
 
     ts_t = np.linspace(-a_test, a_test, 2001)
     ft_t = f1(ts_t)
-    fhat_neg_t = np.trapezoid(np.exp(1j * np.outer(rs, ts_t)) * ft_t[None, :], ts_t, axis=1)
+    fhat_neg_t = TRAPZ(np.exp(1j * np.outer(rs, ts_t)) * ft_t[None, :], ts_t, axis=1)
     zm_t = zeta_M_crit(rs, M_test)
     tm_t = tau_M(rs, M_test)
-    lhs_t = float(np.trapezoid((np.abs(zm_t) ** 2) * tm_t * (np.abs(fhat_neg_t) ** 2), rs) / (2.0 * np.pi))
+    lhs_t = float(TRAPZ((np.abs(zm_t) ** 2) * tm_t * (np.abs(fhat_neg_t) ** 2), rs) / (2.0 * np.pi))
 
     # Exact residue at z = -i/2 for <g, Lambda_M^* g>:
     # 2 Re [ +i Res_{z=-i/2} zeta_M(1/2 - iz) f_bar_hat(z) (-zeta_M'(1/2 + iz) f_hat(-z)) ]
@@ -372,8 +374,8 @@ for M_test, a_test in [(0, 0.30), (3, 0.75)]:
     # and -zeta'(1/2 + iz) = -zeta'(1 + iw) = 1/(iw)^2 = -1/w^2 => product = -i Uf_hat(+i/2) / w
     # Multiply by +i * zeta_M(0) * conj(f_hat(-i/2)): +zeta_M(0) * conj(f_hat(-i/2)) * Uf_hat(+i/2)
     # Taking 2 Re gives 2 * zeta_M(0) * Re[conj(f_hat(-i/2)) * Uf_hat(+i/2)]!
-    f_hat_m = np.trapezoid(ft_t * np.exp(-0.5 * ts_t), ts_t)
-    Uf_hat_p = np.trapezoid(ts_t * ft_t * np.exp(0.5 * ts_t), ts_t)
+    f_hat_m = TRAPZ(ft_t * np.exp(-0.5 * ts_t), ts_t)
+    Uf_hat_p = TRAPZ(ts_t * ft_t * np.exp(0.5 * ts_t), ts_t)
     zetaM_0 = -0.5 if M_test == 0 else 0.0
     pred_gap = 2.0 * zetaM_0 * float(np.real(np.conj(f_hat_m) * Uf_hat_p))
     # Note: phys = spec + res => spec - phys = -res

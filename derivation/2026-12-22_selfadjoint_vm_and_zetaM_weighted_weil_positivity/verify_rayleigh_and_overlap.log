@@ -1,0 +1,23 @@
+=== 1. RAYLEIGH-MINIMIZER DIAGNOSTIC ON D \cap C_c^4([-L, L]), 2L = 0.90 log q_M ===
+M=0 (q_M=2, L=0.3119): Q_min=+6.773e-01, W(f*)=+1.378114, W(f*)/||g*||^2=+0.780801, W_min=+1.121015
+  mass_neg=0.0385, mass_pos=0.9366 | Q_neg=-0.008613, Q_pos=+0.685866 | W_neg=-0.003982, W_pos=+1.382095 | eff|zeta_M|^2 neg=0.4623, pos=2.0151 (ratio=4.36x)
+M=2 (q_M=3, L=0.4944): Q_min=+4.016e-02, W(f*)=+0.727584, W(f*)/||g*||^2=+0.555696, W_min=+0.719141
+  mass_neg=0.2872, mass_pos=0.7126 | Q_neg=-0.376687, Q_pos=+0.416852 | W_neg=-0.103335, W_pos=+0.830919 | eff|zeta_M|^2 neg=0.2743, pos=1.9933 (ratio=7.27x)
+M=3 (q_M=5, L=0.7242): Q_min=+3.605e-07, W(f*)=+0.584611, W(f*)/||g*||^2=+0.502510, W_min=+0.577685
+  mass_neg=0.3705, mass_pos=0.6295 | Q_neg=-0.471481, Q_pos=+0.471481 | W_neg=-0.214378, W_pos=+0.798990 | eff|zeta_M|^2 neg=0.4547, pos=1.6946 (ratio=3.73x)
+M=5 (q_M=7, L=0.8757): Q_min=+2.999e-10, W(f*)=+0.483852, W(f*)/||g*||^2=+0.438732, W_min=+0.370785
+  mass_neg=0.4875, mass_pos=0.5125 | Q_neg=-0.454357, Q_pos=+0.454357 | W_neg=-0.291569, W_pos=+0.775421 | eff|zeta_M|^2 neg=0.6417, pos=1.7066 (ratio=2.66x)
+
+=== 2. SINGLE-PRIME DENOMINATOR-CANCELLATION IDENTITY ===
+p=2: max | |1 - p^(-1/2-ir)|^2 tau_p(r) - 2 log(p)(p^-1 - p^-1/2 cos(r log p)) | = 2.22e-16
+p=3: max | |1 - p^(-1/2-ir)|^2 tau_p(r) - 2 log(p)(p^-1 - p^-1/2 cos(r log p)) | = 2.22e-16
+p=5: max | |1 - p^(-1/2-ir)|^2 tau_p(r) - 2 log(p)(p^-1 - p^-1/2 cos(r log p)) | = 2.22e-16
+
+=== 3. SUPER-THRESHOLD (2L > log q_M) OVERLAP IDENTITY ===
+M=3, L=1.2 (2L=2.40 > log 5=1.6094):
+  W_spec  = +0.2433465518
+  overlap = +0.0088786997  (2 Re<f, R_M^{log} f>)
+  diag_U  = +0.2344678521  (2 <J R_M f, U J R_M f>)
+  sum     = +0.2433465518  (rel_err = 4.79e-15)
+
+ALL RAYLEIGH, SINGLE-PRIME, AND SUPER-THRESHOLD OVERLAP CHECKS PASSED.
