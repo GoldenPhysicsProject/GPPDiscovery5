@@ -1,0 +1,40 @@
+=== 1. ASYMPTOTIC WITNESS f_L = h_L - alpha_L chi_L -> w_M(0) < 0 ===
+M=0: exact w_M(0) = -11.45690795, tau_M(0) = -5.37218342
+  L= 4.0: alpha=4.374e-01, |fhat(+-i/2)|=1.11e-16, ||f_L||^2=1.189949, W_M=-2.223996, Q_lag=-2.562853
+  L= 8.0: alpha=9.695e-02, |fhat(+-i/2)|=2.22e-16, ||f_L||^2=1.009331, W_M=-5.170376, Q_lag=-3.572156
+  L=12.0: alpha=1.892e-02, |fhat(+-i/2)|=2.22e-16, ||f_L||^2=1.000356, W_M=-6.767178, Q_lag=-4.118924
+  L=16.0: alpha=3.696e-03, |fhat(+-i/2)|=0.00e+00, ||f_L||^2=1.000014, W_M=-7.856707, Q_lag=-4.460320
+M=3: exact w_M(0) = -0.38303726, tau_M(0) = -11.72045866
+  L= 4.0: alpha=4.374e-01, |fhat(+-i/2)|=1.11e-16, ||f_L||^2=1.189949, W_M=-0.204059, Q_lag=-3.074524
+  L= 8.0: alpha=9.695e-02, |fhat(+-i/2)|=2.22e-16, ||f_L||^2=1.009331, W_M=-0.369161, Q_lag=-6.416900
+  L=12.0: alpha=1.892e-02, |fhat(+-i/2)|=2.22e-16, ||f_L||^2=1.000356, W_M=-0.380592, Q_lag=-8.019803
+  L=16.0: alpha=3.696e-03, |fhat(+-i/2)|=0.00e+00, ||f_L||^2=1.000014, W_M=-0.382360, Q_lag=-9.019628
+
+=== 2. SHARP LOW-L NEGATIVE WITNESSES & PHYSICAL OVERLAP IDENTITY ===
+M=0, q_M=2, L=1.00 (L1=-0.3069):
+  |fhat(+-i/2)|=4.54e-13, W_spec=-0.14747364, O_phys=-0.30385701, U_phys=+0.15637790, |W-(O+U)|=5.46e-06
+M=3, q_M=5, L=1.30 (L1=+0.3094):
+  |fhat(+-i/2)|=2.16e-12, W_spec=-0.01892910, O_phys=-0.61267665, U_phys=+0.59372379, |W-(O+U)|=2.38e-05
+
+=== 3. EXACT Z-ADDITIVE POISSON IDENTITY ON NEGATIVE-W_0 WITNESS (M=0, L=1.00) ===
+  phi_hat_add(0) = 2 fhat(+i/2) = -1.558e-12
+  v=-0.5 (K_p=231): g_direct=-0.4367812393, g_poisson=-0.4367812588, err=1.95e-08
+  v=+0.0 (K_p=140): g_direct=+0.7892433565, g_poisson=+0.7892433298, err=2.67e-08
+  v=+0.5 (K_p= 85): g_direct=-0.4342480113, g_poisson=-0.4342480702, err=5.90e-08
+  v=+1.0 (K_p= 52): g_direct=+0.3208460449, g_poisson=+0.3208447958, err=1.25e-06
+  v=+1.5 (K_p= 50): g_direct=-0.0657132213, g_poisson=-0.0657132272, err=5.91e-09
+
+=== 4. MIXED COMPLEX OVERLAP SIMPLIFICATION & QUANTITATIVE MOBIUS f_X (M=3) ===
+Mixed complex f in D (M=3, L=1.2): O_split=+0.0254749825, O_direct=+0.0254749825, diff=0.00e+00
+  X=  1: W_3(f_X)=+5.846114e-01, O_3(f_X)=+0.000000e+00, U_3(f_X)=+5.846114e-01, |fX_hat(+-i/2)|<= 2.22e-16
+  X=  5: W_3(f_X)=+2.408824e-01, O_3(f_X)=-4.278451e-01, U_3(f_X)=+6.687275e-01, |fX_hat(+-i/2)|<= 1.44e-16
+  X= 10: W_3(f_X)=+2.747007e-01, O_3(f_X)=-3.670602e-01, U_3(f_X)=+6.417609e-01, |fX_hat(+-i/2)|<= 2.22e-16
+  X= 20: W_3(f_X)=+6.562316e-02, O_3(f_X)=-6.343629e-01, U_3(f_X)=+6.999860e-01, |fX_hat(+-i/2)|<= 1.11e-15
+  X= 50: W_3(f_X)=+9.516504e-03, O_3(f_X)=-7.068840e-01, U_3(f_X)=+7.164006e-01, |fX_hat(+-i/2)|<= 2.44e-15
+  X=100: W_3(f_X)=+7.200077e-02, O_3(f_X)=-6.159995e-01, U_3(f_X)=+6.880002e-01, |fX_hat(+-i/2)|<= 3.33e-15
+
+=== 5. CONTROLS AT SUPER-THRESHOLD (M=0, L=1.00): ONE-SIDED RESIDUE & TWISTED REFLECTION ===
+One-sided residue control (M=0, L=1.00): gap=+2.22008232, predicted=+2.22007946, err=2.86e-06
+Twisted-reflection control (M=0, L=1.00, alpha=0.7): W_orig=-0.147476, W_twist=-0.104885, shift=+0.042591
+
+ALL SUPER-THRESHOLD OBSTRUCTION, POISSON, MOBIUS, AND CONTROL CHECKS PASSED.

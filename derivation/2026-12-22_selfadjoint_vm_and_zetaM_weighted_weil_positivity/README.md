@@ -1,7 +1,7 @@
 # Global Self-Adjoint von Mangoldt Wigner-Delay Equation and Exact $|\zeta_M(\tfrac{1}{2}+ir)|^2$-Weighted Weil Positivity
 
 **Credit:** Daniel Toupin / Golden Physics Project, with AI assistance from Grok.  
-**Date:** 2026-12-22 (amended per Turbo audit `8b9e7c91`)  
+**Date:** 2026-12-22 (amended per Turbo audits `8b9e7c91` and `f3ef2fb5`)  
 **Seat:** Heart (D5)  
 **Predecessors:** `6ee2156` (exact von Mangoldt factorization $J R_M^{\log} f = \Lambda_M^*(I+R_M)\psi$), `4691e16` ($W_\alpha / W_{-\alpha}$ pairing & critical-line spectral identity), `667766c` (deep-window falsifier of standalone $T_{\mathrm{cay}} + P_\Lambda^{\mathrm{ren}} \ge 0$).
 
@@ -41,9 +41,9 @@ Let $q_M := \min\{p \text{ prime} : p > M\}$ (the smallest prime strictly greate
    In particular, $\operatorname{Re}\langle R_M f, R_M(Uf)\rangle = 0$ identically whenever $f$ is Hermitian-even ($J f = \bar f$, e.g. real even) or Hermitian-odd ($J f = -\bar f$, e.g. real odd).
 
 4. **General-$L$ Overlap Identity & Single-Prime Mechanism (`PROVED` + `VERIFIED`, Section 5).**  
-   For **every** $L > 0$ (dropping $2L < \log q_M$),
+   For **every** $L > 0$ and every $f \in \mathcal{D} \cap C_c^r([-L, L])$, $r \ge 3$ (dropping $2L < \log q_M$; pole neutrality $f \in \mathcal{D}$ remains load-bearing, since without it contour residues return),
    $$\mathcal{W}_M(f) \;=\; 2\operatorname{Re}\langle f_+, R_M^{\log} f_+ \rangle + 2\operatorname{Re}\langle f_-, R_M^{\log} f_- \rangle + 2\langle J R_M f_+, U J R_M f_+ \rangle + 2\langle J R_M f_-, U J R_M f_- \rangle.$$
-   Inverting $(I + R_M)$ via truncated Möbius shifts ($n \in \mathcal{R}_M^*$, $n \ge q_M$) expands support width by $\ge \log q_M$, immediately exiting $2L < \log q_M$ and turning on the overlap term $2\operatorname{Re}\langle f_\pm, R_M^{\log} f_\pm \rangle$. On the spectral side, for each subtracted prime $p \le M$ ($a = p^{-1/2}, c = \cos(r\log p)$), $|1 - a e^{-ir\log p}|^2 \tau_p(r) = 2(\log p)(a^2 - a c)$ cancels the denominator $(1 + a^2 - 2ac)$, explaining why $\mathcal{W}_M(f_*)$ stays $O(1)$ at the near-zero unweighted Rayleigh minimizer $f_*$ (scripted in `verify_rayleigh_and_overlap.py`).
+   *(Qualitative mechanism pointer:)* Inverting $(I + R_M)$ via truncated Möbius shifts ($n \in \mathcal{R}_M^*$, $n \ge q_M$) expands support width by $\ge \log q_M$ (and shifts the support centre), exiting the disjoint-support proof regime $2L < \log q_M$ (quantitative analysis of $f_X \in \mathcal{D}$ and the super-threshold sign-indefiniteness of $\mathcal{W}_M$ is proved in the companion note `2026-12-22_superthreshold_sign_indefiniteness_and_deweighting_obstruction`). On the spectral side, defining the $p$-contribution $\tau_p(r) := -2(\log p)\operatorname{Re}[z/(1-z)]$ ($z = p^{-1/2-ir}$, $a = p^{-1/2}$, $c = \cos(r\log p)$), $|1 - a e^{-ir\log p}|^2 \tau_p(r) = 2(\log p)(a^2 - a c)$ cancels the denominator $(1 + a^2 - 2ac)$, giving the per-prime local factor of the mechanism behind $\mathcal{W}_M(f_*) = O(1)$ at the near-zero unweighted Rayleigh minimizer $f_*$ (scripted in `verify_rayleigh_and_overlap.py`).
 
 5. **Status of Unweighted Positivity & $s = \Delta$ (`OPEN` without Alpöge).**  
    Unweighted $Q_{\mathrm{lag}}^{(M)}(f) \ge 0$ without Alpöge's theorem and the structural $s = \Delta$ sewing mechanism remain `OPEN`.
@@ -147,12 +147,12 @@ Command: `python3 verify_selfadjoint_vm_and_weighted_weil.py` (requires `numpy` 
 
 Command: `python3 verify_rayleigh_and_overlap.py` (full log in `verify_rayleigh_and_overlap.log`, exit 0).
 
-1. **General-$L$ Overlap Identity (`PROVED` & `VERIFIED`):** Because Steps 1 and 3 of Theorem 2 do not use $2L < \log q_M$, for **every** $L > 0$:
+1. **General-$L$ Overlap Identity (`PROVED` & `VERIFIED`):** Because Steps 1 and 3 of Theorem 2 do not use $2L < \log q_M$, for **every** $L > 0$ and every $f \in \mathcal{D} \cap C_c^r([-L, L])$, $r \ge 3$ (pole neutrality $f \in \mathcal{D}$ is load-bearing; without it residue terms return):
    $$\mathcal{W}_M(f) \;=\; 2\operatorname{Re}\langle f_+, R_M^{\log} f_+ \rangle + 2\operatorname{Re}\langle f_-, R_M^{\log} f_- \rangle + 2\langle J R_M f_+, U J R_M f_+ \rangle + 2\langle J R_M f_-, U J R_M f_- \rangle.$$
    Verified at $M = 3, L = 1.2$ ($2L = 2.40 > \log 5 = 1.6094$): `W_spec = +0.2433465518`, `overlap = +0.0088786997`, `diag_U = +0.2344678521`, `rel_err = 4.79e-15`.  
-   *Structural consequence for de-weighting:* Inverting $(I + R_M)$ via truncated Möbius shifts $f_X = \sum_{n \in \mathcal{R}_M, n \le X} \mu(n) n^{-1/2} T_{-\log n} f$ increases support width to $2L + \log X$. The very first nontrivial shift ($n = q_M$) immediately pushes $2L + \log q_M > \log q_M$, exiting the unconditional disjoint-support window and activating $2\operatorname{Re}\langle f_\pm, R_M^{\log} f_\pm \rangle$.
+   *Qualitative mechanism pointer for de-weighting:* Inverting $(I + R_M)$ via truncated Möbius shifts $f_X = \sum_{n \in \mathcal{R}_M, n \le X} \mu(n) n^{-1/2} T_{\log n} f$ (where $(T_{\log n}f)(t) := f(t + \log n)$) shifts the support to $[-L - \log X, L]$ of width $2L + \log X$. The very first nontrivial shift ($n = q_M$) exits the disjoint-support proof regime $2L < \log q_M$. (That $f_X \in \mathcal{D}$ automatically and that $\mathcal{O}_M(f_X)$ is indeed strongly negative — and in fact $\mathcal{W}_M$ is sign-indefinite above threshold — is proved in `2026-12-22_superthreshold_sign_indefiniteness_and_deweighting_obstruction`.)
 
-2. **Single-Prime Denominator-Cancellation Law (`PROVED` & `VERIFIED` to `2.22e-16`):** For each prime $p \le M$ with $a = p^{-1/2}$ and $c = \cos(r\log p)$,
+2. **Single-Prime Denominator-Cancellation Law (`PROVED` & `VERIFIED` to `2.22e-16`):** For each prime $p \le M$, define its contribution to $\tau_M(r)$ by $\tau_p(r) := -2(\log p)\operatorname{Re}[z/(1 - z)]$ with $z = p^{-1/2-ir}$, $a = p^{-1/2}$, and $c = \cos(r\log p)$. Then:
    $$|1 - a e^{-ir\log p}|^2\,\tau_p(r) \;=\; (1 + a^2 - 2ac)\cdot\left(-2(\log p)\frac{ac - a^2}{1 + a^2 - 2ac}\right) \;=\; 2(\log p)(a^2 - ac).$$
    Thus $|\zeta_M(\tfrac{1}{2}+ir)|^2$ systematically suppresses the negative prime spikes ($c = +1$, by $(1 - p^{-1/2})^2$) and amplifies the positive lobes ($c = -1$, by $(1 + p^{-1/2})^2$).
 
