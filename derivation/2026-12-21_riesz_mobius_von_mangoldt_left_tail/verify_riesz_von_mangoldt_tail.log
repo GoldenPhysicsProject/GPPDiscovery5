@@ -1,0 +1,11 @@
+ALGEBRAIC LAWS (N<=400) | max|c~^(1)(N; rad(N)+0.5) - Lambda(N)| = 1.78e-15 | max|sum - int c_M dt/t| = 2.22e-16 [PASS]
+
+=== RIESZ-1 MOBIUS-VON MANGOLDT LEFT-TAIL IDENTITY & BLOWUP COMPARISON ===
+M=2 pn6        | rel_id=5.24e-06 rel_pair=3.69e-11 | sharp_A/psi=  2.53x -> riesz_A1/main=  0.72x (lam/main=0.73) | P_main=+153.901 P_lam= -99.647 | P_A1= +60.496 P_B1=  -6.242
+M=2 cos w=60   | rel_id=9.85e-05 rel_pair=1.94e-06 | sharp_A/psi=  6.83x -> riesz_A1/main=  2.01x (lam/main=1.31) | P_main=+70737.786 P_lam=+4061.723 | P_A1=+1243.713 P_B1=+73555.941
+M=2 mixed      | rel_id=5.04e-06 rel_pair=4.21e-09 | sharp_A/psi=  2.51x -> riesz_A1/main=  0.74x (lam/main=0.72) | P_main=+157.082 P_lam=-100.073 | P_A1= +61.912 P_B1=  -4.903
+M=3 pn6        | rel_id=2.59e-06 rel_pair=3.67e-09 | sharp_A/psi=  1.19x -> riesz_A1/main=  0.38x (lam/main=0.69) | P_main= +53.320 P_lam= -36.366 | P_A1= +19.623 P_B1=  -2.669
+M=3 cos w=30   | rel_id=1.90e-05 rel_pair=5.53e-08 | sharp_A/psi=  3.75x -> riesz_A1/main=  1.37x (lam/main=1.36) | P_main=+16818.545 P_lam=-404.829 | P_A1=+1243.622 P_B1=+15170.092
+M=5 pn6        | rel_id=2.50e-06 rel_pair=5.98e-10 | sharp_A/psi=  1.01x -> riesz_A1/main=  0.38x (lam/main=0.70) | P_main= +17.567 P_lam= -11.287 | P_A1=  +5.504 P_B1=  +0.776
+BEURLING 3x6   | rel_id=1.04e+00 rel_pair=5.69e-01 | sharp_A/psi=  2.04x -> riesz_A1/main=  0.73x (lam/main=0.72) | P_main= +15.960 P_lam=  -1.441 | P_A1=  +4.716 P_B1=  -0.106
+ALL RIESZ-1 MOBIUS-VON MANGOLDT CHECKS AND BEURLING FALSIFIER PASSED.
