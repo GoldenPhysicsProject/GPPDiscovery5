@@ -1,0 +1,14 @@
+=== IN-REGIME VERIFICATION (Theorems 1, 2, 3) ===
+M=2 pn6 a=0.467          | ID1_rel=1.07e-05 | ID2_rel=5.59e-07 | core_rel=4.39e-06 | dz_rel=1.15e-04 | ||psi_-||^2/||R_Mf||^2=0.2693 | Q_lag=328.1266
+M=2 cos w=60 a=0.467     | ID1_rel=7.21e-07 | ID2_rel=8.04e-16 | core_rel=2.38e-05 | dz_rel=1.57e-04 | ||psi_-||^2/||R_Mf||^2=0.0186 | Q_lag=3613228.5707
+M=2 mixed a=0.450        | ID1_rel=9.79e-06 | ID2_rel=4.52e-07 | core_rel=5.95e-06 | dz_rel=1.07e-04 | ||psi_-||^2/||R_Mf||^2=0.2634 | Q_lag=406.5083
+M=3 pn6 a=0.684          | ID1_rel=8.48e-05 | ID2_rel=2.31e-05 | core_rel=1.44e-04 | dz_rel=5.97e-03 | ||psi_-||^2/||R_Mf||^2=0.8118 | Q_lag=2.5483
+M=3 cos w=30 a=0.684     | ID1_rel=2.17e-06 | ID2_rel=4.94e-14 | core_rel=5.88e-06 | dz_rel=1.10e-05 | ||psi_-||^2/||R_Mf||^2=0.0653 | Q_lag=247862.3815
+M=3 mixed a=0.650        | ID1_rel=8.04e-05 | ID2_rel=1.54e-05 | core_rel=1.22e-04 | dz_rel=3.77e-03 | ||psi_-||^2/||R_Mf||^2=0.7736 | Q_lag=11.0132
+M=5 pn6 a=0.850          | ID1_rel=3.34e-04 | ID2_rel=5.20e-04 | core_rel=1.25e-03 | dz_rel=3.24e-02 | ||psi_-||^2/||R_Mf||^2=0.8866 | Q_lag=0.4334
+
+=== FALSIFIERS ===
+BEURLING B={3x6} a=0.75 | Q_lag^B=-19.220339 (spec=-19.220339, diff=3.42e-07) | dead-zone |psi_B+R_3 psi_B|=2.3414 (O(1) fail) | ||psi_B,-||^2=44.4902 > ||R_3 f||^2=25.7376 (COROLLARY 1 VIOLATED: ratio=1.729)
+OUT-OF-REGIME M=2 a=1.50 | Q_lag=-3.0631 (<0) | 2<f, J R_2 f>=-5.1480 (!=0) | ||psi_-||^2=0.3684, ||R_2 f||^2=2.4271
+
+ALL CHECKS PASSED.
