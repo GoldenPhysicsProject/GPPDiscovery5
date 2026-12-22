@@ -35,10 +35,10 @@ into the Cayley-log `L_1` balance identity (`d5b663c` Theorem 2) eliminates `T_-
 $$Q_{\mathrm{lag}}^{(M)}(f) \;=\; \underbrace{L_1\|\psi_-\|_2^2}_{> 0} \;+\; \underbrace{T_K}_{\ge 0} \;+\; T_{\mathrm{mid}} \;+\; T_{\mathrm{cay}} \;+\; P_\Lambda \;-\; P_{A_1} \;+\; P_{B_1} \;+\; \mathrm{Re}\langle R_M f,\; R_M(U f)\rangle,$$
 where `P_\Lambda := \mathrm{Re}\langle \psi_-, \Lambda_M^{<}\psi\rangle`, `P_{A_1} := \mathrm{Re}\langle \psi_-, \tilde{A}_M^{(1)} f\rangle`, and `P_{B_1} := \mathrm{Re}\langle \psi_-, \tilde{B}_M^{(1)}\psi^{(>)}\rangle`.
 
-### Quantitative Structural Finding (Witness Scope — **VERIFIED**)
-Across all 6 real-prime in-regime witnesses (`M = 2, 3, 5`; smooth, oscillatory `\omega = 30, 60`, and non-even `f_{\mathrm{mixed}}`, `U_{\mathrm{grid}} = 48.0`, `v_{\max} = 9.5`, `u \in (-3.5, -L)`):
+### Quantitative Structural Finding (Truncated-Window Witness Scope `u \in (-3.5, -L)` — **VERIFIED**; full-window PNT-renormalized balance in `../2026-12-22_full_window_riesz1_renormalized_balance/`)
+Across all 6 real-prime in-regime witnesses (`M = 2, 3, 5`; smooth, oscillatory `\omega = 30, 60`, and non-even `f_{\mathrm{mixed}}`, `U_{\mathrm{grid}} = 48.0`, `v_{\max} = 9.5`, truncated window `u \in (-3.5, -L)` with the omitted tail carried in `tail_rem = T_-^{\mathrm{full}} - T_-^{\mathrm{trunc}}`):
 - **Razor-thin smooth witnesses (`M = 3, f_{\mathrm{pn},6}` with `Q_{\mathrm{lag}} = +0.1029`; `M = 5, f_{\mathrm{pn},6}` with `Q_{\mathrm{lag}} = +0.2808`):** `L_1\|\psi_-\|_2^2 - P_{A_1}` nearly cancels (`+16.74 - 19.62 = -2.88` on `M=3`; `+5.92 - 5.50 = +0.41` on `M=5`), `P_{B_1}` is small (`+2.66` and `-0.78`), and the **pure prime-power von Mangoldt shift `P_\Lambda`** (`-36.35` on `M=3`, `-11.29` on `M=5`) carries the bulk of the negative weight directly against `T_{\mathrm{cay}}` (`+44.31` and `+15.55`).
-- **Oscillatory witnesses (`M = 2, \omega = 60` and `M = 3, \omega = 30`):** `T_{\mathrm{cay}}` (`+2.82 \times 10^6`, `+2.40 \times 10^5`) and `T_K` (`+1.09 \times 10^6`, `+3.25 \times 10^4`) dominate `P_{B_1}` (`-7.36 \times 10^4`, `-1.51 \times 10^4`), `P_{A_1}` (`+1.24 \times 10^3`), and `P_\Lambda` (`+4.11 \times 10^3`, `-5.45 \times 10^2`) by more than an order of magnitude.
+- **Oscillatory witnesses (`M = 2, \omega = 60` and `M = 3, \omega = 30`):** `T_{\mathrm{cay}}` (`+2.82 \times 10^6`, `+2.40 \times 10^5`) dominates `P_{B_1}` (`-7.36 \times 10^4`, `-1.51 \times 10^4`) by `38.3\times` and `15.8\times`, while `T_K` (`+1.09 \times 10^6`, `+3.25 \times 10^4`) exceeds `|P_{B_1}|` by `14.8\times` (`M=2, \omega=60`) and `2.15\times` (`M=3, \omega=30`); `P_{A_1}` and `P_\Lambda` are smaller still.
 
 ---
 

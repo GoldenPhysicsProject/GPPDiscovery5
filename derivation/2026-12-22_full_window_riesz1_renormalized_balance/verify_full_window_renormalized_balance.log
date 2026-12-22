@@ -1,0 +1,42 @@
+=== THEOREM 1: EXACT e^{v/2} MOMENT VANISHING & r = -i/2 RESIDUE LEADING COEFFICIENT ===
+  M=2 pn6  (pi(M)=1) | max_{0<=m<=pi+1} rel_mom = 2.57e-11 | lead_pred=-0.492974, lead_est=-0.492987 (rel=2.71e-05)
+  M=3 pn6  (pi(M)=2) | max_{0<=m<=pi+1} rel_mom = 1.13e-09 | lead_pred=+0.449894, lead_est=+0.449894 (rel=5.65e-08)
+  M=5 pn6  (pi(M)=3) | max_{0<=m<=pi+1} rel_mom = 2.88e-08 | lead_pred=-0.134453, lead_est=-0.134453 (rel=1.70e-07)
+THEOREM 1 CHECKS PASSED.
+
+=== INDEPENDENT DIRECT-SUM CHECK OF B~_M^{(1)} psi^(>) ON (-4.5, -L) ===
+  M=2 pn6      | direct B_1 on (-4.5, -0.50): rel_pt=1.35e-05, P_B1_dir=    +5.262, P_B1_id=    +5.262 (rel=2.44e-05)
+  M=2 cos60    | direct B_1 on (-4.5, -0.50): rel_pt=2.83e-04, P_B1_dir= +2669.409, P_B1_id= +2665.579 (rel=1.44e-03)
+  M=2 mixed    | direct B_1 on (-4.5, -0.50): rel_pt=1.35e-05, P_B1_dir=    +4.039, P_B1_id=    +4.039 (rel=3.08e-05)
+  M=3 pn6      | direct B_1 on (-4.5, -0.75): rel_pt=3.43e-05, P_B1_dir=    +3.088, P_B1_id=    +3.088 (rel=8.17e-07)
+  M=3 cos30    | direct B_1 on (-4.5, -0.75): rel_pt=5.76e-05, P_B1_dir=-14718.828, P_B1_id=-14718.841 (rel=9.40e-07)
+  M=5 pn6      | direct B_1 on (-4.5, -0.90): rel_pt=3.37e-05, P_B1_dir=    -0.920, P_B1_id=    -0.920 (rel=3.51e-06)
+  BEURLING 3x6 | direct B_1 on (-4.5, -0.75): rel_pt=9.42e-01, P_B1_dir=    +0.236, P_B1_id=   -35.794 (rel=1.01e+00)
+DIRECT B_1 CHECKS PASSED.
+
+=== THEOREM 2(1)-(2): WINDOW-LIMIT CONVERGENCE vs UNRENORMALIZED DIVERGENCE (M=3 pn6, M=5 pn6) ===
+  M=3 pn6 (C_L1=-0.15639, kappa_M=+0.035179):
+     u_min | tail_rem |  P_Lam_raw |   P_B1_raw |  P_Lam_ren |   P_B1_ren |     -P_A1
+      -3.5 |  -7.9624 |   -36.3152 |    +2.6580 |   -36.4915 |    +2.8343 |  -19.6140
+      -5.5 |  -2.0619 |   -42.3503 |    +3.2538 |   -42.2779 |    +3.1815 |  -21.3182
+      -7.5 |  -0.3994 |   -43.8862 |    +3.1552 |   -43.9446 |    +3.2136 |  -21.5900
+      -9.5 |  -0.0535 |   -43.4915 |    +2.4448 |   -44.2663 |    +3.2196 |  -21.6575
+     -10.5 |  -0.0258 |   -42.7980 |    +1.7265 |   -44.2909 |    +3.2194 |  -21.6629
+  M=5 pn6 (C_L1=+0.10961, kappa_M=-0.004913):
+     u_min | tail_rem |  P_Lam_raw |   P_B1_raw |  P_Lam_ren |   P_B1_ren |     -P_A1
+      -3.5 |  -3.9134 |   -11.2871 |    -0.7742 |   -11.0801 |    -0.9813 |   -5.5045
+      -5.5 |  -0.9157 |   -13.7103 |    -0.9596 |   -13.8664 |    -0.8035 |   -6.6669
+      -7.5 |  -0.2162 |   -14.4101 |    -0.9406 |   -14.5478 |    -0.8028 |   -6.8040
+      -9.5 |  -0.0728 |   -15.2274 |    -0.2519 |   -14.6629 |    -0.8164 |   -6.8378
+     -10.5 |  -0.0376 |   -15.9272 |    +0.4178 |   -14.6912 |    -0.8183 |   -6.8465
+
+=== THEOREM 2(3): FULL-WINDOW RENORMALIZED MERGED BALANCE ON (-10.5, -L) [ZERO tail_rem ADDED] ===
+  M=2 pn6      | Q_cay=  +215.8944 Q_pure=  +216.0412 (tail=-0.1468) | L1||psi||^2=  +48.662 -P_A1=  -66.497 P_Lam^ren=  -117.367 P_B1^ren=    +8.473 | T_cay=   +340.457 T_K=    +2.320 | T_cay+P_Lam^ren=  +223.090
+  M=2 cos60    | Q_cay=+3837378.3875 Q_pure=+3837417.3637 (tail=-38.9761) | L1||psi||^2=+23007.232 -P_A1=-11154.408 P_Lam^ren= -3624.465 P_B1^ren=-64825.973 | T_cay=+2815453.577 T_K=+1090187.728 | T_cay+P_Lam^ren=+2811829.112
+  M=2 mixed    | Q_cay=  +221.2725 Q_pure=  +221.4409 (tail=-0.1684) | L1||psi||^2=  +49.890 -P_A1=  -68.304 P_Lam^ren=  -118.599 P_B1^ren=    +7.414 | T_cay=   +346.971 T_K=    +2.017 | T_cay+P_Lam^ren=  +228.371
+  M=3 pn6      | Q_cay=    +0.0498 Q_pure=    +0.0756 (tail=-0.0258) | L1||psi||^2=  +18.258 -P_A1=  -21.663 P_Lam^ren=   -44.291 P_B1^ren=    +3.219 | T_cay=    +44.309 T_K=    +0.230 | T_cay+P_Lam^ren=    +0.018
+  M=3 cos30    | Q_cay=+270319.8905 Q_pure=+270339.8241 (tail=-19.9336) | L1||psi||^2=+6691.680 -P_A1=-2111.214 P_Lam^ren= -2366.634 P_B1^ren=-14670.115 | T_cay=+239665.826 T_K=+32470.879 | T_cay+P_Lam^ren=+237299.192
+  M=5 pn6      | Q_cay=    +0.2083 Q_pure=    +0.2459 (tail=-0.0376) | L1||psi||^2=   +6.829 -P_A1=   -6.847 P_Lam^ren=   -14.691 P_B1^ren=    -0.818 | T_cay=    +15.545 T_K=    +0.210 | T_cay+P_Lam^ren=    +0.854
+  BEURLING 3x6 | Q_cay=  -358.6572 Q_pure=   -39.4422 (tail=-319.2150) | L1||psi||^2=  +18.916 -P_A1=   -2.467 P_Lam^ren=    -2.440 P_B1^ren=  -109.829 | T_cay=    +21.537 T_K=   +34.199 | T_cay+P_Lam^ren=   +19.097
+
+ALL FULL-WINDOW RESIDUE, PNT RENORMALIZATION, DIRECT B_1, AND BALANCE CHECKS PASSED.
