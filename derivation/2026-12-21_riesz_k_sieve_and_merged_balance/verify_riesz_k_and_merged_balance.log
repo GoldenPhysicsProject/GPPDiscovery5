@@ -1,0 +1,11 @@
+THEOREM 1 ALGEBRAIC LAWS (k=1..4, N<=400) | max_int=2.27e-13 | max_vanish(w>k, 782)=5.64e-14 | max_const(w=k, 798)=8.24e-13 | max_poly(w<k, 1612)=2.73e-12 [PASS]
+
+=== RIESZ-2 (k=2) POINTWISE IDENTITY & MERGED RIESZ-1 / CAYLEY-LOG L_1 BALANCE ===
+M=2 pn6      | rel_r2=3.98e-05 rel_r1=1.78e-07 rel_merge=8.95e-08 | Q_cay=  +216.0053 | L1||psi||^2=  +46.505 -P_A1=  -60.497 P_Lam=  -99.605 P_B1=    +5.049 T_cay=   +340.457 T_K=    +2.320
+M=2 cos60    | rel_r2=4.39e-04 rel_r1=3.68e-05 rel_merge=4.67e-07 | Q_cay=+3837428.1216 | L1||psi||^2=+21958.203 -P_A1=-1244.502 P_Lam=+4110.542 P_B1=-73569.997 T_cay=+2815453.577 T_K=+1090187.728
+M=2 mixed    | rel_r2=3.97e-05 rel_r1=1.85e-07 rel_merge=9.28e-08 | Q_cay=  +221.3858 | L1||psi||^2=  +47.693 -P_A1=  -61.913 P_Lam= -100.096 P_B1=    +3.499 T_cay=   +346.971 T_K=    +2.017
+M=3 pn6      | rel_r2=3.34e-05 rel_r1=1.33e-07 rel_merge=4.73e-05 | Q_cay=    +0.1029 | L1||psi||^2=  +16.742 -P_A1=  -19.623 P_Lam=  -36.354 P_B1=    +2.656 T_cay=    +44.309 T_K=    +0.230
+M=3 cos30    | rel_r2=9.79e-05 rel_r1=9.66e-07 rel_merge=3.77e-08 | Q_cay=+270335.0664 | L1||psi||^2=+6367.847 -P_A1=-1243.678 P_Lam= -544.820 P_B1=-15119.738 T_cay=+239665.826 T_K=+32470.879
+M=5 pn6      | rel_r2=1.81e-05 rel_r1=2.90e-08 rel_merge=1.20e-06 | Q_cay=    +0.2808 | L1||psi||^2=   +5.916 -P_A1=   -5.504 P_Lam=  -11.289 P_B1=    -0.776 T_cay=    +15.545 T_K=    +0.210
+BEURLING 3x6 | rel_r2=8.74e-01 rel_r1=9.87e-01 rel_merge=3.49e-01 | Q_cay=   -29.5794 | L1||psi||^2=   +6.028 -P_A1=   -4.716 P_Lam=   -1.475 P_B1=    +0.031 T_cay=    +21.537 T_K=   +34.199
+ALL RIESZ-k SIEVE, MERGED BALANCE, AND BEURLING FALSIFIER CHECKS PASSED.
