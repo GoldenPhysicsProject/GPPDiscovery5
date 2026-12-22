@@ -1,0 +1,22 @@
+=== THEOREM 1: PNT-RENORMALIZED 4-TERM MIDDLE-SEAM DECOMPOSITION & ADJOINT CHECK ===
+  M=2 pn6      | T_cay= +340.4509 P_Lam^r= -117.1786 sum= +223.2724 | S_seam^r= +19.6430 (mid= +93.1264, cr= -73.4835, adj_err=3.62e-14) | S_mR=+248.6595 S_>= -1.3398 S_--^r= -43.6951 | rel=1.05e-05
+  M=3 pn6      | T_cay=  +44.3088 P_Lam^r=  -44.1986 sum=   +0.1102 | S_seam^r=  -0.7311 (mid= +36.3332, cr= -37.0643, adj_err=1.17e-14) | S_mR=  +7.3779 S_>= +0.5978 S_--^r=  -7.1342 | rel=6.67e-09
+  M=5 pn6      | T_cay=  +15.5451 P_Lam^r=  -14.6502 sum=   +0.8948 | S_seam^r=  -1.0630 (mid= +13.0316, cr= -14.0946, adj_err=8.57e-15) | S_mR=  +1.3897 S_>= +1.1237 S_--^r=  -0.5556 | rel=1.35e-07
+  M=3 cos30    | T_cay=   +0.3222 P_Lam^r=   -0.0055 sum=   +0.3167 | S_seam^r=  +0.0601 (mid=  +0.0655, cr=  -0.0054, adj_err=5.21e-13) | S_mR=  +0.2208 S_>= +0.0359 S_--^r=  -0.0002 | rel=1.26e-04
+  M=5 odd V0   | T_cay=   +0.0020 P_Lam^r=   -0.0018 sum=   +0.0002 | S_seam^r=  -0.0002 (mid=  +0.0016, cr=  -0.0017, adj_err=1.72e-14) | S_mR=  +0.0002 S_>= +0.0002 S_--^r=  -0.0001 | rel=5.59e-06
+
+--- Convergence of renormalized 4 terms on M=3 pn6 as u_min -> -infty ---
+  u_min= -6.5 | T_cay+P_Lam^r= +0.6141 | S_seam^r= -0.6122 (cr=-36.9453) S_mR= +7.3779 S_>=+0.5978 S_--^r= -6.7494 | rel=6.71e-09
+  u_min= -8.5 | T_cay+P_Lam^r= +0.1102 | S_seam^r= -0.7311 (cr=-37.0643) S_mR= +7.3779 S_>=+0.5978 S_--^r= -7.1342 | rel=6.67e-09
+  u_min=-10.0 | T_cay+P_Lam^r= +0.0085 | S_seam^r= -0.7505 (cr=-37.0837) S_mR= +7.3779 S_>=+0.5978 S_--^r= -7.2166 | rel=6.67e-09
+
+=== THEOREM 2: POLE-NEUTRALITY CONSUMPTION AUDIT (f_hat(+i/2)=0 vs f_hat(-i/2)=0) ===
+  1side(+i/2=0)  | tailJRf=1.37e-05 err_mid=2.00e-04 err_R=1.32e-05 | T_cay+P_Lam^r= +0.7235 rel=1.51e-06 | moms=[m=0:3.08e-13, m=1:6.92e-12, m=2:1.15e-10, m=3:1.47e-01]
+  1side(-i/2=0)  | tailJRf=2.23e+01 err_mid=1.23e-01 err_R=9.96e-01 | T_cay+P_Lam^r= +0.7614 rel=1.25e-02 | moms=[m=0:3.69e-12, m=1:9.49e-11, m=2:1.54e-09, m=3:1.97e-08]
+
+=== THEOREM 3: TWISTED-REFLECTION OBSTRUCTION / FALSIFIERS (M=3 pn6) ===
+  sign-twist (-S_3)    | unit_err=0.0e+00 cpt_err=0.0e+00 tailJRf=7.33e-05 mom0=2.60e-14 | err_mid=2.000 err_R=2.000 | T_cay+P_Lam^r= -88.507 rel=1.00e+00
+  Blaschke B_0.7 S_3   | unit_err=4.4e-16 cpt_err=0.0e+00 tailJRf=7.33e-05 mom0=2.55e-13 | err_mid=0.240 err_R=0.231 | T_cay+P_Lam^r=  -0.717 rel=1.06e-02
+  Blaschke B_pole S_3  | unit_err=4.4e-16 cpt_err=0.0e+00 tailJRf=7.33e-05 mom0=6.58e-14 | err_mid=0.172 err_R=0.175 | T_cay+P_Lam^r=  -0.724 rel=9.70e-03
+
+ALL CHECKS AND FALSIFIERS PASSED.
