@@ -1,0 +1,28 @@
+=== 1. Theorem 1: Involution Rigidity of J_M^(alpha) (50 dps) ===
+  [PASS] untwisted (+1,+1,+1)    : max |F_M(r) - 1| = 1.33638e-51
+  [PASS] sign-flip (-1,+1,-1)    : max |F_M(r) - 1| = 1.33638e-51
+  [PASS] Liouville (-1,-1,-1)    : max |F_M(r) - 1| = 0.0
+  [M_tau tau=pi/log2] M=2 only max |F_2-1| = 2.96574e-50
+  [M_tau tau=pi/log2] M=3      max |F_3-1| = 1.83558582437
+  [p=3 twist 0.73]    M=5      max |F_5-1| = 1.85563029069
+  [Bohr series check] |g_M(0.85) - series| = 8.13217e-31
+  [Bohr mean p=2] num = -0.391100+0.000038i, exact = -0.390740, |diff| = 3.618e-04
+  [Bohr mean p=3] num = -0.846353+0.000018i, exact = -0.845970, |diff| = 3.839e-04
+  [Bohr mean p=5] num = +1.296331+0.000018i, exact = +1.295717, |diff| = 6.140e-04
+
+=== 2. Theorem 2: Z-Poisson Intertwining Rigidity ===
+  [Pole-neutrality] |int g| = 1.332e-14, |int g/x| = 1.776e-14
+  [PASS                    ] untwisted alpha=1             : max |defect| = 1.914588e-06
+  [FALSIFIED (O(10) defect)] Liouville alpha=-1            : max |defect| = 5.788009e+01
+  [FALSIFIED (O(10) defect)] prime-2 sign flip alpha(2)=-1 : max |defect| = 4.744359e+01
+  [FALSIFIED (O(10) defect)] prime-3 sign flip alpha(3)=-1 : max |defect| = 2.832556e+01
+  [FALSIFIED (O(10) defect)] M_tau tau=pi/log2             : max |defect| = 5.191382e+01
+  [FALSIFIED (O(10) defect)] M_tau tau=0.73                : max |defect| = 1.515042e+01
+  [FALSIFIED (O(10) defect)] p=3 phase exp(0.73i)          : max |defect| = 9.920636e+00
+
+=== 3. Theorem 2(2): M-Rough Algebraic Reduction Check (M = 2, 3, 5) ===
+  [PASS] M=2: unique smooth*rough factorization err = 0.000e+00, max ||beta|-1| = 0
+  [PASS] M=3: unique smooth*rough factorization err = 0.000e+00, max ||beta|-1| = 0
+  [PASS] M=5: unique smooth*rough factorization err = 0.000e+00, max ||beta|-1| = 0
+
+ALL CHECKS PASSED.
