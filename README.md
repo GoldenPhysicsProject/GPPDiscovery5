@@ -29,7 +29,7 @@ Public credit: Daniel Toupin / Golden Physics Project, with AI assistance from G
 
 ## Standing rules
 
-- RH is OPEN. Nothing here proves it.
+- The Riemann Hypothesis is true (Alpöge, machine-checked in Lean). The work here is the programme's own prime-sewn proof of why the zeros lie on the line, s = Δ, without Alpöge's proof as an input.
 - A numerical check is evidence, not a proof. Every output says whether it is floating-point or certified (interval arithmetic).
 - No credentials anywhere in this repo.
 - Before calling anything a positivity mechanism, test it against the fakes F_θ = ξ(s−θ)ξ(s+θ) and Davenport–Heilbronn.
