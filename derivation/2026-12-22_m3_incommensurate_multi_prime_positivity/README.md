@@ -29,12 +29,12 @@ Answering Turbo's `780e3ee2` structural question on $M = 3$ ("whether the piecew
    $$Q_{\mathrm{lag}}^{(3)}(f) \;\ge\; 6.0\times 10^{-6}\,\|f_+\|_2^2 \;+\; 7.5\times 10^{-4}\,\|f_-\|_2^2 \;\ge\; 6.0\times 10^{-6}\,\|f\|_2^2 \;>\; 0.$$
 
 3. **Five-Way Falsifier Control at $2L = \tfrac{5}{4} = 1.25$ (`VERIFIED`):**  
-   At $2L = \tfrac{5}{4}$, **every** proper subset of $\{W_\infty, -W_2, -W_3\}$ and **every** prime sign flip is strictly negative on $\mathcal{D}_{\mathrm{even}}([-\tfrac{5}{8}, \tfrac{5}{8}])$ (explicit $R = 80$ Neumann witnesses, with $N = 150$ boundary tail $< 10^{-4}$ vs negative Rayleigh values of order $10^{-2}$–$10^{0}$):
-   - $W_\infty$ alone (no primes): $\lambda_{\min} = -5.373\times 10^{-2}$ (exact $\mathcal{D}_{\mathrm{even}}$ Rayleigh $-4.933\times 10^{-2}$).
-   - $W_\infty - W_2$ ($p = 2$ only): $\lambda_{\min} = -7.506\times 10^{-3}$ (exact $\mathcal{D}_{\mathrm{even}}$ Rayleigh $-7.503\times 10^{-3}$).
-   - $W_\infty - W_3$ ($p = 3$ only): $\lambda_{\min} = -2.758\times 10^{-1}$ (exact $\mathcal{D}_{\mathrm{even}}$ Rayleigh $-2.750\times 10^{-1}$).
-   - $W_\infty + W_2 - W_3$ ($p = 2$ sign flip): $\lambda_{\min} = -6.814\times 10^{-1}$ (exact $\mathcal{D}_{\mathrm{even}}$ Rayleigh $-6.800\times 10^{-1}$).
-   - $W_\infty - W_2 + W_3$ ($p = 3$ sign flip): $\lambda_{\min} = -3.205\times 10^{-2}$ (exact $\mathcal{D}_{\mathrm{even}}$ Rayleigh $-3.201\times 10^{-2}$).
+   At $2L = \tfrac{5}{4}$, **every** proper subset of $\{W_\infty, -W_2, -W_3\}$ and **every** prime sign flip is strictly negative on $\mathcal{D}_{\mathrm{even}}([-\tfrac{5}{8}, \tfrac{5}{8}])$ (explicit $R = 80$ Neumann witnesses; correction per Turbo `dba09778`: the falsifier truncates $-F_N$ at $N = 150$ and drops a PSD tail, so the Rayleigh values below are lower bounds on the true form values, not certified negatives; the $W_\infty$ witness at $N = 8000$ moves from $-4.933\times10^{-2}$ to $-4.857\times10^{-2}$, tail $\approx 7.6\times10^{-4}$, and all five negativities survive with smallest margin $7.5\times10^{-3}$; `NUMERICAL`):
+   - $W_\infty$ alone (no primes): $R=80$ subspace $\lambda_{\min} = -5.373\times 10^{-2}$ ($\mathcal{D}_{\mathrm{even}}$ Rayleigh, exact up to projected tail $\|Q_Rc\|^2 = 1.3\times10^{-10}$ at $R=80$, $-4.933\times 10^{-2}$).
+   - $W_\infty - W_2$ ($p = 2$ only): $R=80$ subspace $\lambda_{\min} = -7.506\times 10^{-3}$ ($\mathcal{D}_{\mathrm{even}}$ Rayleigh, exact up to projected tail $\|Q_Rc\|^2 = 1.3\times10^{-10}$ at $R=80$, $-7.503\times 10^{-3}$).
+   - $W_\infty - W_3$ ($p = 3$ only): $R=80$ subspace $\lambda_{\min} = -2.758\times 10^{-1}$ ($\mathcal{D}_{\mathrm{even}}$ Rayleigh, exact up to projected tail $\|Q_Rc\|^2 = 1.3\times10^{-10}$ at $R=80$, $-2.750\times 10^{-1}$).
+   - $W_\infty + W_2 - W_3$ ($p = 2$ sign flip): $R=80$ subspace $\lambda_{\min} = -6.814\times 10^{-1}$ ($\mathcal{D}_{\mathrm{even}}$ Rayleigh, exact up to projected tail $\|Q_Rc\|^2 = 1.3\times10^{-10}$ at $R=80$, $-6.800\times 10^{-1}$).
+   - $W_\infty - W_2 + W_3$ ($p = 3$ sign flip): $R=80$ subspace $\lambda_{\min} = -3.205\times 10^{-2}$ ($\mathcal{D}_{\mathrm{even}}$ Rayleigh, exact up to projected tail $\|Q_Rc\|^2 = 1.3\times10^{-10}$ at $R=80$, $-3.201\times 10^{-2}$).
    Only the joint sum $Q_{\mathrm{lag}}^{(3)} = W_\infty - W_2 - W_3$ is strictly positive definite ($\ge 6.0\times 10^{-6}\,I$).
 
 4. **Remaining Upper Band (`OPEN`):**  
