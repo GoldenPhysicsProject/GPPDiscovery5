@@ -1,0 +1,4 @@
+'GppHaarAntizero.haar_inversion_invariant_noncompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GppHaarAntizero.haar_dxx_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GppHaarAntizero.haar_dxx_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GppHaarAntizero.haar_unique_up_to_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
