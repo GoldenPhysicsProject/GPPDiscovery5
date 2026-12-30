@@ -1,0 +1,12 @@
+th=0.0 L=0.8 even: neg_eigs=1 lam0=-3.3151e+00 lam1=+9.0790e-12 overlap(Perron,pole)=0.997252 Rayleigh(pole)=-3.2879e+00 <pole,Q^-1 pole>=-5.0000e-01
+th=0.0 L=0.8 odd: neg_eigs=0 lam0=+1.3072e-09 lam1=+5.0333e-05 overlap(Perron,pole)=0.000000 Rayleigh(pole)=+2.8584e-01 <pole,Q^-1 pole>=+5.0000e-01
+th=0.0 L=1.5 even: neg_eigs=2 lam0=-7.2286e+00 lam1=-6.2311e-16 overlap(Perron,pole)=0.999700 Rayleigh(pole)=-7.2229e+00 <pole,Q^-1 pole>=-5.0000e-01
+th=0.0 L=1.5 odd: neg_eigs=0 lam0=+1.1712e-16 lam1=+2.0380e-15 overlap(Perron,pole)=0.000000 Rayleigh(pole)=+1.3745e+00 <pole,Q^-1 pole>=+5.0000e-01
+th=0.0 L=2.5 even: neg_eigs=4 lam0=-1.7068e+01 lam1=-6.7608e-15 overlap(Perron,pole)=0.999880 Rayleigh(pole)=-1.7063e+01 <pole,Q^-1 pole>=-5.0000e-01
+th=0.0 L=2.5 odd: neg_eigs=2 lam0=-2.3970e-15 lam1=-5.4744e-16 overlap(Perron,pole)=0.000000 Rayleigh(pole)=+7.1676e+00 <pole,Q^-1 pole>=+5.0000e-01
+th=0.1 L=0.8 even: neg_eigs=3 lam0=-6.6451e+00 lam1=-5.3120e-03 overlap(Perron,pole)=0.997275 Rayleigh(pole)=-6.5910e+00 <pole,Q^-1 pole>=-2.5247e-01
+th=0.1 L=0.8 odd: neg_eigs=2 lam0=-5.9148e-03 lam1=-3.1520e-05 overlap(Perron,pole)=0.006852 Rayleigh(pole)=+5.8644e-01 <pole,Q^-1 pole>=+2.3863e-01
+th=0.1 L=1.5 even: neg_eigs=6 lam0=-1.4604e+01 lam1=-4.5219e-02 overlap(Perron,pole)=0.999724 Rayleigh(pole)=-1.4593e+01 <pole,Q^-1 pole>=+2.4480e+05
+th=0.1 L=1.5 odd: neg_eigs=4 lam0=-4.2486e-02 lam1=-3.8255e-02 overlap(Perron,pole)=0.001041 Rayleigh(pole)=+2.9107e+00 <pole,Q^-1 pole>=+3.9104e+01
+th=0.1 L=2.5 even: neg_eigs=6 lam0=-3.5540e+01 lam1=-2.0355e-01 overlap(Perron,pole)=0.999782 Rayleigh(pole)=-3.5524e+01 <pole,Q^-1 pole>=+6.6449e+07
+th=0.1 L=2.5 odd: neg_eigs=4 lam0=-2.2609e-01 lam1=-6.1899e-02 overlap(Perron,pole)=0.000498 Rayleigh(pole)=+1.5888e+01 <pole,Q^-1 pole>=+3.8050e+05
