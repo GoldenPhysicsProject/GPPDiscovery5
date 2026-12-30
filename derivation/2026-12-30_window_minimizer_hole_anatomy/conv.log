@@ -1,0 +1,12 @@
+th=0.0 L=0.8 N=28 R=3000 lam_min=+2.0752e-10 gram_err=5.4e-02 peak_r=6.840
+th=0.0 L=0.8 N=40 R=8000 lam_min=+6.5528e-12 gram_err=4.1e-02 peak_r=6.907
+th=0.0 L=1.1 N=28 R=3000 lam_min=+2.2659e-14 gram_err=3.9e-02 peak_r=5.715
+th=0.0 L=1.1 N=40 R=8000 lam_min=+3.4037e-16 gram_err=3.0e-02 peak_r=7.120
+th=0.0 L=1.5 N=28 R=3000 lam_min=+5.8592e-17 gram_err=2.9e-02 peak_r=5.940
+th=0.0 L=1.5 N=40 R=8000 lam_min=-3.9196e-15 gram_err=2.2e-02 peak_r=7.307
+th=0.1 L=0.8 N=28 R=3000 lam_min=-5.8707e-03 gram_err=5.4e-02 peak_r=11.145
+th=0.1 L=0.8 N=40 R=8000 lam_min=-5.9000e-03 gram_err=4.1e-02 peak_r=11.147
+th=0.1 L=1.1 N=28 R=3000 lam_min=-1.7914e-02 gram_err=3.9e-02 peak_r=12.165
+th=0.1 L=1.1 N=40 R=8000 lam_min=-2.6807e-02 gram_err=3.0e-02 peak_r=23.000
+th=0.1 L=1.5 N=28 R=3000 lam_min=-3.3707e-02 gram_err=2.9e-02 peak_r=12.585
+th=0.1 L=1.5 N=40 R=8000 lam_min=-6.1599e-02 gram_err=2.2e-02 peak_r=26.467
