@@ -30,7 +30,7 @@ The det B half of D1's conjunction (audited PASS by Turbo) is ONE scalar in the 
 | 20 | 192 | 4.95e-4 | 2.93e-4 | 0.0012 | −6.2e-13 | −2.000036 |
 | 148 | 128 | 1.63e-3 | 1.55e-3 | 0.0062 | −2.2e-10 | −2.000024 |
 | 148 | 256 | 4.81e-4 | 4.46e-4 | 0.0018 | −2.0e-11 | −2.000009 |
-The positive-mode sum falls by ≈3.5 per doubling of N (δ^1.8, same rate as ‖r₀‖), although σ_min/δ also collapses (8.6e-3 → 7.4e-4). Mode by mode (M=20, N=192): softest even mode λ/δ = 7.4e-4, r₀·v = 3.3e-5, (r₀·v)²/λ = 9.7e-5; modes 3, 5: 9.7e-5, 8.8e-5. So the near-orthogonality reading is now MEASURED, not inferred: on each soft even mode (r₀·v_k)² ≈ 0.1·λ_k·δ²-scale, and the sum decreases under refinement. Note Φ itself has O(1) projections on the soft even modes (|Φ·v| = 1.8–3.6), growing with N — Φ is not a soft-mode-free vector; the smallness is a property of r₀.
+The positive-mode sum falls by ≈3.5 per doubling of N (δ^1.8, same rate as ‖r₀‖), although σ_min/δ also collapses (8.6e-3 → 7.4e-4). Mode by mode (M=20, N=192): softest even mode λ/δ = 7.4e-4, r₀·v = 3.3e-5, (r₀·v)²/λ = 9.7e-5; modes 3, 5: 9.7e-5, 8.8e-5. So the near-orthogonality reading is now MEASURED, not inferred: each soft even mode contributes (r₀·v_k)²/λ_k ≤ 1.1e-4 at the finest grids (|r₀·v_k| ≈ 3–8e-5 against λ_k ≈ 1e-5), and the sum decreases under refinement. Note Φ itself has O(1) projections on the soft even modes (|Φ·v| = 1.8–3.6), growing with N — Φ is not a soft-mode-free vector; the smallness is a property of r₀.
 k₁ → ¼ (0.25042, 0.24957, 0.25020, 0.24982, 0.24998) and B_ss → 2: the odd half of Theorem T's corollary (Q_LΦ₁ = ½ sinh) reproduced [N].
 
 ## Status
