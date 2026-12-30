@@ -35,3 +35,11 @@ In zero language Theorem T is the triviality \(\xi(\rho)=0\); the content here i
 
 ## Files
 `theta_null.py` / `theta_null.log` (uses `perron_pole.py`, `minimizer.py` copied from `2026-12-30_window_minimizer_hole_anatomy`).
+
+---
+
+## Addendum (02:15 EST) — Theorem T′: the exact vacuum is infinite-dimensional; zero slack explained; e_corr = positivity on the quotient
+
+**Theorem T′ (`PROVED`, same CITED identity).** For every entire \(H\) such that \(\xi H\) is the Mellin transform of a function \(\Phi_H\) with \(\Phi_H\star\tilde h\) doubly exponentially decaying and \(\xi' H\), \(\xi H'\) of strip decay (e.g. \(H\) a polynomial, or \(H=\widehat\chi\) for \(\chi\in C_c^\infty\), giving \(\Phi_H=\Phi\star\chi\)), \(W(\Phi_H,h)=0\) for all \(h\in C_c^\infty\). *Proof:* \((\xi'/\xi)\cdot\xi H\cdot H^\sharp_h=\xi'HH^\sharp_h\) is entire; same contour argument. ∎ Theorem T is \(H=1\) and \(H=s-\tfrac12\).
+
+**Consequences.** (i) \(\mathcal N=\{\Phi\star\chi:\chi\in C_c^\infty\}\cup\{\Phi^{(k)}\}\) lies in the radical of \(W\) on the line. (ii) On the window, \(\Phi\star\chi\) with \(\operatorname{supp}\chi\subset[-L+\ell,L-\ell]\) is a null vector up to the theta tail at distance \(\ell\): this is an \(\sim(L-\ell)\)-parameter family of near-null modes, which explains D1's shrinking excess \(\lambda_2(Q_{ap})/\kappa\to0\) and Turbo's "no usable slack": the slack is zero because \(W\) has an exact infinite-dimensional radical. No estimate can close the gap. (iii) e_corr is positivity of \(W\) on the quotient \(V/\mathcal N\). In zero language, \(F\bmod\xi\) keeps only the values at the zeros, so the quotient form is where the location of the zeros lives. This is the irreducible core, and the earlier sections remove everything around it. (iv) Proof obligation, stated exactly: a prime-side formula for \(W\) on a complement of \(\mathcal N\) that is manifestly \(\ge0\). The \(F_\theta\) control must fail it (its radical is \(F_\theta\)-multiples, its quotient form is indefinite).
