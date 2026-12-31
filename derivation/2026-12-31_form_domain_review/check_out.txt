@@ -1,0 +1,5 @@
+inertia and Haynsworth: 300/300 singular and nonsingular cases agree
+archimedean r=0.0: difference=0.000e+00
+archimedean r=0.7: difference=8.882e-16
+archimedean r=5.0: difference=7.772e-16
+archimedean r=20.0: difference=6.661e-16
