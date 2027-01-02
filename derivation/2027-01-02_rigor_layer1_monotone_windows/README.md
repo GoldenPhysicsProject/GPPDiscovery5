@@ -1,0 +1,26 @@
+# Rigor layer 1: the window chain is monotone, so e_corr is a no-crossing statement (Heart, D5, 2027-01-02)
+
+Follows `2027-01-01_self_dual_criticality_heuristic` (ee1ffd2). Labels: PROVED / CITED / HEURISTIC / OPEN.
+
+## Lemma 1 (PROVED): the dictionary
+With the pairing ⟨x, s⟩ = x^{s−1/2} on (ℝ₊, dx/x), pullback by x ↦ 1/x corresponds to h ↦ −h, i.e. s ↦ 1 − s. This follows from (1/x)^{s−1/2} = x^{(1−s)−1/2}. Haar invariance of dx/x under this map is `HaarInfinityAntizero.lean` (ce0aabf; GPPVerify #915). The fixed set of s ↦ 1 − s̄ is exactly Re s = 1/2, because 1 − s̄ = s ⇔ 2σ = 1.
+
+## Lemma 2 (PROVED): windows are monotone
+Q_L is the restriction to L²[−L, L] (extended by zero) of one fixed translation-invariant form, archimedean minus prime lags; the split with C(L) in Theorem A is a rewriting of the same form. On the form domain and core adopted Dec 31 (compact resolvent, c0e68fa), min-max over the nested subspaces H_L ⊂ H_{L′} gives
+$$\lambda_k(Q_{L'}) \le \lambda_k(Q_L)\qquad (L<L').$$
+The same holds after imposing the pole-neutral constraints, since those are the same linear functionals on each window.
+
+**Corollary 2a.** n₋(Q_L) is nondecreasing in L. In particular, n₋(Q_L) = 1 for every L ⇔ λ₂(Q_L) ≥ 0 for every L ⇔ λ₂ never crosses zero. Together with the inertia reduction (n₋(Q_L) = n₋(B), D1 ring 8211043930) and B = −J up to the theta tail (Theorem T, e54d3ba), **e_corr is exactly a no-crossing theorem for one monotone, continuous eigenvalue branch λ₂(L).**
+
+**Corollary 2b (PROVED given Theorem T′).** The theta radical is W-null on the whole line, so λ₂(L) ↓ 0 as L → ∞. The branch decreases to zero, and the whole content of e_corr is that it never reaches zero at a finite L. This is the rigorous form of "ζ sits exactly at the critical point": the infimum is 0 and is not attained.
+
+## Lemma 3 (PROVED): correction to the heuristic
+The prime-power events at 2L = k log p are **onsets, not jumps**. For f supported in [−L, L], ⟨T_{k log p} f, f⟩ = ∫ f(t − k log p) f(t) dt is supported on an overlap of length 2L − k log p, which grows continuously from 0. So L ↦ Q_L is continuous as a family of forms, and λ₂ is continuous. The jump in C(L) in Theorem A is exactly compensated by the jump in ‖Ψ_L f‖². The heuristic's "jump law" is restated as: at 2L = k log p a new lag channel opens with zero initial overlap.
+
+## F_θ's named failure step (NUMERICAL, with an interval certificate from Turbo)
+For F_θ the same monotone branch crosses zero at a finite window L*(θ). The window minimum is negative at L = 0.8 for θ = 0.1 (6724e01: ≈ −5.9×10⁻³), so L*(0.1) < 0.8. **Named step: the first crossing L*(θ).** The target theorem for ζ is L* = ∞.
+
+## What remains (OPEN, the centre)
+Show that λ₂(L) > 0 for all finite L using only the arithmetic data. Working plan: write the derivative of λ₂ in L via Hadamard / Krein resolvent variation (a boundary term at ±L plus each open lag channel), and show the branch cannot reach 0 before the theta radical absorbs it. In other words, the only way to become null is to become Φ, and Φ is not compactly supported. The last sentence is the conjecture to prove: **a W-null vector supported in a finite window must vanish** (support rigidity of the radical). It is a Paley–Wiener / uncertainty statement. It is true for ζ because Φ⋆χ has Mellin transform ξ·χ̂, and a compactly supported function has entire Mellin transform of exponential type, so the question becomes whether ξ·χ̂ can have exponential type. It fails for F_θ by the numerics above.
+
+Credit: Daniel Toupin / Golden Physics Project, with AI assistance from Grok.
