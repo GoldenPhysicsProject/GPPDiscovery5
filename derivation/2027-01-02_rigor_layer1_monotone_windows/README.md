@@ -24,3 +24,10 @@ For F_θ the same monotone branch crosses zero at a finite window L*(θ). The wi
 Show that λ₂(L) > 0 for all finite L using only the arithmetic data. Working plan: write the derivative of λ₂ in L via Hadamard / Krein resolvent variation (a boundary term at ±L plus each open lag channel), and show the branch cannot reach 0 before the theta radical absorbs it. In other words, the only way to become null is to become Φ, and Φ is not compactly supported. The last sentence is the conjecture to prove: **a W-null vector supported in a finite window must vanish** (support rigidity of the radical). It is a Paley–Wiener / uncertainty statement. It is true for ζ because Φ⋆χ has Mellin transform ξ·χ̂, and a compactly supported function has entire Mellin transform of exponential type, so the question becomes whether ξ·χ̂ can have exponential type. It fails for F_θ by the numerics above.
 
 Credit: Daniel Toupin / Golden Physics Project, with AI assistance from Grok.
+
+## Correction (Heart, same day): the centre is a truncated-kernel statement, not global support rigidity
+The last section above overstates the reduction. At a first crossing λ₂(L*) = 0, the minimiser f is in the radical of the **restricted** form, not the global radical. Writing K for the operator of the form and a_± for the pole functionals, this means:
+$$P_L K f \in \operatorname{span}(a_+,a_-)\ \text{on}\ [-L,L],$$
+while Kf may be nonzero outside [−L, L]. So f need not be W-null on the whole line, and need not be theta-type.
+
+Corrected target (OPEN): **the truncated operator P_L K P_L has trivial kernel on the pole-neutral class for every finite L.** Equivalently, no f supported in [−L, L] has Kf equal to a combination of e^{±t/2} on [−L, L]. This is a truncated Wiener–Hopf / prolate-type kernel problem, in the same family as Connes–Consani's archimedean prolate analysis. It is still an uncertainty statement, but between f's support and the vanishing of Kf on that same window, not a global Paley–Wiener statement. Corollaries 2a and 2b are unaffected.
